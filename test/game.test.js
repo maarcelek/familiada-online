@@ -141,3 +141,34 @@ test('finał: lider odpowiada na 5 pytań, punkty liczone po odsłonięciu', asy
   room.endFinal('A');
   assert.equal(room.phase, 'gameover');
 });
+
+test('mnożniki: rosnące stawki i podwójna ostatnia', () => {
+  const room = new Room('X', () => {}, { timing, packs: PACKS });
+  room.settings.rounds = 5;
+  room.settings.stakes = 'rising';
+  assert.deepEqual([1, 2, 3, 4, 5].map(n => room.multiplierFor(n)), [1, 1, 1, 2, 3]);
+  room.settings.stakes = 'double';
+  assert.deepEqual([1, 2, 3, 4, 5].map(n => room.multiplierFor(n)), [1, 1, 1, 1, 2]);
+  room.settings.stakes = 'none';
+  assert.equal(room.multiplierFor(5), 1);
+});
+
+test('widz dołącza w trakcie, wyrzucenie gracza, przekazanie hosta', async () => {
+  const room = setup();
+  room.addPlayer('D', 'Darek');
+  assert.equal(room.publicState().spectators.length, 1);
+  assert.equal(room.players.length, 3);
+  room.transferHost('A', 'B');
+  assert.equal(room.hostId, 'B');
+  ['A', 'B', 'C'].forEach(id => room.buzz(id));
+  assert.equal(room.round.turn, 'A');
+  room.kick('B', 'A');                                 // wyrzucenie gracza, który ma turę
+  assert.equal(room.players.length, 2);
+  assert.ok(room.addPlayer('A', 'Ania').error);        // nie może wrócić
+  await wait(15);
+  assert.notEqual(room.round.turn, 'A');
+  room.kick('B', 'C');                                 // zostaje 1 gracz -> poczekalnia
+  assert.equal(room.phase, 'lobby');
+  room.backToLobby('B');
+  assert.ok(room.player('D'));                         // widz staje się graczem
+});

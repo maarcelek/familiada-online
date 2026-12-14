@@ -33,17 +33,25 @@ Darmowy serwer zasypia po 15 minutach bez ruchu. Pierwsze wejście potem trwa ok
 5. **Przejęcie.** Po 3 błędach kategoria przechodzi do gracza z drugą najlepszą odpowiedzią z pojedynku, potem do trzeciego itd. Na końcu kolejki są gracze, którzy w pojedynku spudłowali. Każdy ma **jedną** szansę. Pierwsza trafiona odpowiedź zabiera **całą pulę**. Jeśli nikt nie trafi, pulę dostaje gracz, który grał kategorię.
 6. **Nikt nie trafił w pojedynku?** Jest druga próba, a jeśli i ona nie wyjdzie, losowana jest nowa kategoria.
 7. Za błąd liczy się też: odpowiedź, której nie ma na tablicy, odpowiedź już odkryta oraz koniec czasu.
-8. Ostatnia runda może być za podwójne punkty (ustawienie w poczekalni).
+8. **Mnożniki** (ustawienie w poczekalni): *rosnące*, czyli przedostatnia runda ×2 i ostatnia ×3 (domyślnie), *podwójna ostatnia runda* albo *bez mnożników*.
 9. **Finał** (można wyłączyć): lider gry dostaje 5 kategorii i np. 30 sekund na odpowiedzi do wszystkich. Można spasować. Potem odpowiedzi odsłaniają się po kolei. Jeśli suma dojdzie do **100 pkt**, finał jest wygrany. W TV cel to 200, ale tam grają dwie osoby. Wynik finału pokazuje się na ekranie końcowym i nie zmienia klasyfikacji.
 
 ## Paczki kategorii
 
-Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (36), 🎄 Święta i zima, 🚗 PRL, 💍 Wesele, 🎮 Gry wideo, ⚽ Sport (po 10). Kategorie do rund i finału losowane są z wybranych paczek bez powtórzeń.
+Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (80), 🎄 Święta i zima, 🚗 PRL, 💍 Wesele, 🎮 Gry wideo, ⚽ Sport (po 20). Kategorie do rund i finału losowane są z wybranych paczek bez powtórzeń.
+
+## Gracze i host
+
+- Każdy wybiera w poczekalni **avatar emoji**. Dwie osoby nie mogą mieć tego samego.
+- Host może **przekazać hosta** (👑) i **usunąć gracza** (✕). Oba przyciski wymagają drugiego kliknięcia jako potwierdzenia. Usunięty gracz nie może wrócić do tego pokoju. Jeśli w trakcie gry zostanie mniej niż 2 graczy, wszyscy wracają do poczekalni.
+- Kto wejdzie w trakcie gry, zostaje **widzem**. Widzi tablicę na żywo i automatycznie dołącza jako gracz w następnej grze.
 
 ## Oprawa
 
 Plansza „RUNDA X” z kategorią wpisywaną litera po literze, rozkładanie tablicy, obracanie trafionych odpowiedzi, trzęsienie tablicy i wielki czerwony X przy błędzie, napisy „NAJLEPSZA ODPOWIEDŹ!” i „PRZEJĘCIE!”, nabijanie punktów, konfetti po rundzie i na koniec gry.
 Dźwięki są generowane w przeglądarce (Web Audio), więc nie ma plików mp3: dzwonek przy trafieniu, brzęczyk przy błędzie, werbel przy przejęciu, fanfary, tykanie ostatnich 5 sekund. Przycisk 🔊 w prawym dolnym rogu wycisza grę.
+
+**Głos prowadzącego** (🗣️) korzysta z syntezy mowy w przeglądarce po polsku. Zapowiada rundy i kategorie, komentuje odpowiedzi („Jest!”, „Nie ma takiej odpowiedzi!”), przejęcia i finał. Domyślnie mówi tylko u hosta, żeby przy grze w jednym pokoju nie gadało kilka telefonów naraz. Każdy może go włączyć lub wyłączyć u siebie. Brzmienie głosu zależy od systemu: najlepiej wypada w Chrome i Edge.
 
 ## Struktura
 
@@ -52,7 +60,7 @@ server.js              serwer HTTP + Socket.io, pokoje, kody, kod QR (/qr/KOD)
 game.js                cała logika rundy (klasa Room), niezależna od sieci
 matcher.js             dopasowywanie odpowiedzi: wielkość liter, polskie znaki, literówki, aliasy
 data/packs.json        paczki kategorii (każda: id, nazwa, emoji, lista kategorii)
-public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty)
+public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego)
 test/                  testy logiki (node --test)
 ```
 

@@ -69,8 +69,23 @@ $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-join'
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') (urlRoom ? $('btn-join') : $('btn-create')).click(); });
 
 // Dźwięk wł./wył.
-function updateMute() { $('btn-mute').textContent = Sound.muted ? '🔇' : '🔊'; }
+function updateMute() {
+  $('btn-mute').textContent = Sound.muted ? '🔇' : '🔊';
+  $('btn-voice').classList.toggle('off', !Voice.enabled);
+  $('btn-voice').title = Voice.enabled ? 'Głos prowadzącego: włączony' : 'Głos prowadzącego: wyłączony';
+}
 $('btn-mute').onclick = () => { Sound.toggle(); updateMute(); };
+$('btn-voice').onclick = () => { Voice.toggle(); updateMute(); toast(Voice.enabled ? 'Głos prowadzącego włączony' : 'Głos prowadzącego wyłączony', true); };
+if (!Voice.supported) $('btn-voice').classList.add('hidden');
+
+socket.on('kicked', () => {
+  sessionStorage.removeItem('fam_room');
+  S = null; P = null;
+  show('home');
+  $('create-box').classList.remove('hidden');
+  $('home-error').textContent = 'Host usunął Cię z pokoju.';
+  history.replaceState(null, '', location.pathname);
+});
 updateMute();
 
 // Automatyczny powrót do pokoju po odświeżeniu / zerwaniu połączenia
@@ -86,6 +101,7 @@ socket.on('connect', () => {
 
 socket.on('state', st => {
   clockOffset = st.serverNow - Date.now();
+  if (!S) { Voice.initDefault(st.hostId === pid); updateMute(); }
   P = S;
   S = st;
   try { events(P, S); } catch (e) { console.error(e); }
@@ -101,14 +117,14 @@ function sendSettings(extra = {}) {
   socket.emit('settings', {
     rounds: +$('set-rounds').value,
     answerSeconds: +$('set-time').value,
-    doubleLast: $('set-double').checked,
+    stakes: $('set-stakes').value,
     final: $('set-final').checked,
     finalSeconds: +$('set-final-time').value,
     packs: S?.settings.packs,
     ...extra,
   });
 }
-const SETTING_IDS = ['set-rounds', 'set-time', 'set-double', 'set-final', 'set-final-time'];
+const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time'];
 SETTING_IDS.forEach(id => $(id).addEventListener('change', () => sendSettings()));
 $('packs').addEventListener('click', e => {
   const btn = e.target.closest('[data-pack]');
@@ -133,7 +149,37 @@ $('btn-leave').onclick = () => {
 // ---------- pomocnicze ----------
 const nameOf = id => S.players.find(p => p.id === id)?.name ?? '?';
 const colorOf = id => COLORS[Math.max(0, S.players.findIndex(p => p.id === id)) % COLORS.length];
-const avatar = id => `<span class="avatar" style="background:${colorOf(id)}">${esc(nameOf(id).charAt(0).toUpperCase())}</span>`;
+const avatar = id => {
+  const p = S.players.find(x => x.id === id);
+  const face = p?.avatar || nameOf(id).charAt(0).toUpperCase();
+  return `<span class="avatar" style="background:${colorOf(id)}">${esc(face)}</span>`;
+};
+const isSpectator = () => !!S && !S.players.some(p => p.id === pid) && S.spectators.some(s => s.id === pid);
+
+// przyciski hosta przy graczu: przekaż hosta / usuń (drugie kliknięcie potwierdza)
+function hostTools(p) {
+  if (S.hostId !== pid || p.id === pid) return '';
+  return `<span class="host-tools">
+    ${p.connected ? `<button class="tool" data-act="host" data-id="${esc(p.id)}" title="Przekaż hosta">👑</button>` : ''}
+    <button class="tool danger" data-act="kick" data-id="${esc(p.id)}" title="Usuń z pokoju">✕</button></span>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.tool[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'host') {
+    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'Przekazać?'; setTimeout(() => render(), 2500); return; }
+    socket.emit('host', { id: b.dataset.id }, res => res?.error && toast(res.error));
+  } else {
+    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'Usunąć?'; setTimeout(() => render(), 2500); return; }
+    socket.emit('kick', { id: b.dataset.id }, res => res?.error && toast(res.error));
+  }
+});
+function renderSpectators(el) {
+  const sp = S.spectators.filter(s => s.connected);
+  el.classList.toggle('hidden', !sp.length);
+  el.innerHTML = sp.length ? `👀 Widzowie: ${sp.map(s => `<span class="spec">${esc(s.name)}${
+    S.hostId === pid ? ` <button class="tool danger" data-act="kick" data-id="${esc(s.id)}" title="Usuń">✕</button>` : ''}</span>`).join(', ')}` : '';
+}
 
 function toast(msg, good = false) {
   const t = $('toast');
@@ -149,6 +195,11 @@ function bigX() {
   board?.classList.remove('shake'); void board?.offsetWidth; board?.classList.add('shake');
 }
 
+$('avatar-picker').addEventListener('click', e => {
+  const b = e.target.closest('[data-av]');
+  if (b && !b.disabled) socket.emit('avatar', { emoji: b.dataset.av }, res => res?.error && toast(res.error));
+});
+
 // ---------- zdarzenia: dźwięki i efekty przy zmianie stanu ----------
 function events(prev, cur) {
   // nowy gracz w poczekalni
@@ -159,6 +210,8 @@ function events(prev, cur) {
     Sound.finale();
     FX.confetti(260);
     setTimeout(() => FX.confetti(160), 900);
+    const best = [...cur.players].sort((a, b) => b.score - a.score)[0];
+    if (best) setTimeout(() => Voice.gameOver(best.name), 1500);
     return;
   }
   if (cur.phase === 'final') return finalEvents(prev?.final, cur.final);
@@ -170,13 +223,15 @@ function events(prev, cur) {
   // początek rundy
   if (r.stage === 'intro' && !(sameRound && pr.stage === 'intro')) {
     Sound.intro();
+    const last = cur.roundNo >= cur.settings.rounds && cur.settings.rounds > 1;
+    setTimeout(() => Voice.round(cur.roundNo, last, r.category, r.multiplier), 700);
     return;
   }
   if (!sameRound) return;
 
   // zgłoszenia
   if (r.buzzOrder.length > pr.buzzOrder.length) Sound.buzz();
-  if (r.stage === 'buzz' && pr.stage === 'intro') Sound.whoosh();
+  if (r.stage === 'buzz' && pr.stage === 'intro') { Sound.whoosh(); Voice.buzz(); }
 
   // nowe odpowiedzi
   if (r.history.length > pr.history.length) {
@@ -186,13 +241,16 @@ function events(prev, cur) {
       if (h.stage === 'faceoff' && h.index === 0) {
         Sound.topHit();
         FX.flash('NAJLEPSZA ODPOWIEDŹ!', 'gold');
+        Voice.topHit(r.answers[0].text);
       } else {
         Sound.hit();
+        Voice.hit(r.answers[h.index]?.text || h.text);
       }
       toast(`${who}: „${h.text}” — jest! +${h.points}`, true);
     } else {
       Sound.wrong();
       bigX();
+      Voice.miss(h.status);
       const why = { miss: 'nie ma na tablicy', duplicate: 'już jest na tablicy', timeout: 'czas minął', absent: 'gracz nieobecny' }[h.status];
       toast(`${who}${h.text ? `: „${h.text}”` : ''} — ${why}`);
     }
@@ -200,14 +258,16 @@ function events(prev, cur) {
 
   // przejęcie kategorii po pojedynku
   if (r.stage === 'control' && pr.stage === 'faceoff') {
-    setTimeout(() => { Sound.whoosh(); FX.flash(`GRA: ${nameOf(r.controllerId).toUpperCase()}`, 'blue'); }, 700);
+    setTimeout(() => { Sound.whoosh(); FX.flash(`GRA: ${nameOf(r.controllerId).toUpperCase()}`, 'blue'); Voice.control(nameOf(r.controllerId)); }, 700);
   }
   // trzy błędy -> przejęcie
   if (r.stage === 'steal' && pr.stage !== 'steal') {
-    setTimeout(() => { Sound.drumroll(); FX.flash('PRZEJĘCIE!', 'red'); }, 800);
+    setTimeout(() => { Sound.drumroll(); FX.flash('PRZEJĘCIE!', 'red'); Voice.steal(nameOf(r.stealQueue[0])); }, 800);
+  } else if (r.stage === 'steal' && r.turn && r.turn !== pr.turn && r.si > 0) {
+    setTimeout(() => Voice.stealTurn(nameOf(r.turn)), 900);
   }
   // nikt nie trafił w pojedynku
-  if (r.banner && !pr.banner && r.stage === 'faceoff') Sound.whoosh();
+  if (r.banner && !pr.banner && r.stage === 'faceoff') { Sound.whoosh(); Voice.noHit(r.pass > 1); }
 
   // koniec rundy
   if (r.stage === 'end' && pr.stage !== 'end') {
@@ -219,6 +279,7 @@ function events(prev, cur) {
       if (r.stolen) FX.flash('PULA PRZEJĘTA!', 'red');
       const row = document.querySelector(`#g-scores li[data-id="${r.winnerId}"] .score`);
       FX.floatText(row, '+' + r.award);
+      Voice.roundEnd(nameOf(r.winnerId), r.award, r.stolen);
     }, 900);
   }
 }
@@ -226,6 +287,7 @@ function events(prev, cur) {
 // ---------- render ----------
 function render() {
   if (!S) return show('home');
+  $('spectator-badge').classList.toggle('hidden', !(isSpectator() && S.phase !== 'lobby'));
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
   if (S.phase === 'final') return renderFinal();
@@ -248,11 +310,22 @@ function renderLobby() {
       ${avatar(p.id)}<span class="grow">${esc(p.name)}</span>
       ${p.id === S.hostId ? '<span class="tag gold">HOST</span>' : ''}
       ${p.id === pid ? '<span class="tag">TY</span>' : ''}
+      ${hostTools(p)}
     </li>`).join('');
+  renderSpectators($('lobby-spectators'));
+  const me = S.players.find(p => p.id === pid);
+  $('avatar-box').classList.toggle('hidden', !me);
+  if (me) {
+    const taken = new Set(S.players.filter(p => p.id !== pid).map(p => p.avatar));
+    $('avatar-picker').innerHTML = S.avatars.map(a =>
+      `<button class="av ${a === me.avatar ? 'on' : ''}" data-av="${a}" ${taken.has(a) ? 'disabled' : ''}>${a}</button>`).join('');
+  }
 
   $('set-rounds').value = S.settings.rounds;
   $('set-time').value = S.settings.answerSeconds;
-  $('set-double').checked = S.settings.doubleLast;
+  $('set-stakes').value = S.settings.stakes;
+  $('mult-preview').innerHTML = S.multipliers.map((m, i) =>
+    `<span class="${m > 1 ? 'hot' : ''}" title="Runda ${i + 1}">×${m}</span>`).join('');
   $('set-final').checked = S.settings.final;
   $('set-final-time').value = S.settings.finalSeconds;
   $('row-final-time').classList.toggle('hidden', !S.settings.final);
@@ -286,7 +359,7 @@ function showIntro(key, title, sub, badge) {
 function renderIntro(r) {
   if (r.stage !== 'intro') { $('intro').classList.remove('show'); return; }
   const title = S.roundNo >= S.settings.rounds && S.settings.rounds > 1 ? 'OSTATNIA RUNDA' : `RUNDA ${S.roundNo}`;
-  showIntro(roundKey, title, r.category, r.multiplier > 1 ? 'PODWÓJNE PUNKTY!' : '');
+  showIntro(roundKey, title, r.category, r.multiplier === 3 ? 'POTRÓJNE PUNKTY!' : r.multiplier === 2 ? 'PODWÓJNE PUNKTY!' : '');
 }
 
 function renderGame() {
@@ -391,6 +464,11 @@ function renderAction(r, isHost) {
 
   if (r.stage === 'buzz') {
     const pos = r.buzzOrder.indexOf(pid);
+    if (isSpectator()) {
+      box.innerHTML = '<div class="waiting">Gracze się zgłaszają…</div>' +
+        `<div class="chips">${r.buzzOrder.map((id, i) => `<span class="chip">${i + 1}. ${esc(nameOf(id))}</span>`).join('')}</div>`;
+      return;
+    }
     const order = r.buzzOrder.map((id, i) => `<span class="chip">${i + 1}. ${esc(nameOf(id))}</span>`).join('');
     box.innerHTML = (pos >= 0
       ? `<div class="waiting">Zgłoszono! Jesteś <b>${pos + 1}.</b> w kolejce</div>`
@@ -452,10 +530,12 @@ function renderScores(r) {
     if (p.id === r.controllerId && !['intro', 'buzz', 'faceoff'].includes(r.stage)) tags.push('<span class="tag gold">GRA</span>');
     if (p.id === pid) tags.push('<span class="tag">TY</span>');
     if (!p.connected) tags.push('<span class="tag">offline</span>');
+    if (p.id === S.hostId) tags.push('<span class="tag gold">HOST</span>');
     return `<li data-id="${esc(p.id)}" class="${p.id === r.turn ? 'turn' : ''} ${p.connected ? '' : 'off'}">
       ${avatar(p.id)}<span class="grow">${esc(p.name)} ${tags.join(' ')}</span>
-      <span class="score">${p.score}</span></li>`;
+      ${hostTools(p)}<span class="score">${p.score}</span></li>`;
   }).join('');
+  renderSpectators($('g-spectators'));
 
   list.querySelectorAll('li').forEach(li => {
     const prevTop = before[li.dataset.id];
@@ -511,15 +591,21 @@ let finalKey = '';
 
 function finalEvents(pf, f) {
   if (!f) return;
-  if (!pf) { Sound.intro(); myFinal = []; return; }
-  if (f.stage === 'answer' && pf.stage === 'intro') Sound.whoosh();
+  if (!pf) {
+    Sound.intro(); myFinal = [];
+    setTimeout(() => Voice.finalIntro(nameOf(f.finalistId), S.limits.finalTarget), 700);
+    return;
+  }
+  if (f.stage === 'answer' && pf.stage === 'intro') { Sound.whoosh(); Voice.finalStart(); }
   if (f.stage === 'reveal' && pf.stage === 'answer') Sound.drumroll();
   if (f.revealed > pf.revealed) {
     const row = f.rows[f.revealed - 1];
     if (row.points > 0) Sound.hit(); else Sound.wrong();
+    Voice.finalReveal(row.text, row.points);
   }
   if (f.stage === 'done' && pf.stage !== 'done') {
     setTimeout(() => {
+      Voice.finalEnd(f.won, f.total, S.limits.finalTarget - f.total);
       if (f.won) {
         Sound.finale();
         FX.flash('WYGRANA!', 'gold');

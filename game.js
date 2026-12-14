@@ -6,7 +6,10 @@ const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 5;
 const MAX_STRIKES = 3;
 const FINAL_QUESTIONS = 5;
-const FINAL_TARGET = 100;   // w TV jest 200 na dwie osoby – u nas finał gra jedna osoba
+const FINAL_TARGET = 100;
+const MAX_SPECTATORS = 10;
+const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🐵', '🦉', '🐝',
+  '🦖', '🐳', '🍕', '🌵', '🍩', '🎸', '👽', '🤖', '👑', '🔥', '⚡', '🍀'];   // w TV jest 200 na dwie osoby – u nas finał gra jedna osoba
 
 function shuffle(arr) {
   const a = [...arr];
@@ -35,9 +38,11 @@ class Room {
     this.timing = { introMs: 3600, buzzMs: 6000, pauseMs: 2600, absentMs: 700, revealMs: 2400, ...(options.timing || {}) };
     this.packs = options.packs || PACKS;
     this.players = [];
+    this.spectators = [];   // dołączyli w trakcie gry – oglądają, grają od następnej
+    this.banned = new Set();
     this.hostId = null;
     this.settings = {
-      rounds: 5, answerSeconds: 20, doubleLast: true,
+      rounds: 5, answerSeconds: 20, stakes: 'rising', // none | double | rising
       packs: [this.packs[0].id], final: true, finalSeconds: 30,
     };
     this.final = null;
@@ -60,6 +65,17 @@ class Room {
   connectedPlayers() { return this.players.filter(p => p.connected); }
   allRevealed() { return this.round.answers.every(a => a.revealed); }
   isHost(id) { return this.hostId === id; }
+  // Mnożnik punktów w rundzie:
+  //  double – ostatnia runda ×2
+  //  rising – ostatnia ×3, przedostatnia ×2 (przy 2 rundach: ostatnia ×2)
+  multiplierFor(n) {
+    const total = this.settings.rounds;
+    const fromEnd = total - n; // 0 = ostatnia
+    if (total < 2 || this.settings.stakes === 'none') return 1;
+    if (this.settings.stakes === 'double') return fromEnd === 0 ? 2 : 1;
+    if (total === 2) return fromEnd === 0 ? 2 : 1;
+    return fromEnd === 0 ? 3 : fromEnd === 1 ? 2 : 1;
+  }
   pool() {
     const chosen = this.packs.filter(p => this.settings.packs.includes(p.id));
     return (chosen.length ? chosen : [this.packs[0]]).flatMap(p => p.categories);
@@ -74,8 +90,15 @@ class Room {
   }
 
   // ---------- gracze ----------
+  freeAvatar() {
+    const taken = new Set(this.players.map(p => p.avatar));
+    const free = AVATARS.filter(a => !taken.has(a));
+    return free[Math.floor(Math.random() * free.length)] || AVATARS[0];
+  }
+
   addPlayer(id, rawName) {
     const name = String(rawName || '').trim().slice(0, 16);
+    if (this.banned.has(id)) return { error: 'Host usunął Cię z tego pokoju.' };
     const existing = this.player(id);
     if (existing) {
       existing.connected = true;
@@ -83,26 +106,73 @@ class Room {
       this.changed();
       return {};
     }
-    if (this.phase !== 'lobby') return { error: 'Gra już trwa – poczekaj na następną.' };
-    if (this.players.length >= MAX_PLAYERS) return { error: `Pokój jest pełny (max ${MAX_PLAYERS} graczy).` };
+    const spec = this.spectators.find(s => s.id === id);
+    if (spec) { spec.connected = true; this.changed(); return { spectator: true }; }
     if (!name) return { error: 'Podaj imię.' };
-    if (this.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-      return { error: 'To imię jest już zajęte w tym pokoju.' };
+    const nameTaken = [...this.players, ...this.spectators].some(p => p.name.toLowerCase() === name.toLowerCase());
+    if (nameTaken) return { error: 'To imię jest już zajęte w tym pokoju.' };
+    if (this.phase !== 'lobby') {
+      if (this.spectators.length >= MAX_SPECTATORS) return { error: 'Za dużo widzów w pokoju.' };
+      this.spectators.push({ id, name, connected: true });
+      this.changed();
+      return { spectator: true };
     }
-    this.players.push({ id, name, score: 0, connected: true });
+    if (this.players.length >= MAX_PLAYERS) return { error: `Pokój jest pełny (max ${MAX_PLAYERS} graczy).` };
+    this.players.push({ id, name, score: 0, connected: true, avatar: this.freeAvatar() });
     if (!this.hostId) this.hostId = id;
     this.changed();
     return {};
   }
 
+  setAvatar(id, emoji) {
+    const p = this.player(id);
+    if (!p || this.phase !== 'lobby' || !AVATARS.includes(emoji)) return;
+    if (this.players.some(o => o.id !== id && o.avatar === emoji)) return { error: 'Ten avatar jest już zajęty.' };
+    p.avatar = emoji;
+    this.changed();
+  }
+
+  transferHost(by, target) {
+    if (!this.isHost(by) || by === target) return;
+    const p = this.player(target);
+    if (!p || !p.connected) return { error: 'Ten gracz jest offline.' };
+    this.hostId = target;
+    this.changed();
+  }
+
+  // Usunięcie gracza przez hosta – działa też w trakcie gry
+  kick(by, target) {
+    if (!this.isHost(by) || by === target) return;
+    if (!this.player(target) && !this.spectators.some(s => s.id === target)) return;
+    this.banned.add(target);
+    this.spectators = this.spectators.filter(s => s.id !== target);
+    this.players = this.players.filter(p => p.id !== target);
+    const r = this.round;
+    if (this.phase === 'playing' && r) {
+      if (r.turn === target) this.schedule(this.timing.absentMs, () => this.resolveTurn(target, null, 'absent'));
+      if (r.stage === 'buzz') { r.buzzOrder = r.buzzOrder.filter(id => id !== target); this.checkAllBuzzed(); }
+    }
+    if (this.phase === 'final' && this.final?.finalistId === target && this.final.stage === 'answer') this.finishFinalAnswers();
+    if (this.phase !== 'lobby' && this.players.length < MIN_PLAYERS) {
+      // za mało graczy – wracamy do poczekalni
+      this.clearTimer();
+      this.phase = 'lobby'; this.round = null; this.final = null; this.roundNo = 0;
+      this.players.forEach(p => { p.score = 0; });
+    }
+    this.changed();
+  }
+
   removePlayer(id) {
-    if (this.phase !== 'lobby') return;
+    this.spectators = this.spectators.filter(s => s.id !== id);
+    if (this.phase !== 'lobby') return this.changed();
     this.players = this.players.filter(p => p.id !== id);
     if (this.hostId === id) this.hostId = this.players[0]?.id || null;
     this.changed();
   }
 
   setConnected(id, connected) {
+    const spec = this.spectators.find(s => s.id === id);
+    if (spec) { spec.connected = connected; this.changed(); return; }
     const p = this.player(id);
     if (!p) return;
     p.connected = connected;
@@ -129,7 +199,7 @@ class Room {
     };
     this.settings.rounds = clamp(s.rounds, 1, 15, this.settings.rounds);
     this.settings.answerSeconds = clamp(s.answerSeconds, 5, 90, this.settings.answerSeconds);
-    if (typeof s.doubleLast === 'boolean') this.settings.doubleLast = s.doubleLast;
+    if (['none', 'double', 'rising'].includes(s.stakes)) this.settings.stakes = s.stakes;
     if (typeof s.final === 'boolean') this.settings.final = s.final;
     this.settings.finalSeconds = clamp(s.finalSeconds, 10, 90, this.settings.finalSeconds);
     if (Array.isArray(s.packs)) {
@@ -156,13 +226,13 @@ class Room {
 
   startRound() {
     const cat = this.pickCategory();
-    const isLast = this.roundNo === this.settings.rounds;
+
     this.round = {
       category: cat.name,
       answers: [...cat.answers]
         .sort((a, b) => b.points - a.points)
         .map(a => ({ text: a.text, points: a.points, aliases: a.aliases || [], revealed: false, by: null, late: false })),
-      multiplier: this.settings.doubleLast && isLast && this.settings.rounds > 1 ? 2 : 1,
+      multiplier: this.multiplierFor(this.roundNo),
       pot: 0,
       stage: 'buzz',
       pass: 1,
@@ -478,6 +548,11 @@ class Room {
     this.final = null;
     this.roundNo = 0;
     this.players = this.players.filter(p => p.connected);
+    for (const sp of this.spectators.filter(x => x.connected)) {
+      if (this.players.length >= MAX_PLAYERS) break;
+      this.players.push({ id: sp.id, name: sp.name, score: 0, connected: true, avatar: this.freeAvatar() });
+    }
+    this.spectators = this.spectators.filter(x => x.connected && !this.player(x.id));
     this.players.forEach(p => { p.score = 0; });
     if (!this.player(this.hostId)) this.hostId = this.players[0]?.id || null;
     this.changed();
@@ -515,7 +590,10 @@ class Room {
       packs: this.packs.map(p => ({ id: p.id, name: p.name, emoji: p.emoji, count: p.categories.length })),
       final: this.finalState(),
       limits: { finalTarget: FINAL_TARGET, finalQuestions: FINAL_QUESTIONS, revealMs: this.timing.revealMs, min: MIN_PLAYERS, max: MAX_PLAYERS, strikes: MAX_STRIKES, buzzMs: this.timing.buzzMs, introMs: this.timing.introMs },
-      players: this.players.map(({ id, name, score, connected }) => ({ id, name, score, connected })),
+      players: this.players.map(({ id, name, score, connected, avatar }) => ({ id, name, score, connected, avatar })),
+      spectators: this.spectators.map(({ id, name, connected }) => ({ id, name, connected })),
+      avatars: AVATARS,
+      multipliers: Array.from({ length: this.settings.rounds }, (_, i) => this.multiplierFor(i + 1)),
       round: r && {
         category: r.category,
         multiplier: r.multiplier,

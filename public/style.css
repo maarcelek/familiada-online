@@ -294,11 +294,13 @@ form.glow input { border-color: var(--gold); animation: inputGlow 1.4s infinite 
 .final li { animation: finalIn .6s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes finalIn { from { opacity: 0; transform: translateY(30px) scale(.8); } to { opacity: 1; transform: none; } }
 
-/* przycisk dźwięku */
+/* przyciski dźwięku i głosu */
+.corner-buttons { position: fixed; right: 14px; bottom: 14px; z-index: 50; display: flex; gap: 8px; }
 .mute {
-  position: fixed; right: 14px; bottom: 14px; z-index: 50; width: 44px; height: 44px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--line); background: rgba(7,16,51,.8); font-size: 20px; cursor: pointer;
 }
+.mute.off { opacity: .4; filter: grayscale(1); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -335,3 +337,40 @@ form.glow input { border-color: var(--gold); animation: inputGlow 1.4s infinite 
 .won { display: inline-block; background: var(--green); color: #052; font-weight: 800; padding: 2px 10px; border-radius: 8px; animation: pulse 1s infinite; }
 .final-result { text-align: center; font-size: 18px; margin-bottom: 14px; padding: 12px; border-radius: 12px; background: rgba(255,210,63,.1); border: 1px solid rgba(255,210,63,.3); }
 #final-form .btn { flex: none; }
+
+/* ---------- mnożniki ---------- */
+.mult-preview { display: flex; gap: 6px; margin: -4px 0 14px; flex-wrap: wrap; }
+.mult-preview span { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.08); color: var(--muted); }
+.mult-preview span.hot { background: var(--red); color: #fff; }
+
+/* ---------- avatary ---------- */
+.avatar { font-size: 16px; line-height: 1; }
+.avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; margin-bottom: 16px; }
+.av {
+  font-size: 22px; height: 40px; border-radius: 10px; cursor: pointer;
+  background: rgba(0,0,0,.25); border: 1px solid var(--line); transition: transform .15s;
+}
+.av:hover:not(:disabled) { transform: scale(1.15); }
+.av.on { border-color: var(--gold); background: rgba(255,210,63,.2); box-shadow: 0 0 12px rgba(255,210,63,.35); }
+.av:disabled { opacity: .2; cursor: not-allowed; }
+
+/* ---------- narzędzia hosta ---------- */
+.host-tools { display: inline-flex; gap: 4px; }
+.tool {
+  font: inherit; font-size: 13px; padding: 3px 7px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); opacity: .55; transition: .15s;
+}
+.plist li:hover .tool, .tool.confirm { opacity: 1; }
+.tool.danger:hover, .tool.danger.confirm { background: var(--red); border-color: var(--red); color: #fff; }
+.tool.confirm:not(.danger) { background: var(--gold); color: #1b1300; }
+@media (hover: none) { .tool { opacity: 1; } }
+
+/* ---------- widzowie ---------- */
+.spectators { font-size: 13px; color: var(--muted); margin: 0 0 14px; padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,.2); }
+aside .spectators { margin-top: 14px; }
+.spec { white-space: nowrap; }
+.spectator-badge {
+  position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 45;
+  background: rgba(7,16,51,.9); border: 1px solid var(--gold); color: var(--gold);
+  padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+}

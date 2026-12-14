@@ -93,7 +93,7 @@ io.on('connection', socket => {
     const res = room.addPlayer(pid, name);
     if (res.error) return cb(res);
     attach(room, pid);
-    cb({ code: room.code });
+    cb({ code: room.code, spectator: !!res.spectator });
     broadcast(room);
   });
 
@@ -113,6 +113,22 @@ io.on('connection', socket => {
   socket.on('next', withRoom((room, pid) => room.next(pid)));
   socket.on('final-answer', withRoom((room, pid, p) => room.finalAnswer(pid, p && p.text)));
   socket.on('final-end', withRoom((room, pid) => room.endFinal(pid)));
+  socket.on('avatar', withRoom((room, pid, p) => room.setAvatar(pid, p && p.emoji)));
+  socket.on('host', withRoom((room, pid, p) => room.transferHost(pid, p && p.id)));
+  socket.on('kick', withRoom((room, pid, p) => {
+    const target = p && p.id;
+    const res = room.kick(pid, target);
+    // wyrzucony dostaje komunikat i zostaje odłączony od pokoju
+    for (const [, s] of io.of('/').sockets) {
+      if (s.data.code === room.code && s.data.pid === target) {
+        s.emit('kicked');
+        s.leave(room.code);
+        s.data.code = null;
+      }
+    }
+    room.sockets?.delete(target);
+    return res;
+  }));
   socket.on('lobby', withRoom((room, pid) => room.backToLobby(pid)));
   socket.on('leave', withRoom((room, pid) => {
     socket.leave(room.code);

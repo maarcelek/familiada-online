@@ -48,6 +48,11 @@
         <div class="card">
           <h3>Gracze <span id="pcount" class="muted"></span></h3>
           <ul id="lobby-players" class="plist"></ul>
+          <div id="lobby-spectators" class="spectators hidden"></div>
+          <div id="avatar-box">
+            <h3>Twój avatar</h3>
+            <div id="avatar-picker" class="avatar-picker"></div>
+          </div>
           <div id="settings">
             <h3>Ustawienia</h3>
             <label class="field row">Liczba rund
@@ -56,7 +61,14 @@
             <label class="field row">Czas na odpowiedź
               <select id="set-time"></select>
             </label>
-            <label class="check"><input type="checkbox" id="set-double"> Ostatnia runda za podwójne punkty</label>
+            <label class="field row">Mnożniki punktów
+              <select id="set-stakes">
+                <option value="rising">Rosnące (×2, ×3 na koniec)</option>
+                <option value="double">Podwójna ostatnia runda</option>
+                <option value="none">Bez mnożników</option>
+              </select>
+            </label>
+            <div id="mult-preview" class="mult-preview"></div>
             <label class="check"><input type="checkbox" id="set-final"> Finał dla lidera (5 pytań na czas)</label>
             <label class="field row" id="row-final-time">Czas w finale
               <select id="set-final-time"></select>
@@ -97,6 +109,7 @@
             <h3>Wyniki</h3>
             <ul id="g-scores" class="plist scores"></ul>
           </div>
+          <div id="g-spectators" class="spectators hidden"></div>
           <div class="card">
             <h3>Odpowiedzi w rundzie</h3>
             <ul id="g-feed" class="feed"></ul>
@@ -141,13 +154,18 @@
     <div class="intro-cat" id="intro-cat"></div>
   </div>
 
-  <button id="btn-mute" class="mute" title="Dźwięk">🔊</button>
+  <div class="corner-buttons">
+    <button id="btn-voice" class="mute" title="Głos prowadzącego">🗣️</button>
+    <button id="btn-mute" class="mute" title="Dźwięk">🔊</button>
+  </div>
+  <div id="spectator-badge" class="spectator-badge hidden">👀 Oglądasz grę — zagrasz od następnej</div>
   <div id="toast" class="toast"></div>
   <div id="bigx" class="bigx">✕</div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="sound.js"></script>
   <script src="fx.js"></script>
+  <script src="voice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
