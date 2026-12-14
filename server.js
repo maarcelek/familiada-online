@@ -111,6 +111,8 @@ io.on('connection', socket => {
   socket.on('buzz', withRoom((room, pid) => room.buzz(pid)));
   socket.on('answer', withRoom((room, pid, p) => room.answer(pid, p && p.text)));
   socket.on('next', withRoom((room, pid) => room.next(pid)));
+  socket.on('final-answer', withRoom((room, pid, p) => room.finalAnswer(pid, p && p.text)));
+  socket.on('final-end', withRoom((room, pid) => room.endFinal(pid)));
   socket.on('lobby', withRoom((room, pid) => room.backToLobby(pid)));
   socket.on('leave', withRoom((room, pid) => {
     socket.leave(room.code);

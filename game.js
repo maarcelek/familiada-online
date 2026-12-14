@@ -1,10 +1,12 @@
 'use strict';
 const { matchAnswer } = require('./matcher');
-const CATEGORIES = require('./data/categories.json');
+const PACKS = require('./data/packs.json');
 
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 5;
 const MAX_STRIKES = 3;
+const FINAL_QUESTIONS = 5;
+const FINAL_TARGET = 100;   // w TV jest 200 na dwie osoby – u nas finał gra jedna osoba
 
 function shuffle(arr) {
   const a = [...arr];
@@ -30,11 +32,15 @@ class Room {
   constructor(code, onChange, options = {}) {
     this.code = code;
     this.onChange = onChange || (() => {});
-    this.timing = { buzzMs: 6000, pauseMs: 2200, absentMs: 700, ...(options.timing || {}) };
-    this.categories = options.categories || CATEGORIES;
+    this.timing = { introMs: 3600, buzzMs: 6000, pauseMs: 2600, absentMs: 700, revealMs: 2400, ...(options.timing || {}) };
+    this.packs = options.packs || PACKS;
     this.players = [];
     this.hostId = null;
-    this.settings = { rounds: 5, answerSeconds: 20, doubleLast: true };
+    this.settings = {
+      rounds: 5, answerSeconds: 20, doubleLast: true,
+      packs: [this.packs[0].id], final: true, finalSeconds: 30,
+    };
+    this.final = null;
     this.phase = 'lobby'; // lobby | playing | gameover
     this.roundNo = 0;
     this.round = null;
@@ -54,6 +60,18 @@ class Room {
   connectedPlayers() { return this.players.filter(p => p.connected); }
   allRevealed() { return this.round.answers.every(a => a.revealed); }
   isHost(id) { return this.hostId === id; }
+  pool() {
+    const chosen = this.packs.filter(p => this.settings.packs.includes(p.id));
+    return (chosen.length ? chosen : [this.packs[0]]).flatMap(p => p.categories);
+  }
+  pickCategory() {
+    const all = this.pool();
+    let free = all.filter(c => !this.used.has(c.name));
+    if (!free.length) { this.used.clear(); free = [...all]; }
+    const cat = free[Math.floor(Math.random() * free.length)];
+    this.used.add(cat.name);
+    return cat;
+  }
 
   // ---------- gracze ----------
   addPlayer(id, rawName) {
@@ -97,6 +115,9 @@ class Room {
       if (r.turn === id && r.deadline) this.schedule(this.timing.absentMs, () => this.resolveTurn(id, null, 'absent'));
       if (r.stage === 'buzz') this.checkAllBuzzed();
     }
+    if (!connected && this.phase === 'final' && this.final?.stage === 'answer' && this.final.finalistId === id) {
+      this.finishFinalAnswers();
+    }
     this.changed();
   }
 
@@ -109,6 +130,12 @@ class Room {
     this.settings.rounds = clamp(s.rounds, 1, 15, this.settings.rounds);
     this.settings.answerSeconds = clamp(s.answerSeconds, 5, 90, this.settings.answerSeconds);
     if (typeof s.doubleLast === 'boolean') this.settings.doubleLast = s.doubleLast;
+    if (typeof s.final === 'boolean') this.settings.final = s.final;
+    this.settings.finalSeconds = clamp(s.finalSeconds, 10, 90, this.settings.finalSeconds);
+    if (Array.isArray(s.packs)) {
+      const ids = s.packs.filter(id => this.packs.some(p => p.id === id));
+      if (ids.length) this.settings.packs = ids;
+    }
     this.changed();
   }
 
@@ -119,6 +146,8 @@ class Room {
     this.players = this.players.filter(p => p.connected);
     if (this.players.length < MIN_PLAYERS) return { error: `Potrzeba co najmniej ${MIN_PLAYERS} graczy.` };
     this.players.forEach(p => { p.score = 0; });
+    this.used.clear();
+    this.final = null;
     this.phase = 'playing';
     this.roundNo = 1;
     this.startRound();
@@ -126,10 +155,7 @@ class Room {
   }
 
   startRound() {
-    let pool = this.categories.filter(c => !this.used.has(c.name));
-    if (!pool.length) { this.used.clear(); pool = [...this.categories]; }
-    const cat = pool[Math.floor(Math.random() * pool.length)];
-    this.used.add(cat.name);
+    const cat = this.pickCategory();
     const isLast = this.roundNo === this.settings.rounds;
     this.round = {
       category: cat.name,
@@ -153,8 +179,16 @@ class Room {
       award: 0,
       banner: null,
       history: [],
+      topHitId: null,
     };
-    this.beginBuzz();
+    if (this.timing.introMs > 0) {
+      // Plansza „RUNDA X” + odsłonięcie kategorii
+      this.round.stage = 'intro';
+      this.schedule(this.timing.introMs, () => this.beginBuzz());
+      this.changed();
+    } else {
+      this.beginBuzz();
+    }
   }
 
   beginBuzz() {
@@ -253,6 +287,8 @@ class Room {
     if (r.stage === 'faceoff') {
       r.faceoff[id] = hit ? index : null;
       r.qi++;
+      // Trafienie odpowiedzi nr 1 kończy pojedynek – kategoria od razu dla tego gracza
+      if (hit && index === 0) { r.topHitId = id; return this.resolveFaceoff(); }
       if (r.qi < r.queue.length && !this.allRevealed()) return this.giveTurn(r.queue[r.qi]);
       return this.resolveFaceoff();
     }
@@ -301,7 +337,9 @@ class Room {
     if (this.allRevealed()) return this.finishRound(r.controllerId, false);
     r.stage = 'control';
     r.strikes = 0;
-    r.banner = `${this.player(r.controllerId).name} gra kategorię!`;
+    r.banner = r.topHitId
+      ? `${this.player(r.controllerId).name} trafia NAJLEPSZĄ odpowiedź i gra kategorię!`
+      : `${this.player(r.controllerId).name} gra kategorię!`;
     this.pause(() => { r.banner = null; this.giveTurn(r.controllerId); });
   }
 
@@ -342,8 +380,9 @@ class Room {
     const r = this.round;
     if (!this.isHost(by) || this.phase !== 'playing' || !r || r.stage !== 'end') return;
     if (this.roundNo >= this.settings.rounds) {
-      this.phase = 'gameover';
       this.round = null;
+      if (this.settings.final) return this.startFinal();
+      this.phase = 'gameover';
       this.changed();
       return;
     }
@@ -351,16 +390,117 @@ class Room {
     this.startRound();
   }
 
+  // ---------- FINAŁ ----------
+  // Lider gry odpowiada na 5 kategorii na czas; odpowiedzi odsłaniane są po kolei.
+  startFinal() {
+    this.clearTimer();
+    const ranking = [...this.players].sort((a, b) => b.score - a.score);
+    const finalist = ranking.find(p => p.connected) || ranking[0];
+    const questions = Array.from({ length: FINAL_QUESTIONS }, () => {
+      const cat = this.pickCategory();
+      return { category: cat.name, answers: [...cat.answers].sort((a, b) => b.points - a.points) };
+    });
+    this.phase = 'final';
+    this.final = {
+      finalistId: finalist.id,
+      questions,
+      answers: [],          // { text, index, points }
+      stage: 'intro',       // intro | answer | reveal | done
+      deadline: null,
+      revealed: 0,
+      total: 0,
+      won: false,
+    };
+    this.schedule(this.timing.introMs, () => this.beginFinalAnswers());
+    this.changed();
+  }
+
+  beginFinalAnswers() {
+    const f = this.final;
+    f.stage = 'answer';
+    const p = this.player(f.finalistId);
+    if (!p || !p.connected) return this.finishFinalAnswers();
+    const ms = this.settings.finalSeconds * 1000;
+    f.deadline = Date.now() + ms;
+    this.schedule(ms + 400, () => this.finishFinalAnswers());
+    this.changed();
+  }
+
+  finalAnswer(id, text) {
+    const f = this.final;
+    if (this.phase !== 'final' || !f || f.stage !== 'answer' || f.finalistId !== id) return { error: 'Teraz nie można odpowiadać.' };
+    const i = f.answers.length;
+    if (i >= FINAL_QUESTIONS) return {};
+    const t = String(text || '').trim().slice(0, 40);
+    const q = f.questions[i];
+    const m = t ? matchAnswer(t, q.answers) : { index: -1 };
+    f.answers.push({ text: t, index: m.index, points: m.index >= 0 ? q.answers[m.index].points : 0 });
+    if (f.answers.length >= FINAL_QUESTIONS) this.finishFinalAnswers();
+    else this.changed();
+    return {};
+  }
+
+  finishFinalAnswers() {
+    const f = this.final;
+    if (!f || f.stage !== 'answer' && f.stage !== 'intro') return;
+    this.clearTimer();
+    while (f.answers.length < FINAL_QUESTIONS) f.answers.push({ text: '', index: -1, points: 0 });
+    f.stage = 'reveal';
+    f.deadline = null;
+    f.revealed = 0;
+    this.changed();
+    const step = () => {
+      f.total += f.answers[f.revealed].points;
+      f.revealed++;
+      if (f.revealed >= FINAL_QUESTIONS) {
+        f.stage = 'done';
+        f.won = f.total >= FINAL_TARGET;
+        this.changed();
+        return;
+      }
+      this.changed();
+      this.schedule(this.timing.revealMs, step);
+    };
+    this.schedule(this.timing.revealMs, step);
+  }
+
+  endFinal(by) {
+    if (!this.isHost(by) || this.phase !== 'final' || this.final?.stage !== 'done') return;
+    this.phase = 'gameover';
+    this.changed();
+  }
+
   backToLobby(by) {
     if (!this.isHost(by)) return;
     this.clearTimer();
     this.phase = 'lobby';
     this.round = null;
+    this.final = null;
     this.roundNo = 0;
     this.players = this.players.filter(p => p.connected);
     this.players.forEach(p => { p.score = 0; });
     if (!this.player(this.hostId)) this.hostId = this.players[0]?.id || null;
     this.changed();
+  }
+
+  finalState() {
+    const f = this.final;
+    if (!f) return null;
+    return {
+      finalistId: f.finalistId,
+      stage: f.stage,
+      deadline: f.deadline,
+      answered: f.answers.length,
+      revealed: f.revealed,
+      total: f.total,
+      won: f.won,
+      questions: f.questions.map(q => q.category),
+      // odpowiedzi finalisty są tajne aż do odsłonięcia (finalista widzi swoje u siebie)
+      rows: f.answers.slice(0, f.revealed).map((a, i) => ({
+        text: a.text, points: a.points, index: a.index,
+        best: f.questions[i].answers[0].text, bestPoints: f.questions[i].answers[0].points,
+      })),
+    };
   }
 
   // ---------- stan wysyłany do klientów (bez nieodkrytych odpowiedzi!) ----------
@@ -372,7 +512,9 @@ class Room {
       phase: this.phase,
       settings: this.settings,
       roundNo: this.roundNo,
-      limits: { min: MIN_PLAYERS, max: MAX_PLAYERS, strikes: MAX_STRIKES, buzzMs: this.timing.buzzMs },
+      packs: this.packs.map(p => ({ id: p.id, name: p.name, emoji: p.emoji, count: p.categories.length })),
+      final: this.finalState(),
+      limits: { finalTarget: FINAL_TARGET, finalQuestions: FINAL_QUESTIONS, revealMs: this.timing.revealMs, min: MIN_PLAYERS, max: MAX_PLAYERS, strikes: MAX_STRIKES, buzzMs: this.timing.buzzMs, introMs: this.timing.introMs },
       players: this.players.map(({ id, name, score, connected }) => ({ id, name, score, connected })),
       round: r && {
         category: r.category,
@@ -393,6 +535,7 @@ class Room {
         winnerId: r.winnerId,
         stolen: r.stolen,
         award: r.award,
+        topHitId: r.topHitId,
         banner: r.banner,
         history: r.history,
         answers: r.answers.map((a, i) => a.revealed

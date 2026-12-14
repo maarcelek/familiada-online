@@ -28,12 +28,22 @@ Darmowy serwer zasypia po 15 minutach bez ruchu. Pierwsze wejście potem trwa ok
 
 1. **Losowanie kategorii.** Każda kategoria ma 6 odpowiedzi, posortowanych od najczęściej udzielanej. Im wyżej na tablicy, tym więcej punktów.
 2. **Zgłoszenie.** Przez 6 sekund gracze klikają „ZGŁASZAM SIĘ” (albo spację). Kolejność zgłoszeń ustala, kto odpowiada pierwszy. Kto się nie zgłosi, odpowiada na końcu.
-3. **Pojedynek.** Każdy gracz podaje jedną odpowiedź. Trafienia odkrywają się na tablicy, a ich punkty trafiają do puli.
+3. **Pojedynek.** Każdy gracz podaje jedną odpowiedź. Trafienia odkrywają się na tablicy, a ich punkty trafiają do puli. **Kto trafi odpowiedź nr 1, od razu wygrywa pojedynek** i pozostali już nie odpowiadają.
 4. **Kontrola.** Kategorię dostaje gracz, którego odpowiedź jest najwyżej na tablicy. Odpowiada dalej, dopóki nie zrobi 3 błędów. Jeśli odkryje całą tablicę, bierze pulę.
 5. **Przejęcie.** Po 3 błędach kategoria przechodzi do gracza z drugą najlepszą odpowiedzią z pojedynku, potem do trzeciego itd. Na końcu kolejki są gracze, którzy w pojedynku spudłowali. Każdy ma **jedną** szansę. Pierwsza trafiona odpowiedź zabiera **całą pulę**. Jeśli nikt nie trafi, pulę dostaje gracz, który grał kategorię.
 6. **Nikt nie trafił w pojedynku?** Jest druga próba, a jeśli i ona nie wyjdzie, losowana jest nowa kategoria.
 7. Za błąd liczy się też: odpowiedź, której nie ma na tablicy, odpowiedź już odkryta oraz koniec czasu.
 8. Ostatnia runda może być za podwójne punkty (ustawienie w poczekalni).
+9. **Finał** (można wyłączyć): lider gry dostaje 5 kategorii i np. 30 sekund na odpowiedzi do wszystkich. Można spasować. Potem odpowiedzi odsłaniają się po kolei. Jeśli suma dojdzie do **100 pkt**, finał jest wygrany. W TV cel to 200, ale tam grają dwie osoby. Wynik finału pokazuje się na ekranie końcowym i nie zmienia klasyfikacji.
+
+## Paczki kategorii
+
+Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (36), 🎄 Święta i zima, 🚗 PRL, 💍 Wesele, 🎮 Gry wideo, ⚽ Sport (po 10). Kategorie do rund i finału losowane są z wybranych paczek bez powtórzeń.
+
+## Oprawa
+
+Plansza „RUNDA X” z kategorią wpisywaną litera po literze, rozkładanie tablicy, obracanie trafionych odpowiedzi, trzęsienie tablicy i wielki czerwony X przy błędzie, napisy „NAJLEPSZA ODPOWIEDŹ!” i „PRZEJĘCIE!”, nabijanie punktów, konfetti po rundzie i na koniec gry.
+Dźwięki są generowane w przeglądarce (Web Audio), więc nie ma plików mp3: dzwonek przy trafieniu, brzęczyk przy błędzie, werbel przy przejęciu, fanfary, tykanie ostatnich 5 sekund. Przycisk 🔊 w prawym dolnym rogu wycisza grę.
 
 ## Struktura
 
@@ -41,14 +51,14 @@ Darmowy serwer zasypia po 15 minutach bez ruchu. Pierwsze wejście potem trwa ok
 server.js              serwer HTTP + Socket.io, pokoje, kody, kod QR (/qr/KOD)
 game.js                cała logika rundy (klasa Room), niezależna od sieci
 matcher.js             dopasowywanie odpowiedzi: wielkość liter, polskie znaki, literówki, aliasy
-data/categories.json   36 startowych kategorii po 6 odpowiedzi
-public/                klient: index.html, style.css, app.js
+data/packs.json        paczki kategorii (każda: id, nazwa, emoji, lista kategorii)
+public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty)
 test/                  testy logiki (node --test)
 ```
 
 ## Dodawanie kategorii
 
-Dopisz obiekt do `data/categories.json`:
+Dopisz kategorię do wybranej paczki w `data/packs.json` (do tablicy `categories`). Możesz też dodać całą nową paczkę: `{ "id": "moja", "name": "Moja paczka", "emoji": "⭐", "categories": [...] }`. Format kategorii:
 
 ```json
 { "name": "Coś, co jest w piórniku", "answers": [

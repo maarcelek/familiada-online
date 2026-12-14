@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const { Room } = require('../game');
 const { matchAnswer } = require('../matcher');
 
-const CAT = [{
+const CAT_LIST = [{
   name: 'W lodówce',
   answers: [
     { text: 'Mleko', points: 27, aliases: [] },
@@ -15,13 +15,14 @@ const CAT = [{
     { text: 'Jogurt', points: 7, aliases: [] },
   ],
 }];
-const timing = { buzzMs: 20, pauseMs: 5, absentMs: 5 };
+const PACKS = [{ id: 'test', name: 'Test', emoji: '', categories: CAT_LIST }];
+const timing = { introMs: 0, revealMs: 5, buzzMs: 20, pauseMs: 5, absentMs: 5 };
 const rooms = [];
 test.after(() => rooms.forEach(r => r.destroy()));
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 function setup() {
-  const room = new Room('TEST', () => {}, { timing, categories: CAT });
+  const room = new Room('TEST', () => {}, { timing, packs: PACKS });
   room.addPlayer('A', 'Ania'); room.addPlayer('B', 'Bartek'); room.addPlayer('C', 'Celina');
   room.start('A');
   rooms.push(room);
@@ -37,7 +38,7 @@ async function faceoff(room, order, answers) {
 }
 
 test('dopasowanie odpowiedzi', () => {
-  const a = CAT[0].answers;
+  const a = CAT_LIST[0].answers;
   assert.equal(matchAnswer('MASŁO', a).index, 1);
   assert.equal(matchAnswer('maslo', a).index, 1);
   assert.equal(matchAnswer('masła', a).index, 1);
@@ -73,7 +74,7 @@ test('scenariusz z opisu: masło przejmuje, grający pudłuje, przejęcie zabier
 
 test('nikt nie przejmie -> pula dla grającego', async () => {
   const room = setup();
-  await faceoff(room, ['B', 'A', 'C'], ['ser', 'mleko', 'nic']);
+  await faceoff(room, ['B', 'C', 'A'], ['ser', 'nic', 'mleko']);
   const r = room.round;
   assert.equal(r.controllerId, 'A');
   ['x', 'y', 'z'].forEach(t => room.answer('A', t));
@@ -87,10 +88,24 @@ test('nikt nie przejmie -> pula dla grającego', async () => {
 
 test('odkrycie całej tablicy daje pulę grającemu', async () => {
   const room = setup();
-  await faceoff(room, ['A', 'B', 'C'], ['mleko', 'ser', 'nic']);
+  await faceoff(room, ['B', 'C', 'A'], ['ser', 'nic', 'mleko']);
   ['masło', 'jajka', 'szynka', 'jogurt'].forEach(t => room.answer('A', t));
   assert.equal(room.round.stage, 'end');
   assert.equal(room.player('A').score, 90);
+});
+
+test('trafienie nr 1 w pojedynku od razu daje kategorię', async () => {
+  const room = setup();
+  ['B', 'A', 'C'].forEach(id => room.buzz(id));
+  room.answer('B', 'ser');            // #4
+  room.answer('A', 'mleko');          // #1 -> koniec pojedynku, C nie odpowiada
+  await wait(15);
+  const r = room.round;
+  assert.equal(r.stage, 'control');
+  assert.equal(r.controllerId, 'A');
+  assert.equal(r.topHitId, 'A');
+  assert.deepEqual(r.stealQueue, ['B', 'C']);
+  assert.equal(r.turn, 'A');
 });
 
 test('czas minął = błąd', async () => {
@@ -102,4 +117,27 @@ test('czas minął = błąd', async () => {
   assert.equal(room.round.pass, 2);                  // nikt nie trafił -> druga próba
   assert.ok(['buzz', 'faceoff'].includes(room.round.stage));
   room.destroy();
+});
+
+test('finał: lider odpowiada na 5 pytań, punkty liczone po odsłonięciu', async () => {
+  const room = setup();
+  room.settings.rounds = 1;
+  await faceoff(room, ['B', 'C', 'A'], ['ser', 'nic', 'mleko']);
+  ['masło', 'jajka', 'szynka', 'jogurt'].forEach(t => room.answer('A', t));   // A: 90 pkt
+  room.next('A');
+  assert.equal(room.phase, 'final');
+  assert.equal(room.final.finalistId, 'A');
+  await wait(15);                                   // intro (0 ms) -> answer
+  assert.equal(room.final.stage, 'answer');
+  assert.ok(room.finalAnswer('B', 'mleko').error);  // tylko finalista
+  ['mleko', 'masło', '', 'xyz', 'jajka'].forEach(t => room.finalAnswer('A', t));
+  assert.equal(room.final.stage, 'reveal');
+  assert.equal(room.publicState().final.rows.length, 0);  // nic nie wycieka przed odsłonięciem
+  await wait(80);
+  const f = room.publicState().final;
+  assert.equal(f.stage, 'done');
+  assert.equal(f.total, 27 + 18 + 15);
+  assert.equal(f.won, false);
+  room.endFinal('A');
+  assert.equal(room.phase, 'gameover');
 });

@@ -57,6 +57,12 @@
               <select id="set-time"></select>
             </label>
             <label class="check"><input type="checkbox" id="set-double"> Ostatnia runda za podwójne punkty</label>
+            <label class="check"><input type="checkbox" id="set-final"> Finał dla lidera (5 pytań na czas)</label>
+            <label class="field row" id="row-final-time">Czas w finale
+              <select id="set-final-time"></select>
+            </label>
+            <h3>Paczki kategorii</h3>
+            <div id="packs" class="packs"></div>
           </div>
           <button id="btn-start" class="btn primary wide">Start gry</button>
           <p id="lobby-wait" class="hint center"></p>
@@ -99,20 +105,49 @@
       </div>
     </section>
 
+    <!-- FINAŁ -->
+    <section id="screen-final" class="screen hidden">
+      <header class="topbar">
+        <div class="final-tag">FINAŁ</div>
+        <div class="muted">Gra: <b id="f-name"></b></div>
+      </header>
+      <div class="board final-board">
+        <div class="board-title">FINAŁ</div>
+        <ol id="f-rows" class="answers final-rows"></ol>
+        <div class="board-foot">
+          <div class="target">CEL <span id="f-target"></span></div>
+          <div class="pot">SUMA <span id="f-total">0</span></div>
+        </div>
+      </div>
+      <div class="timer"><div id="f-timer"></div></div>
+      <div id="f-action" class="action"></div>
+    </section>
+
     <!-- KONIEC GRY -->
     <section id="screen-over" class="screen hidden">
       <h2 class="title">Koniec gry!</h2>
       <div class="card narrow">
+        <div id="final-result" class="final-result hidden"></div>
         <ol id="final" class="final"></ol>
         <div id="over-actions"></div>
       </div>
     </section>
   </div>
 
+  <!-- Plansza początku rundy -->
+  <div id="intro" class="intro">
+    <div class="intro-round" id="intro-round"></div>
+    <div class="intro-mult hidden" id="intro-mult">PODWÓJNE PUNKTY!</div>
+    <div class="intro-cat" id="intro-cat"></div>
+  </div>
+
+  <button id="btn-mute" class="mute" title="Dźwięk">🔊</button>
   <div id="toast" class="toast"></div>
   <div id="bigx" class="bigx">✕</div>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="sound.js"></script>
+  <script src="fx.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
