@@ -1,0 +1,3778 @@
+[
+ {
+  "id": "klasyczny",
+  "name": "Klasyczny",
+  "emoji": "📺",
+  "categories": [
+   {
+    "name": "Co można znaleźć w lodówce",
+    "answers": [
+     {
+      "text": "Mleko",
+      "points": 27,
+      "aliases": [
+       "mleka"
+      ]
+     },
+     {
+      "text": "Masło",
+      "points": 18,
+      "aliases": [
+       "masla"
+      ]
+     },
+     {
+      "text": "Jajka",
+      "points": 15,
+      "aliases": [
+       "jajko",
+       "jaja",
+       "jajek"
+      ]
+     },
+     {
+      "text": "Ser",
+      "points": 13,
+      "aliases": [
+       "sery",
+       "ser zolty",
+       "serek"
+      ]
+     },
+     {
+      "text": "Wędlina",
+      "points": 10,
+      "aliases": [
+       "szynka",
+       "kielbasa",
+       "parowki",
+       "wedliny"
+      ]
+     },
+     {
+      "text": "Jogurt",
+      "points": 7,
+      "aliases": [
+       "jogurty",
+       "kefir"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zwierzę domowe",
+    "answers": [
+     {
+      "text": "Pies",
+      "points": 35,
+      "aliases": [
+       "psy",
+       "piesek"
+      ]
+     },
+     {
+      "text": "Kot",
+      "points": 30,
+      "aliases": [
+       "koty",
+       "kotek"
+      ]
+     },
+     {
+      "text": "Chomik",
+      "points": 10,
+      "aliases": [
+       "chomiki"
+      ]
+     },
+     {
+      "text": "Rybki",
+      "points": 8,
+      "aliases": [
+       "ryba",
+       "ryby",
+       "rybka"
+      ]
+     },
+     {
+      "text": "Papuga",
+      "points": 6,
+      "aliases": [
+       "papugi",
+       "kanarek",
+       "ptak"
+      ]
+     },
+     {
+      "text": "Królik",
+      "points": 5,
+      "aliases": [
+       "kroliki"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co zabierasz na plażę",
+    "answers": [
+     {
+      "text": "Ręcznik",
+      "points": 26,
+      "aliases": [
+       "koc",
+       "reczniki"
+      ]
+     },
+     {
+      "text": "Krem do opalania",
+      "points": 20,
+      "aliases": [
+       "krem",
+       "filtr",
+       "olejek"
+      ]
+     },
+     {
+      "text": "Parawan",
+      "points": 15,
+      "aliases": [
+       "parawany"
+      ]
+     },
+     {
+      "text": "Okulary przeciwsłoneczne",
+      "points": 13,
+      "aliases": [
+       "okulary"
+      ]
+     },
+     {
+      "text": "Strój kąpielowy",
+      "points": 10,
+      "aliases": [
+       "stroj",
+       "kostium",
+       "kapielowki",
+       "bikini"
+      ]
+     },
+     {
+      "text": "Parasol",
+      "points": 8,
+      "aliases": [
+       "parasolka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Popularne imię psa",
+    "answers": [
+     {
+      "text": "Burek",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Azor",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Reksio",
+      "points": 14,
+      "aliases": [
+       "reks"
+      ]
+     },
+     {
+      "text": "Max",
+      "points": 10,
+      "aliases": [
+       "maks"
+      ]
+     },
+     {
+      "text": "Luna",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Szarik",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co robisz rano po przebudzeniu",
+    "answers": [
+     {
+      "text": "Myję zęby",
+      "points": 25,
+      "aliases": [
+       "mycie zebow",
+       "zeby"
+      ]
+     },
+     {
+      "text": "Piję kawę",
+      "points": 22,
+      "aliases": [
+       "kawa",
+       "kawe"
+      ]
+     },
+     {
+      "text": "Idę do toalety",
+      "points": 15,
+      "aliases": [
+       "toaleta",
+       "lazienka",
+       "wc",
+       "siku"
+      ]
+     },
+     {
+      "text": "Biorę prysznic",
+      "points": 12,
+      "aliases": [
+       "prysznic",
+       "myje sie",
+       "kapiel"
+      ]
+     },
+     {
+      "text": "Jem śniadanie",
+      "points": 10,
+      "aliases": [
+       "sniadanie"
+      ]
+     },
+     {
+      "text": "Sprawdzam telefon",
+      "points": 8,
+      "aliases": [
+       "telefon",
+       "komorka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Owoc",
+    "answers": [
+     {
+      "text": "Jabłko",
+      "points": 32,
+      "aliases": [
+       "jablka"
+      ]
+     },
+     {
+      "text": "Banan",
+      "points": 20,
+      "aliases": [
+       "banany"
+      ]
+     },
+     {
+      "text": "Gruszka",
+      "points": 12,
+      "aliases": [
+       "gruszki"
+      ]
+     },
+     {
+      "text": "Truskawka",
+      "points": 10,
+      "aliases": [
+       "truskawki"
+      ]
+     },
+     {
+      "text": "Pomarańcza",
+      "points": 9,
+      "aliases": [
+       "pomarancze"
+      ]
+     },
+     {
+      "text": "Śliwka",
+      "points": 6,
+      "aliases": [
+       "sliwki"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Coś, co ma koła",
+    "answers": [
+     {
+      "text": "Samochód",
+      "points": 35,
+      "aliases": [
+       "auto",
+       "samochody"
+      ]
+     },
+     {
+      "text": "Rower",
+      "points": 25,
+      "aliases": [
+       "rowery"
+      ]
+     },
+     {
+      "text": "Autobus",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Pociąg",
+      "points": 8,
+      "aliases": [
+       "pociagi"
+      ]
+     },
+     {
+      "text": "Wózek",
+      "points": 7,
+      "aliases": [
+       "wozek dzieciecy"
+      ]
+     },
+     {
+      "text": "Hulajnoga",
+      "points": 5,
+      "aliases": [
+       "deskorolka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Na weselu",
+    "answers": [
+     {
+      "text": "Tort",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Wódka",
+      "points": 18,
+      "aliases": [
+       "alkohol"
+      ]
+     },
+     {
+      "text": "Pierwszy taniec",
+      "points": 14,
+      "aliases": [
+       "taniec",
+       "tance"
+      ]
+     },
+     {
+      "text": "Oczepiny",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Orkiestra",
+      "points": 10,
+      "aliases": [
+       "zespol",
+       "dj",
+       "muzyka"
+      ]
+     },
+     {
+      "text": "Panna młoda",
+      "points": 9,
+      "aliases": [
+       "mloda para",
+       "para mloda"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Coś żółtego",
+    "answers": [
+     {
+      "text": "Słońce",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Banan",
+      "points": 22,
+      "aliases": [
+       "banany"
+      ]
+     },
+     {
+      "text": "Cytryna",
+      "points": 15,
+      "aliases": [
+       "cytryny"
+      ]
+     },
+     {
+      "text": "Ser",
+      "points": 8,
+      "aliases": [
+       "ser zolty"
+      ]
+     },
+     {
+      "text": "Kurczaczek",
+      "points": 6,
+      "aliases": [
+       "kurczak",
+       "piskle"
+      ]
+     },
+     {
+      "text": "Żółtko",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Sport zimowy",
+    "answers": [
+     {
+      "text": "Narciarstwo",
+      "points": 30,
+      "aliases": [
+       "narty",
+       "jazda na nartach"
+      ]
+     },
+     {
+      "text": "Skoki narciarskie",
+      "points": 22,
+      "aliases": [
+       "skoki"
+      ]
+     },
+     {
+      "text": "Łyżwiarstwo",
+      "points": 15,
+      "aliases": [
+       "lyzwy",
+       "jazda figurowa"
+      ]
+     },
+     {
+      "text": "Snowboard",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Hokej",
+      "points": 9,
+      "aliases": []
+     },
+     {
+      "text": "Biathlon",
+      "points": 6,
+      "aliases": [
+       "biatlon"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co pakujesz w podróż",
+    "answers": [
+     {
+      "text": "Ubrania",
+      "points": 24,
+      "aliases": [
+       "ciuchy",
+       "ubranie"
+      ]
+     },
+     {
+      "text": "Dokumenty",
+      "points": 20,
+      "aliases": [
+       "dowod",
+       "paszport"
+      ]
+     },
+     {
+      "text": "Telefon",
+      "points": 15,
+      "aliases": [
+       "komorka",
+       "ladowarka"
+      ]
+     },
+     {
+      "text": "Pieniądze",
+      "points": 12,
+      "aliases": [
+       "kasa",
+       "portfel",
+       "karta"
+      ]
+     },
+     {
+      "text": "Kosmetyczka",
+      "points": 10,
+      "aliases": [
+       "kosmetyki",
+       "szczoteczka"
+      ]
+     },
+     {
+      "text": "Jedzenie",
+      "points": 7,
+      "aliases": [
+       "kanapki",
+       "prowiant"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Polskie danie",
+    "answers": [
+     {
+      "text": "Pierogi",
+      "points": 32,
+      "aliases": [
+       "pierog"
+      ]
+     },
+     {
+      "text": "Bigos",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Schabowy",
+      "points": 14,
+      "aliases": [
+       "kotlet schabowy",
+       "kotlet"
+      ]
+     },
+     {
+      "text": "Żurek",
+      "points": 12,
+      "aliases": [
+       "zur"
+      ]
+     },
+     {
+      "text": "Gołąbki",
+      "points": 9,
+      "aliases": [
+       "golabek"
+      ]
+     },
+     {
+      "text": "Rosół",
+      "points": 7,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Rzecz w łazience",
+    "answers": [
+     {
+      "text": "Szczoteczka do zębów",
+      "points": 22,
+      "aliases": [
+       "szczoteczka"
+      ]
+     },
+     {
+      "text": "Ręcznik",
+      "points": 18,
+      "aliases": [
+       "reczniki"
+      ]
+     },
+     {
+      "text": "Mydło",
+      "points": 16,
+      "aliases": [
+       "mydla"
+      ]
+     },
+     {
+      "text": "Pasta do zębów",
+      "points": 13,
+      "aliases": [
+       "pasta"
+      ]
+     },
+     {
+      "text": "Szampon",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Papier toaletowy",
+      "points": 9,
+      "aliases": [
+       "papier"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co robisz w niedzielę",
+    "answers": [
+     {
+      "text": "Śpię dłużej",
+      "points": 22,
+      "aliases": [
+       "spanie",
+       "spie",
+       "wysypiam sie"
+      ]
+     },
+     {
+      "text": "Obiad rodzinny",
+      "points": 18,
+      "aliases": [
+       "obiad",
+       "rosol"
+      ]
+     },
+     {
+      "text": "Idę do kościoła",
+      "points": 16,
+      "aliases": [
+       "kosciol",
+       "msza"
+      ]
+     },
+     {
+      "text": "Spacer",
+      "points": 14,
+      "aliases": [
+       "spaceruje"
+      ]
+     },
+     {
+      "text": "Oglądam telewizję",
+      "points": 10,
+      "aliases": [
+       "telewizja",
+       "tv",
+       "film",
+       "serial"
+      ]
+     },
+     {
+      "text": "Odpoczywam",
+      "points": 8,
+      "aliases": [
+       "odpoczynek",
+       "relaks",
+       "leniuchuje"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zawód kojarzony z mundurem",
+    "answers": [
+     {
+      "text": "Policjant",
+      "points": 34,
+      "aliases": [
+       "policja"
+      ]
+     },
+     {
+      "text": "Strażak",
+      "points": 22,
+      "aliases": [
+       "straz"
+      ]
+     },
+     {
+      "text": "Żołnierz",
+      "points": 18,
+      "aliases": [
+       "wojsko"
+      ]
+     },
+     {
+      "text": "Pilot",
+      "points": 8,
+      "aliases": [
+       "stewardesa"
+      ]
+     },
+     {
+      "text": "Pielęgniarka",
+      "points": 7,
+      "aliases": []
+     },
+     {
+      "text": "Listonosz",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Instrument muzyczny",
+    "answers": [
+     {
+      "text": "Gitara",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Pianino",
+      "points": 22,
+      "aliases": [
+       "fortepian",
+       "keyboard"
+      ]
+     },
+     {
+      "text": "Skrzypce",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Perkusja",
+      "points": 12,
+      "aliases": [
+       "bebny",
+       "beben"
+      ]
+     },
+     {
+      "text": "Flet",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Trąbka",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Rzecz w szkolnym plecaku",
+    "answers": [
+     {
+      "text": "Zeszyt",
+      "points": 26,
+      "aliases": [
+       "zeszyty"
+      ]
+     },
+     {
+      "text": "Piórnik",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Książka",
+      "points": 16,
+      "aliases": [
+       "ksiazki",
+       "podrecznik"
+      ]
+     },
+     {
+      "text": "Drugie śniadanie",
+      "points": 12,
+      "aliases": [
+       "kanapka",
+       "sniadanie"
+      ]
+     },
+     {
+      "text": "Długopis",
+      "points": 10,
+      "aliases": [
+       "olowek"
+      ]
+     },
+     {
+      "text": "Picie",
+      "points": 7,
+      "aliases": [
+       "woda",
+       "napoj"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Coś zimnego",
+    "answers": [
+     {
+      "text": "Lód",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Lody",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Śnieg",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Lodówka",
+      "points": 10,
+      "aliases": [
+       "zamrazarka"
+      ]
+     },
+     {
+      "text": "Woda",
+      "points": 7,
+      "aliases": []
+     },
+     {
+      "text": "Zima",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Popularny prezent",
+    "answers": [
+     {
+      "text": "Perfumy",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Kwiaty",
+      "points": 18,
+      "aliases": [
+       "bukiet",
+       "roze"
+      ]
+     },
+     {
+      "text": "Pieniądze",
+      "points": 16,
+      "aliases": [
+       "kasa",
+       "koperta"
+      ]
+     },
+     {
+      "text": "Książka",
+      "points": 12,
+      "aliases": [
+       "ksiazki"
+      ]
+     },
+     {
+      "text": "Czekoladki",
+      "points": 10,
+      "aliases": [
+       "czekolada",
+       "slodycze"
+      ]
+     },
+     {
+      "text": "Biżuteria",
+      "points": 8,
+      "aliases": [
+       "pierscionek",
+       "kolczyki",
+       "naszyjnik"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Coś okrągłego",
+    "answers": [
+     {
+      "text": "Piłka",
+      "points": 28,
+      "aliases": []
+     },
+     {
+      "text": "Koło",
+      "points": 20,
+      "aliases": [
+       "opona"
+      ]
+     },
+     {
+      "text": "Słońce",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Zegar",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Talerz",
+      "points": 9,
+      "aliases": []
+     },
+     {
+      "text": "Pizza",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Owad",
+    "answers": [
+     {
+      "text": "Mucha",
+      "points": 25,
+      "aliases": [
+       "muchy"
+      ]
+     },
+     {
+      "text": "Komar",
+      "points": 22,
+      "aliases": [
+       "komary"
+      ]
+     },
+     {
+      "text": "Pszczoła",
+      "points": 18,
+      "aliases": [
+       "osa"
+      ]
+     },
+     {
+      "text": "Mrówka",
+      "points": 13,
+      "aliases": []
+     },
+     {
+      "text": "Biedronka",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Motyl",
+      "points": 7,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co robisz na urlopie",
+    "answers": [
+     {
+      "text": "Odpoczywam",
+      "points": 25,
+      "aliases": [
+       "odpoczynek",
+       "relaks"
+      ]
+     },
+     {
+      "text": "Opalam się",
+      "points": 18,
+      "aliases": [
+       "opalanie",
+       "plaza"
+      ]
+     },
+     {
+      "text": "Zwiedzam",
+      "points": 16,
+      "aliases": [
+       "zwiedzanie"
+      ]
+     },
+     {
+      "text": "Pływam",
+      "points": 12,
+      "aliases": [
+       "plywanie",
+       "kapiel"
+      ]
+     },
+     {
+      "text": "Śpię",
+      "points": 10,
+      "aliases": [
+       "spanie"
+      ]
+     },
+     {
+      "text": "Jem",
+      "points": 8,
+      "aliases": [
+       "jedzenie"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gdzie spotkasz tłum ludzi",
+    "answers": [
+     {
+      "text": "Koncert",
+      "points": 25,
+      "aliases": [
+       "festiwal"
+      ]
+     },
+     {
+      "text": "Stadion",
+      "points": 22,
+      "aliases": [
+       "mecz"
+      ]
+     },
+     {
+      "text": "Galeria handlowa",
+      "points": 15,
+      "aliases": [
+       "galeria",
+       "centrum handlowe",
+       "sklep"
+      ]
+     },
+     {
+      "text": "Dworzec",
+      "points": 12,
+      "aliases": [
+       "lotnisko"
+      ]
+     },
+     {
+      "text": "Plaża",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Kościół",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co zamyka się na klucz",
+    "answers": [
+     {
+      "text": "Drzwi",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Samochód",
+      "points": 18,
+      "aliases": [
+       "auto"
+      ]
+     },
+     {
+      "text": "Szafka",
+      "points": 12,
+      "aliases": [
+       "szafa"
+      ]
+     },
+     {
+      "text": "Sejf",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Mieszkanie",
+      "points": 8,
+      "aliases": [
+       "dom"
+      ]
+     },
+     {
+      "text": "Szuflada",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Coś, co ma ogon",
+    "answers": [
+     {
+      "text": "Pies",
+      "points": 28,
+      "aliases": []
+     },
+     {
+      "text": "Kot",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Koń",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Mysz",
+      "points": 9,
+      "aliases": [
+       "szczur"
+      ]
+     },
+     {
+      "text": "Kometa",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Samolot",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Napój",
+    "answers": [
+     {
+      "text": "Woda",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Kawa",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Herbata",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Sok",
+      "points": 12,
+      "aliases": [
+       "soki"
+      ]
+     },
+     {
+      "text": "Piwo",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Cola",
+      "points": 5,
+      "aliases": [
+       "coca cola",
+       "pepsi"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co ludzie kolekcjonują",
+    "answers": [
+     {
+      "text": "Znaczki",
+      "points": 26,
+      "aliases": []
+     },
+     {
+      "text": "Monety",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Pocztówki",
+      "points": 12,
+      "aliases": [
+       "kartki"
+      ]
+     },
+     {
+      "text": "Karty",
+      "points": 10,
+      "aliases": [
+       "naklejki"
+      ]
+     },
+     {
+      "text": "Magnesy",
+      "points": 8,
+      "aliases": [
+       "magnesy na lodowke"
+      ]
+     },
+     {
+      "text": "Figurki",
+      "points": 7,
+      "aliases": [
+       "resoraki"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Coś w sypialni",
+    "answers": [
+     {
+      "text": "Łóżko",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Szafa",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Poduszka",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Lampka",
+      "points": 10,
+      "aliases": [
+       "lampa"
+      ]
+     },
+     {
+      "text": "Kołdra",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Telewizor",
+      "points": 6,
+      "aliases": [
+       "tv"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Część twarzy",
+    "answers": [
+     {
+      "text": "Nos",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Oczy",
+      "points": 22,
+      "aliases": [
+       "oko"
+      ]
+     },
+     {
+      "text": "Usta",
+      "points": 20,
+      "aliases": [
+       "wargi"
+      ]
+     },
+     {
+      "text": "Uszy",
+      "points": 12,
+      "aliases": [
+       "ucho"
+      ]
+     },
+     {
+      "text": "Brwi",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Policzki",
+      "points": 6,
+      "aliases": [
+       "policzek"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kojarzy się z Bożym Narodzeniem",
+    "answers": [
+     {
+      "text": "Choinka",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Prezenty",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Mikołaj",
+      "points": 14,
+      "aliases": [
+       "swiety mikolaj"
+      ]
+     },
+     {
+      "text": "Karp",
+      "points": 12,
+      "aliases": [
+       "ryba"
+      ]
+     },
+     {
+      "text": "Opłatek",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Kolędy",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co ludzie często gubią",
+    "answers": [
+     {
+      "text": "Klucze",
+      "points": 35,
+      "aliases": [
+       "klucz"
+      ]
+     },
+     {
+      "text": "Telefon",
+      "points": 18,
+      "aliases": [
+       "komorka"
+      ]
+     },
+     {
+      "text": "Skarpetki",
+      "points": 14,
+      "aliases": [
+       "skarpeta"
+      ]
+     },
+     {
+      "text": "Pilot",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Portfel",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Okulary",
+      "points": 7,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Transport w mieście",
+    "answers": [
+     {
+      "text": "Autobus",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Tramwaj",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Metro",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Taksówka",
+      "points": 12,
+      "aliases": [
+       "taxi",
+       "uber"
+      ]
+     },
+     {
+      "text": "Rower",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Hulajnoga",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co można upiec",
+    "answers": [
+     {
+      "text": "Ciasto",
+      "points": 32,
+      "aliases": [
+       "sernik",
+       "szarlotka"
+      ]
+     },
+     {
+      "text": "Chleb",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Ciasteczka",
+      "points": 14,
+      "aliases": [
+       "ciastka"
+      ]
+     },
+     {
+      "text": "Mięso",
+      "points": 10,
+      "aliases": [
+       "kurczak",
+       "pieczen"
+      ]
+     },
+     {
+      "text": "Pizza",
+      "points": 9,
+      "aliases": []
+     },
+     {
+      "text": "Ziemniaki",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Rzecz w portfelu",
+    "answers": [
+     {
+      "text": "Pieniądze",
+      "points": 35,
+      "aliases": [
+       "gotowka",
+       "kasa",
+       "banknoty"
+      ]
+     },
+     {
+      "text": "Karta płatnicza",
+      "points": 22,
+      "aliases": [
+       "karta",
+       "karty"
+      ]
+     },
+     {
+      "text": "Dowód osobisty",
+      "points": 18,
+      "aliases": [
+       "dowod"
+      ]
+     },
+     {
+      "text": "Paragony",
+      "points": 10,
+      "aliases": [
+       "paragon"
+      ]
+     },
+     {
+      "text": "Zdjęcie",
+      "points": 7,
+      "aliases": []
+     },
+     {
+      "text": "Prawo jazdy",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Zwierzę w zoo",
+    "answers": [
+     {
+      "text": "Lew",
+      "points": 26,
+      "aliases": [
+       "lwy"
+      ]
+     },
+     {
+      "text": "Słoń",
+      "points": 22,
+      "aliases": [
+       "slonie"
+      ]
+     },
+     {
+      "text": "Żyrafa",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Małpa",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Tygrys",
+      "points": 9,
+      "aliases": []
+     },
+     {
+      "text": "Zebra",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Coś, co hałasuje",
+    "answers": [
+     {
+      "text": "Dziecko",
+      "points": 20,
+      "aliases": [
+       "niemowle",
+       "dzieci"
+      ]
+     },
+     {
+      "text": "Wiertarka",
+      "points": 16,
+      "aliases": [
+       "remont"
+      ]
+     },
+     {
+      "text": "Pies",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Budzik",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Motocykl",
+      "points": 10,
+      "aliases": [
+       "motor"
+      ]
+     },
+     {
+      "text": "Sąsiad",
+      "points": 8,
+      "aliases": [
+       "sasiedzi"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "swieta",
+  "name": "Święta i zima",
+  "emoji": "🎄",
+  "categories": [
+   {
+    "name": "Potrawa wigilijna",
+    "answers": [
+     {
+      "text": "Barszcz",
+      "points": 25,
+      "aliases": [
+       "barszcz czerwony",
+       "barszcz z uszkami",
+       "uszka"
+      ]
+     },
+     {
+      "text": "Pierogi",
+      "points": 22,
+      "aliases": [
+       "pierogi z kapusta"
+      ]
+     },
+     {
+      "text": "Karp",
+      "points": 20,
+      "aliases": [
+       "ryba"
+      ]
+     },
+     {
+      "text": "Kapusta z grochem",
+      "points": 10,
+      "aliases": [
+       "kapusta"
+      ]
+     },
+     {
+      "text": "Kutia",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Śledź",
+      "points": 7,
+      "aliases": [
+       "sledzie"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co wiesza się na choince",
+    "answers": [
+     {
+      "text": "Bombki",
+      "points": 35,
+      "aliases": [
+       "bombka"
+      ]
+     },
+     {
+      "text": "Lampki",
+      "points": 22,
+      "aliases": [
+       "swiatelka"
+      ]
+     },
+     {
+      "text": "Łańcuch",
+      "points": 14,
+      "aliases": [
+       "lancuchy"
+      ]
+     },
+     {
+      "text": "Gwiazda",
+      "points": 10,
+      "aliases": [
+       "gwiazdka"
+      ]
+     },
+     {
+      "text": "Cukierki",
+      "points": 7,
+      "aliases": [
+       "slodycze"
+      ]
+     },
+     {
+      "text": "Aniołki",
+      "points": 5,
+      "aliases": [
+       "aniolek"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Prezent dla dziecka pod choinkę",
+    "answers": [
+     {
+      "text": "Klocki",
+      "points": 28,
+      "aliases": [
+       "lego"
+      ]
+     },
+     {
+      "text": "Lalka",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Gra",
+      "points": 15,
+      "aliases": [
+       "konsola",
+       "gra komputerowa"
+      ]
+     },
+     {
+      "text": "Samochodzik",
+      "points": 12,
+      "aliases": [
+       "autko",
+       "auto"
+      ]
+     },
+     {
+      "text": "Książka",
+      "points": 9,
+      "aliases": []
+     },
+     {
+      "text": "Pluszak",
+      "points": 8,
+      "aliases": [
+       "mis",
+       "maskotka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co robi Mikołaj",
+    "answers": [
+     {
+      "text": "Rozdaje prezenty",
+      "points": 40,
+      "aliases": [
+       "prezenty",
+       "daje prezenty"
+      ]
+     },
+     {
+      "text": "Jeździ saniami",
+      "points": 18,
+      "aliases": [
+       "sanie"
+      ]
+     },
+     {
+      "text": "Mówi ho ho ho",
+      "points": 12,
+      "aliases": [
+       "ho ho ho"
+      ]
+     },
+     {
+      "text": "Wchodzi przez komin",
+      "points": 9,
+      "aliases": [
+       "komin"
+      ]
+     },
+     {
+      "text": "Je ciastka",
+      "points": 8,
+      "aliases": [
+       "ciastka"
+      ]
+     },
+     {
+      "text": "Czyta listy",
+      "points": 6,
+      "aliases": [
+       "listy"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kojarzy się z zimą",
+    "answers": [
+     {
+      "text": "Śnieg",
+      "points": 38,
+      "aliases": []
+     },
+     {
+      "text": "Mróz",
+      "points": 15,
+      "aliases": [
+       "zimno"
+      ]
+     },
+     {
+      "text": "Bałwan",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Sanki",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Narty",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Czapka",
+      "points": 6,
+      "aliases": [
+       "rekawiczki",
+       "szalik"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co się robi w sylwestra",
+    "answers": [
+     {
+      "text": "Impreza",
+      "points": 30,
+      "aliases": [
+       "zabawa",
+       "balanga"
+      ]
+     },
+     {
+      "text": "Fajerwerki",
+      "points": 22,
+      "aliases": [
+       "sztuczne ognie",
+       "petardy"
+      ]
+     },
+     {
+      "text": "Szampan",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Taniec",
+      "points": 12,
+      "aliases": [
+       "tance",
+       "tancze"
+      ]
+     },
+     {
+      "text": "Odliczanie",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Życzenia",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Świąteczny film",
+    "answers": [
+     {
+      "text": "Kevin sam w domu",
+      "points": 55,
+      "aliases": [
+       "kevin"
+      ]
+     },
+     {
+      "text": "To właśnie miłość",
+      "points": 12,
+      "aliases": [
+       "love actually"
+      ]
+     },
+     {
+      "text": "Grinch",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Listy do M",
+      "points": 8,
+      "aliases": [
+       "listy do m"
+      ]
+     },
+     {
+      "text": "Ekspres polarny",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Holiday",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co jest na wigilijnym stole oprócz jedzenia",
+    "answers": [
+     {
+      "text": "Opłatek",
+      "points": 28,
+      "aliases": []
+     },
+     {
+      "text": "Sianko",
+      "points": 20,
+      "aliases": [
+       "siano"
+      ]
+     },
+     {
+      "text": "Obrus",
+      "points": 16,
+      "aliases": [
+       "bialy obrus"
+      ]
+     },
+     {
+      "text": "Świeczka",
+      "points": 14,
+      "aliases": [
+       "swieca"
+      ]
+     },
+     {
+      "text": "Dodatkowe nakrycie",
+      "points": 10,
+      "aliases": [
+       "nakrycie",
+       "talerz dla wedrowca"
+      ]
+     },
+     {
+      "text": "Kompot",
+      "points": 6,
+      "aliases": [
+       "kompot z suszu"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Świąteczny wypiek",
+    "answers": [
+     {
+      "text": "Piernik",
+      "points": 30,
+      "aliases": [
+       "pierniczki"
+      ]
+     },
+     {
+      "text": "Makowiec",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Sernik",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Keks",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Ciasteczka",
+      "points": 8,
+      "aliases": [
+       "ciastka"
+      ]
+     },
+     {
+      "text": "Szarlotka",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Tytuł kolędy",
+    "answers": [
+     {
+      "text": "Cicha noc",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Wśród nocnej ciszy",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Bóg się rodzi",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Lulajże Jezuniu",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Dzisiaj w Betlejem",
+      "points": 9,
+      "aliases": []
+     },
+     {
+      "text": "Przybieżeli do Betlejem",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prl",
+  "name": "PRL",
+  "emoji": "🚗",
+  "categories": [
+   {
+    "name": "Kultowy samochód z PRL",
+    "answers": [
+     {
+      "text": "Maluch",
+      "points": 35,
+      "aliases": [
+       "fiat 126p",
+       "fiat 126"
+      ]
+     },
+     {
+      "text": "Polonez",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Duży Fiat",
+      "points": 15,
+      "aliases": [
+       "fiat 125p",
+       "125p"
+      ]
+     },
+     {
+      "text": "Syrena",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Trabant",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Wartburg",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co było na kartki",
+    "answers": [
+     {
+      "text": "Mięso",
+      "points": 35,
+      "aliases": [
+       "wedlina"
+      ]
+     },
+     {
+      "text": "Cukier",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Masło",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Benzyna",
+      "points": 10,
+      "aliases": [
+       "paliwo"
+      ]
+     },
+     {
+      "text": "Czekolada",
+      "points": 8,
+      "aliases": [
+       "slodycze"
+      ]
+     },
+     {
+      "text": "Alkohol",
+      "points": 6,
+      "aliases": [
+       "wodka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bajka z Dobranocki",
+    "answers": [
+     {
+      "text": "Bolek i Lolek",
+      "points": 30,
+      "aliases": [
+       "bolek",
+       "lolek"
+      ]
+     },
+     {
+      "text": "Reksio",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Miś Uszatek",
+      "points": 18,
+      "aliases": [
+       "mis"
+      ]
+     },
+     {
+      "text": "Pszczółka Maja",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Krecik",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Koziołek Matołek",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co stało na meblościance",
+    "answers": [
+     {
+      "text": "Telewizor",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Kryształy",
+      "points": 22,
+      "aliases": [
+       "krysztal",
+       "krysztalowy wazon"
+      ]
+     },
+     {
+      "text": "Książki",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Zdjęcia",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Porcelana",
+      "points": 10,
+      "aliases": [
+       "serwis"
+      ]
+     },
+     {
+      "text": "Figurki",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Napój z PRL",
+    "answers": [
+     {
+      "text": "Oranżada",
+      "points": 35,
+      "aliases": []
+     },
+     {
+      "text": "Kawa zbożowa",
+      "points": 15,
+      "aliases": [
+       "inka"
+      ]
+     },
+     {
+      "text": "Kompot",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Woda z saturatora",
+      "points": 12,
+      "aliases": [
+       "saturator"
+      ]
+     },
+     {
+      "text": "Herbata",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Mleko",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Za czym stało się w kolejce",
+    "answers": [
+     {
+      "text": "Mięso",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Papier toaletowy",
+      "points": 20,
+      "aliases": [
+       "papier"
+      ]
+     },
+     {
+      "text": "Pomarańcze",
+      "points": 14,
+      "aliases": [
+       "cytrusy",
+       "banany"
+      ]
+     },
+     {
+      "text": "Cukier",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Buty",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Meble",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Zabawa na podwórku",
+    "answers": [
+     {
+      "text": "Guma",
+      "points": 22,
+      "aliases": [
+       "skakanie w gume"
+      ]
+     },
+     {
+      "text": "Klasy",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Trzepak",
+      "points": 16,
+      "aliases": []
+     },
+     {
+      "text": "Chowany",
+      "points": 15,
+      "aliases": [
+       "zabawa w chowanego"
+      ]
+     },
+     {
+      "text": "Berek",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Piłka",
+      "points": 8,
+      "aliases": [
+       "gra w pilke",
+       "nogal"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Słodycze z dzieciństwa",
+    "answers": [
+     {
+      "text": "Gumy Donald",
+      "points": 25,
+      "aliases": [
+       "donald",
+       "guma donald"
+      ]
+     },
+     {
+      "text": "Oranżada w proszku",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Michałki",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Ptasie mleczko",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Pańska skórka",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Landrynki",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Sprzęt domowy z PRL",
+    "answers": [
+     {
+      "text": "Pralka Frania",
+      "points": 25,
+      "aliases": [
+       "frania",
+       "pralka"
+      ]
+     },
+     {
+      "text": "Telewizor Rubin",
+      "points": 18,
+      "aliases": [
+       "rubin",
+       "telewizor"
+      ]
+     },
+     {
+      "text": "Magnetofon",
+      "points": 15,
+      "aliases": [
+       "kaseciak",
+       "radio"
+      ]
+     },
+     {
+      "text": "Odkurzacz",
+      "points": 10,
+      "aliases": [
+       "zelmer"
+      ]
+     },
+     {
+      "text": "Lodówka",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Gramofon",
+      "points": 8,
+      "aliases": [
+       "adapter"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gdzie jechało się na wakacje w PRL",
+    "answers": [
+     {
+      "text": "Nad morze",
+      "points": 35,
+      "aliases": [
+       "morze",
+       "baltyk"
+      ]
+     },
+     {
+      "text": "W góry",
+      "points": 20,
+      "aliases": [
+       "gory",
+       "zakopane"
+      ]
+     },
+     {
+      "text": "Na kolonie",
+      "points": 15,
+      "aliases": [
+       "kolonie",
+       "oboz"
+      ]
+     },
+     {
+      "text": "Na wieś",
+      "points": 12,
+      "aliases": [
+       "do babci",
+       "wies"
+      ]
+     },
+     {
+      "text": "Bułgaria",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Na działkę",
+      "points": 6,
+      "aliases": [
+       "dzialka"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wesele",
+  "name": "Wesele",
+  "emoji": "💍",
+  "categories": [
+   {
+    "name": "Co robi się na weselu",
+    "answers": [
+     {
+      "text": "Tańczy",
+      "points": 35,
+      "aliases": [
+       "taniec",
+       "tance",
+       "tanczy sie"
+      ]
+     },
+     {
+      "text": "Je",
+      "points": 20,
+      "aliases": [
+       "jedzenie"
+      ]
+     },
+     {
+      "text": "Pije",
+      "points": 18,
+      "aliases": [
+       "picie",
+       "alkohol"
+      ]
+     },
+     {
+      "text": "Śpiewa",
+      "points": 8,
+      "aliases": [
+       "spiew"
+      ]
+     },
+     {
+      "text": "Rozmawia",
+      "points": 7,
+      "aliases": []
+     },
+     {
+      "text": "Bawi się",
+      "points": 6,
+      "aliases": [
+       "zabawa"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zabawa na oczepinach",
+    "answers": [
+     {
+      "text": "Rzucanie welonem",
+      "points": 30,
+      "aliases": [
+       "welon"
+      ]
+     },
+     {
+      "text": "Rzucanie muszką",
+      "points": 20,
+      "aliases": [
+       "muszka",
+       "krawat"
+      ]
+     },
+     {
+      "text": "Taniec na gazecie",
+      "points": 12,
+      "aliases": [
+       "gazeta"
+      ]
+     },
+     {
+      "text": "Krzesełka",
+      "points": 10,
+      "aliases": [
+       "krzesla"
+      ]
+     },
+     {
+      "text": "Pociąg",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Przebieranki",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co dostają młodzi w prezencie",
+    "answers": [
+     {
+      "text": "Pieniądze",
+      "points": 50,
+      "aliases": [
+       "koperta",
+       "kasa"
+      ]
+     },
+     {
+      "text": "Kwiaty",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Sprzęt AGD",
+      "points": 10,
+      "aliases": [
+       "agd",
+       "ekspres"
+      ]
+     },
+     {
+      "text": "Alkohol",
+      "points": 8,
+      "aliases": [
+       "wino"
+      ]
+     },
+     {
+      "text": "Pościel",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Wycieczka",
+      "points": 5,
+      "aliases": [
+       "podroz"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Tradycja przed ślubem",
+    "answers": [
+     {
+      "text": "Wieczór kawalerski",
+      "points": 30,
+      "aliases": [
+       "kawalerski"
+      ]
+     },
+     {
+      "text": "Wieczór panieński",
+      "points": 20,
+      "aliases": [
+       "panienski"
+      ]
+     },
+     {
+      "text": "Błogosławieństwo",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Bramy",
+      "points": 12,
+      "aliases": [
+       "brama",
+       "przejazd"
+      ]
+     },
+     {
+      "text": "Przymiarka sukni",
+      "points": 8,
+      "aliases": [
+       "przymiarka"
+      ]
+     },
+     {
+      "text": "Zapowiedzi",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co może pójść nie tak na weselu",
+    "answers": [
+     {
+      "text": "Pijany gość",
+      "points": 30,
+      "aliases": [
+       "pijany wujek",
+       "pijany"
+      ]
+     },
+     {
+      "text": "Deszcz",
+      "points": 15,
+      "aliases": [
+       "pogoda"
+      ]
+     },
+     {
+      "text": "Bójka",
+      "points": 14,
+      "aliases": [
+       "awantura"
+      ]
+     },
+     {
+      "text": "Spóźnienie",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Plama na sukni",
+      "points": 8,
+      "aliases": [
+       "plama"
+      ]
+     },
+     {
+      "text": "Zgubione obrączki",
+      "points": 7,
+      "aliases": [
+       "obraczki"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kto jest na weselu",
+    "answers": [
+     {
+      "text": "Rodzina",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Świadkowie",
+      "points": 20,
+      "aliases": [
+       "swiadek",
+       "swiadkowa"
+      ]
+     },
+     {
+      "text": "Przyjaciele",
+      "points": 15,
+      "aliases": [
+       "znajomi"
+      ]
+     },
+     {
+      "text": "Wujek",
+      "points": 12,
+      "aliases": [
+       "ciocia",
+       "ciotka"
+      ]
+     },
+     {
+      "text": "Orkiestra",
+      "points": 8,
+      "aliases": [
+       "dj",
+       "zespol"
+      ]
+     },
+     {
+      "text": "Ksiądz",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Danie na weselu",
+    "answers": [
+     {
+      "text": "Rosół",
+      "points": 32,
+      "aliases": []
+     },
+     {
+      "text": "Schabowy",
+      "points": 18,
+      "aliases": [
+       "kotlet"
+      ]
+     },
+     {
+      "text": "Ziemniaki",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Tort",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Pieczeń",
+      "points": 10,
+      "aliases": [
+       "mieso"
+      ]
+     },
+     {
+      "text": "Bigos",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co ma na sobie panna młoda",
+    "answers": [
+     {
+      "text": "Suknia",
+      "points": 35,
+      "aliases": [
+       "sukienka",
+       "biala suknia"
+      ]
+     },
+     {
+      "text": "Welon",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Bukiet",
+      "points": 15,
+      "aliases": [
+       "kwiaty"
+      ]
+     },
+     {
+      "text": "Obrączka",
+      "points": 12,
+      "aliases": [
+       "pierscionek"
+      ]
+     },
+     {
+      "text": "Szpilki",
+      "points": 8,
+      "aliases": [
+       "buty"
+      ]
+     },
+     {
+      "text": "Biżuteria",
+      "points": 5,
+      "aliases": [
+       "kolczyki",
+       "naszyjnik"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kojarzy się z weselem",
+    "answers": [
+     {
+      "text": "Miłość",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Tort",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Wódka",
+      "points": 16,
+      "aliases": [
+       "alkohol"
+      ]
+     },
+     {
+      "text": "Taniec",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Ślub",
+      "points": 10,
+      "aliases": [
+       "kosciol"
+      ]
+     },
+     {
+      "text": "Prezenty",
+      "points": 8,
+      "aliases": [
+       "koperta"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Dokąd na podróż poślubną",
+    "answers": [
+     {
+      "text": "Włochy",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Grecja",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Malediwy",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Egipt",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Chorwacja",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Paryż",
+      "points": 8,
+      "aliases": [
+       "francja"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gry",
+  "name": "Gry wideo",
+  "emoji": "🎮",
+  "categories": [
+   {
+    "name": "Gatunek gier",
+    "answers": [
+     {
+      "text": "Strzelanki",
+      "points": 28,
+      "aliases": [
+       "fps",
+       "shooter",
+       "strzelanka"
+      ]
+     },
+     {
+      "text": "RPG",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Wyścigi",
+      "points": 15,
+      "aliases": [
+       "samochodowki",
+       "wyscigowe"
+      ]
+     },
+     {
+      "text": "Sportowe",
+      "points": 12,
+      "aliases": [
+       "fifa"
+      ]
+     },
+     {
+      "text": "Strategie",
+      "points": 10,
+      "aliases": [
+       "strategia"
+      ]
+     },
+     {
+      "text": "Przygodowe",
+      "points": 8,
+      "aliases": [
+       "przygodowka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Konsola do gier",
+    "answers": [
+     {
+      "text": "PlayStation",
+      "points": 40,
+      "aliases": [
+       "ps",
+       "ps5",
+       "ps4",
+       "play station"
+      ]
+     },
+     {
+      "text": "Xbox",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Nintendo Switch",
+      "points": 15,
+      "aliases": [
+       "switch",
+       "nintendo"
+      ]
+     },
+     {
+      "text": "Pegasus",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Game Boy",
+      "points": 6,
+      "aliases": [
+       "gameboy"
+      ]
+     },
+     {
+      "text": "PSP",
+      "points": 4,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Polska gra",
+    "answers": [
+     {
+      "text": "Wiedźmin",
+      "points": 45,
+      "aliases": [
+       "witcher"
+      ]
+     },
+     {
+      "text": "Cyberpunk",
+      "points": 20,
+      "aliases": [
+       "cyberpunk 2077"
+      ]
+     },
+     {
+      "text": "Dying Light",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Frostpunk",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Euro Truck Simulator",
+      "points": 7,
+      "aliases": [
+       "ets",
+       "euro truck"
+      ]
+     },
+     {
+      "text": "This War of Mine",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co ma gracz przy komputerze",
+    "answers": [
+     {
+      "text": "Myszka",
+      "points": 25,
+      "aliases": [
+       "mysz"
+      ]
+     },
+     {
+      "text": "Słuchawki",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Klawiatura",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Napój",
+      "points": 12,
+      "aliases": [
+       "energetyk",
+       "cola"
+      ]
+     },
+     {
+      "text": "Chipsy",
+      "points": 10,
+      "aliases": [
+       "przekaski"
+      ]
+     },
+     {
+      "text": "Monitor",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co zbiera się w grach",
+    "answers": [
+     {
+      "text": "Monety",
+      "points": 30,
+      "aliases": [
+       "zloto",
+       "pieniadze"
+      ]
+     },
+     {
+      "text": "Punkty",
+      "points": 18,
+      "aliases": [
+       "xp",
+       "doswiadczenie"
+      ]
+     },
+     {
+      "text": "Życia",
+      "points": 14,
+      "aliases": [
+       "serca",
+       "serduszka"
+      ]
+     },
+     {
+      "text": "Przedmioty",
+      "points": 12,
+      "aliases": [
+       "ekwipunek",
+       "bron"
+      ]
+     },
+     {
+      "text": "Klucze",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Gwiazdki",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Słowo z gamingowego slangu",
+    "answers": [
+     {
+      "text": "GG",
+      "points": 25,
+      "aliases": [
+       "good game"
+      ]
+     },
+     {
+      "text": "Noob",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Lag",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Kampienie",
+      "points": 10,
+      "aliases": [
+       "camper",
+       "kampienie"
+      ]
+     },
+     {
+      "text": "Bot",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "OP",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Postać z gier",
+    "answers": [
+     {
+      "text": "Mario",
+      "points": 35,
+      "aliases": []
+     },
+     {
+      "text": "Lara Croft",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Geralt",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Sonic",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Pikachu",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Pac-Man",
+      "points": 6,
+      "aliases": [
+       "pacman"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co denerwuje w grach",
+    "answers": [
+     {
+      "text": "Lagi",
+      "points": 28,
+      "aliases": [
+       "lag"
+      ]
+     },
+     {
+      "text": "Oszuści",
+      "points": 18,
+      "aliases": [
+       "cheaterzy",
+       "cheater"
+      ]
+     },
+     {
+      "text": "Mikropłatności",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Bugi",
+      "points": 14,
+      "aliases": [
+       "bledy",
+       "glitche"
+      ]
+     },
+     {
+      "text": "Reklamy",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Długie ładowanie",
+      "points": 6,
+      "aliases": [
+       "ladowanie"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gra na telefon",
+    "answers": [
+     {
+      "text": "Candy Crush",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Angry Birds",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Subway Surfers",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Pokemon Go",
+      "points": 12,
+      "aliases": [
+       "pokemony"
+      ]
+     },
+     {
+      "text": "Clash of Clans",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Fruit Ninja",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Gdzie kupuje się gry",
+    "answers": [
+     {
+      "text": "Steam",
+      "points": 50,
+      "aliases": []
+     },
+     {
+      "text": "Epic Games",
+      "points": 15,
+      "aliases": [
+       "epic"
+      ]
+     },
+     {
+      "text": "PlayStation Store",
+      "points": 12,
+      "aliases": [
+       "ps store"
+      ]
+     },
+     {
+      "text": "GOG",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Xbox Store",
+      "points": 6,
+      "aliases": [
+       "microsoft store"
+      ]
+     },
+     {
+      "text": "Allegro",
+      "points": 4,
+      "aliases": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sport",
+  "name": "Sport",
+  "emoji": "⚽",
+  "categories": [
+   {
+    "name": "Dyscyplina olimpijska",
+    "answers": [
+     {
+      "text": "Lekkoatletyka",
+      "points": 22,
+      "aliases": [
+       "bieganie",
+       "biegi"
+      ]
+     },
+     {
+      "text": "Pływanie",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Piłka nożna",
+      "points": 15,
+      "aliases": [
+       "pilka"
+      ]
+     },
+     {
+      "text": "Siatkówka",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Gimnastyka",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Boks",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co jest potrzebne do gry w piłkę",
+    "answers": [
+     {
+      "text": "Piłka",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Bramka",
+      "points": 20,
+      "aliases": [
+       "bramki"
+      ]
+     },
+     {
+      "text": "Buty",
+      "points": 12,
+      "aliases": [
+       "korki"
+      ]
+     },
+     {
+      "text": "Boisko",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Sędzia",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Gwizdek",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Polski sportowiec",
+    "answers": [
+     {
+      "text": "Lewandowski",
+      "points": 40,
+      "aliases": [
+       "robert lewandowski",
+       "lewy"
+      ]
+     },
+     {
+      "text": "Małysz",
+      "points": 22,
+      "aliases": [
+       "adam malysz"
+      ]
+     },
+     {
+      "text": "Świątek",
+      "points": 15,
+      "aliases": [
+       "iga swiatek",
+       "iga"
+      ]
+     },
+     {
+      "text": "Kubica",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Stoch",
+      "points": 7,
+      "aliases": [
+       "kamil stoch"
+      ]
+     },
+     {
+      "text": "Kowalczyk",
+      "points": 5,
+      "aliases": [
+       "justyna kowalczyk"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co krzyczą kibice",
+    "answers": [
+     {
+      "text": "Gol",
+      "points": 30,
+      "aliases": [
+       "goool"
+      ]
+     },
+     {
+      "text": "Polska",
+      "points": 25,
+      "aliases": [
+       "polacy"
+      ]
+     },
+     {
+      "text": "Sędzia kalosz",
+      "points": 12,
+      "aliases": [
+       "sedzia"
+      ]
+     },
+     {
+      "text": "Dawaj",
+      "points": 10,
+      "aliases": [
+       "dawajcie"
+      ]
+     },
+     {
+      "text": "Jeszcze jeden",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Brawo",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Sport z rakietą",
+    "answers": [
+     {
+      "text": "Tenis",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Badminton",
+      "points": 25,
+      "aliases": [
+       "kometka"
+      ]
+     },
+     {
+      "text": "Tenis stołowy",
+      "points": 18,
+      "aliases": [
+       "ping pong",
+       "pingpong"
+      ]
+     },
+     {
+      "text": "Squash",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Padel",
+      "points": 5,
+      "aliases": []
+     },
+     {
+      "text": "Speedminton",
+      "points": 3,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Gdzie można uprawiać sport",
+    "answers": [
+     {
+      "text": "Siłownia",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Boisko",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Basen",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Park",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Hala sportowa",
+      "points": 10,
+      "aliases": [
+       "hala",
+       "sala gimnastyczna"
+      ]
+     },
+     {
+      "text": "Stadion",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co robi się na siłowni",
+    "answers": [
+     {
+      "text": "Ćwiczy",
+      "points": 30,
+      "aliases": [
+       "trening",
+       "cwiczenia"
+      ]
+     },
+     {
+      "text": "Dźwiga ciężary",
+      "points": 25,
+      "aliases": [
+       "ciezary",
+       "sztanga"
+      ]
+     },
+     {
+      "text": "Biega na bieżni",
+      "points": 15,
+      "aliases": [
+       "bieznia",
+       "bieganie"
+      ]
+     },
+     {
+      "text": "Poci się",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Robi zdjęcia",
+      "points": 8,
+      "aliases": [
+       "selfie"
+      ]
+     },
+     {
+      "text": "Pije wodę",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Sport wodny",
+    "answers": [
+     {
+      "text": "Pływanie",
+      "points": 35,
+      "aliases": []
+     },
+     {
+      "text": "Kajakarstwo",
+      "points": 15,
+      "aliases": [
+       "kajak",
+       "kajaki"
+      ]
+     },
+     {
+      "text": "Surfing",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Żeglarstwo",
+      "points": 12,
+      "aliases": [
+       "zagle"
+      ]
+     },
+     {
+      "text": "Nurkowanie",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Piłka wodna",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co dostaje zwycięzca",
+    "answers": [
+     {
+      "text": "Medal",
+      "points": 35,
+      "aliases": []
+     },
+     {
+      "text": "Puchar",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Nagroda",
+      "points": 12,
+      "aliases": [
+       "pieniadze"
+      ]
+     },
+     {
+      "text": "Brawa",
+      "points": 10,
+      "aliases": [
+       "oklaski"
+      ]
+     },
+     {
+      "text": "Dyplom",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Kwiaty",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Sport drużynowy",
+    "answers": [
+     {
+      "text": "Piłka nożna",
+      "points": 40,
+      "aliases": [
+       "pilka",
+       "futbol"
+      ]
+     },
+     {
+      "text": "Siatkówka",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Koszykówka",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Piłka ręczna",
+      "points": 10,
+      "aliases": [
+       "reczna"
+      ]
+     },
+     {
+      "text": "Hokej",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Rugby",
+      "points": 4,
+      "aliases": []
+     }
+    ]
+   }
+  ]
+ }
+]

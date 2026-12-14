@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Familiada Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- EKRAN STARTOWY -->
+    <section id="screen-home" class="screen">
+      <h1 class="logo">FAMILIADA<span>online</span></h1>
+      <div class="card narrow">
+        <label class="field">Twoje imię
+          <input id="name" maxlength="16" autocomplete="off" placeholder="np. Kasia">
+        </label>
+        <div id="create-box">
+          <button id="btn-create" class="btn primary wide">Utwórz pokój</button>
+          <div class="sep"><span>albo dołącz kodem</span></div>
+        </div>
+        <div class="join-row">
+          <input id="code" maxlength="4" placeholder="KOD" autocomplete="off">
+          <button id="btn-join" class="btn">Dołącz</button>
+        </div>
+        <p id="home-error" class="error"></p>
+      </div>
+      <p class="hint center">Od 2 do 5 graczy · każdy gra na swoim telefonie lub komputerze</p>
+    </section>
+
+    <!-- POCZEKALNIA -->
+    <section id="screen-lobby" class="screen hidden">
+      <h2 class="title">Pokój <span id="lobby-code" class="code"></span></h2>
+      <div class="lobby-grid">
+        <div class="card">
+          <h3>Zaproś znajomych</h3>
+          <img id="qr" class="qr" alt="Kod QR z zaproszeniem">
+          <div class="link-row">
+            <input id="invite" readonly>
+            <button id="btn-copy" class="btn small">Kopiuj</button>
+          </div>
+          <p class="hint">Albo niech wpiszą kod <b id="lobby-code2"></b> na stronie gry.</p>
+        </div>
+        <div class="card">
+          <h3>Gracze <span id="pcount" class="muted"></span></h3>
+          <ul id="lobby-players" class="plist"></ul>
+          <div id="settings">
+            <h3>Ustawienia</h3>
+            <label class="field row">Liczba rund
+              <select id="set-rounds"></select>
+            </label>
+            <label class="field row">Czas na odpowiedź
+              <select id="set-time"></select>
+            </label>
+            <label class="check"><input type="checkbox" id="set-double"> Ostatnia runda za podwójne punkty</label>
+            <label class="check"><input type="checkbox" id="set-final"> Finał dla lidera (5 pytań na czas)</label>
+            <label class="field row" id="row-final-time">Czas w finale
+              <select id="set-final-time"></select>
+            </label>
+            <h3>Paczki kategorii</h3>
+            <div id="packs" class="packs"></div>
+          </div>
+          <button id="btn-start" class="btn primary wide">Start gry</button>
+          <p id="lobby-wait" class="hint center"></p>
+          <button id="btn-leave" class="btn ghost small">Wyjdź z pokoju</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRA -->
+    <section id="screen-game" class="screen hidden">
+      <header class="topbar">
+        <div>Runda <b id="g-round"></b></div>
+        <div id="g-mult" class="mult hidden">×2</div>
+        <div class="muted">Pokój <b id="g-code"></b></div>
+      </header>
+      <div class="game-grid">
+        <main>
+          <div class="board">
+            <div id="g-category" class="board-title"></div>
+            <ol id="g-answers" class="answers"></ol>
+            <div class="board-foot">
+              <div id="g-strikes" class="strikes"></div>
+              <div class="pot">SUMA <span id="g-pot">0</span></div>
+            </div>
+          </div>
+          <div id="g-banner" class="banner"></div>
+          <div class="timer"><div id="g-timer"></div></div>
+          <div id="g-action" class="action"></div>
+        </main>
+        <aside>
+          <div class="card">
+            <h3>Wyniki</h3>
+            <ul id="g-scores" class="plist scores"></ul>
+          </div>
+          <div class="card">
+            <h3>Odpowiedzi w rundzie</h3>
+            <ul id="g-feed" class="feed"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FINAŁ -->
+    <section id="screen-final" class="screen hidden">
+      <header class="topbar">
+        <div class="final-tag">FINAŁ</div>
+        <div class="muted">Gra: <b id="f-name"></b></div>
+      </header>
+      <div class="board final-board">
+        <div class="board-title">FINAŁ</div>
+        <ol id="f-rows" class="answers final-rows"></ol>
+        <div class="board-foot">
+          <div class="target">CEL <span id="f-target"></span></div>
+          <div class="pot">SUMA <span id="f-total">0</span></div>
+        </div>
+      </div>
+      <div class="timer"><div id="f-timer"></div></div>
+      <div id="f-action" class="action"></div>
+    </section>
+
+    <!-- KONIEC GRY -->
+    <section id="screen-over" class="screen hidden">
+      <h2 class="title">Koniec gry!</h2>
+      <div class="card narrow">
+        <div id="final-result" class="final-result hidden"></div>
+        <ol id="final" class="final"></ol>
+        <div id="over-actions"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Plansza początku rundy -->
+  <div id="intro" class="intro">
+    <div class="intro-round" id="intro-round"></div>
+    <div class="intro-mult hidden" id="intro-mult">PODWÓJNE PUNKTY!</div>
+    <div class="intro-cat" id="intro-cat"></div>
+  </div>
+
+  <button id="btn-mute" class="mute" title="Dźwięk">🔊</button>
+  <div id="toast" class="toast"></div>
+  <div id="bigx" class="bigx">✕</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="sound.js"></script>
+  <script src="fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
