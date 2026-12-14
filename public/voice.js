@@ -33,6 +33,9 @@ const Voice = (() => {
     if (voice) u.voice = voice;
     u.rate = rate;
     u.pitch = pitch;
+    // muzyka cichnie, gdy mówi prowadzący
+    u.onstart = () => window.Music?.duck(true);
+    u.onend = u.onerror = () => { if (!synth.speaking) window.Music?.duck(false); };
     synth.speak(u);
   }
 

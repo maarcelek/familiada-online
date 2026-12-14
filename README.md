@@ -38,7 +38,7 @@ Darmowy serwer zasypia po 15 minutach bez ruchu. Pierwsze wejście potem trwa ok
 
 ## Paczki kategorii
 
-Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (80), 🎄 Święta i zima, 🚗 PRL, 💍 Wesele, 🎮 Gry wideo, ⚽ Sport (po 20). Kategorie do rund i finału losowane są z wybranych paczek bez powtórzeń.
+Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (80), 🎄 Święta i zima, 🚗 PRL, 💍 Wesele, 🎮 Gry wideo, ⚽ Sport (po 20) oraz 🦸 Marvel, 🐺 Wiedźmin, 🍿 Seriale, ⚡ Harry Potter (po 15). Razem 240 kategorii. Niektóre kategorie z natury mają mniej niż 6 odpowiedzi (np. 4 domy Hogwartu) i wtedy tablica jest krótsza. Kategorie do rund i finału losowane są z wybranych paczek bez powtórzeń.
 
 ## Gracze i host
 
@@ -51,6 +51,8 @@ Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (80), 🎄 Św
 Plansza „RUNDA X” z kategorią wpisywaną litera po literze, rozkładanie tablicy, obracanie trafionych odpowiedzi, trzęsienie tablicy i wielki czerwony X przy błędzie, napisy „NAJLEPSZA ODPOWIEDŹ!” i „PRZEJĘCIE!”, nabijanie punktów, konfetti po rundzie i na koniec gry.
 Dźwięki są generowane w przeglądarce (Web Audio), więc nie ma plików mp3: dzwonek przy trafieniu, brzęczyk przy błędzie, werbel przy przejęciu, fanfary, tykanie ostatnich 5 sekund. Przycisk 🔊 w prawym dolnym rogu wycisza grę.
 
+**Muzyka w tle** (🎵) to trzy oryginalne, zapętlone utwory generowane w przeglądarce: luźny groove w poczekalni, cichy podkład w trakcie rundy i napięty utwór w finale. Przy zmianie etapu przechodzą płynnie jeden w drugi i ściszają się, gdy mówi prowadzący. Tak jak głos, domyślnie grają tylko u hosta.
+
 **Głos prowadzącego** (🗣️) korzysta z syntezy mowy w przeglądarce po polsku. Zapowiada rundy i kategorie, komentuje odpowiedzi („Jest!”, „Nie ma takiej odpowiedzi!”), przejęcia i finał. Domyślnie mówi tylko u hosta, żeby przy grze w jednym pokoju nie gadało kilka telefonów naraz. Każdy może go włączyć lub wyłączyć u siebie. Brzmienie głosu zależy od systemu: najlepiej wypada w Chrome i Edge.
 
 ## Struktura
@@ -60,7 +62,8 @@ server.js              serwer HTTP + Socket.io, pokoje, kody, kod QR (/qr/KOD)
 game.js                cała logika rundy (klasa Room), niezależna od sieci
 matcher.js             dopasowywanie odpowiedzi: wielkość liter, polskie znaki, literówki, aliasy
 data/packs.json        paczki kategorii (każda: id, nazwa, emoji, lista kategorii)
-public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego)
+public/fonts/          czcionki Rubik i VT323 (licencja SIL OFL), bez zależności od Google Fonts
+public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego), music.js (muzyka)
 test/                  testy logiki (node --test)
 ```
 

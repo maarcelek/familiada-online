@@ -64,6 +64,9 @@ const Sound = (() => {
 
   return {
     get muted() { return muted; },
+    // wspólny kontekst audio i wyjście (z wyciszaniem) – używa ich też muzyka
+    get ctx() { return ensure(); },
+    get out() { ensure(); return master; },
     toggle() {
       muted = !muted;
       localStorage.setItem('fam_muted', muted ? '1' : '0');

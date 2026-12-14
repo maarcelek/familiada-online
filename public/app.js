@@ -72,11 +72,14 @@ $('name').addEventListener('keydown', e => { if (e.key === 'Enter') (urlRoom ? $
 function updateMute() {
   $('btn-mute').textContent = Sound.muted ? '🔇' : '🔊';
   $('btn-voice').classList.toggle('off', !Voice.enabled);
+  $('btn-music').classList.toggle('off', !Music.enabled);
+  $('btn-music').title = Music.enabled ? 'Muzyka: włączona' : 'Muzyka: wyłączona';
   $('btn-voice').title = Voice.enabled ? 'Głos prowadzącego: włączony' : 'Głos prowadzącego: wyłączony';
 }
 $('btn-mute').onclick = () => { Sound.toggle(); updateMute(); };
 $('btn-voice').onclick = () => { Voice.toggle(); updateMute(); toast(Voice.enabled ? 'Głos prowadzącego włączony' : 'Głos prowadzącego wyłączony', true); };
 if (!Voice.supported) $('btn-voice').classList.add('hidden');
+$('btn-music').onclick = () => { Music.toggle(); updateMute(); toast(Music.enabled ? 'Muzyka włączona' : 'Muzyka wyłączona', true); };
 
 socket.on('kicked', () => {
   sessionStorage.removeItem('fam_room');
@@ -87,6 +90,7 @@ socket.on('kicked', () => {
   history.replaceState(null, '', location.pathname);
 });
 updateMute();
+Music.play('lobby');
 
 // Automatyczny powrót do pokoju po odświeżeniu / zerwaniu połączenia
 socket.on('connect', () => {
@@ -101,7 +105,7 @@ socket.on('connect', () => {
 
 socket.on('state', st => {
   clockOffset = st.serverNow - Date.now();
-  if (!S) { Voice.initDefault(st.hostId === pid); updateMute(); }
+  if (!S) { Voice.initDefault(st.hostId === pid); Music.initDefault(st.hostId === pid); updateMute(); }
   P = S;
   S = st;
   try { events(P, S); } catch (e) { console.error(e); }
@@ -191,7 +195,7 @@ function toast(msg, good = false) {
 function bigX() {
   const x = $('bigx');
   x.classList.remove('show'); void x.offsetWidth; x.classList.add('show');
-  const board = document.querySelector('.board');
+  const board = document.querySelector('#screen-game .board-frame');
   board?.classList.remove('shake'); void board?.offsetWidth; board?.classList.add('shake');
 }
 
@@ -223,6 +227,7 @@ function events(prev, cur) {
   // początek rundy
   if (r.stage === 'intro' && !(sameRound && pr.stage === 'intro')) {
     Sound.intro();
+    Music.duck(true); setTimeout(() => Music.duck(false), 3600);
     const last = cur.roundNo >= cur.settings.rounds && cur.settings.rounds > 1;
     setTimeout(() => Voice.round(cur.roundNo, last, r.category, r.multiplier), 700);
     return;
@@ -280,12 +285,23 @@ function events(prev, cur) {
       const row = document.querySelector(`#g-scores li[data-id="${r.winnerId}"] .score`);
       FX.floatText(row, '+' + r.award);
       Voice.roundEnd(nameOf(r.winnerId), r.award, r.stolen);
+      party();
     }, 900);
   }
 }
 
+function party(ms = 3200) {
+  document.querySelectorAll('.board-frame').forEach(el => {
+    el.classList.add('party');
+    clearTimeout(el._party);
+    el._party = setTimeout(() => el.classList.remove('party'), ms);
+  });
+}
+
 // ---------- render ----------
+const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby' };
 function render() {
+  Music.play(S ? TRACK_FOR[S.phase] : 'lobby');
   if (!S) return show('home');
   $('spectator-badge').classList.toggle('hidden', !(isSpectator() && S.phase !== 'lobby'));
   if (S.phase === 'lobby') return renderLobby();
@@ -379,28 +395,31 @@ function renderGame() {
   $('g-code').textContent = S.code;
   $('g-mult').classList.toggle('hidden', r.multiplier < 2);
   $('g-mult').textContent = '×' + r.multiplier;
-  $('g-category').textContent = r.stage === 'intro' ? '' : r.category.toUpperCase();
+  const catText = r.stage === 'intro' ? '' : r.category.toUpperCase();
+  if ($('g-category').textContent !== catText) {
+    $('g-category').textContent = catText;
+    $('g-category').classList.remove('typing'); void $('g-category').offsetWidth; $('g-category').classList.add('typing');
+  }
 
-  // tablica
-  let lateOrder = 0;
+  // tablica – kafelki obracają się w 3D przy odkryciu
   const ak = roundKey + JSON.stringify(r.answers);
   if (ak !== answersKey) {
-  answersKey = ak;
-  $('g-answers').innerHTML = r.answers.map((a, i) => {
-    if (!a.text) {
-      return `<li style="--i:${i}"><span class="num">${a.n}</span><span class="txt dots">${'.'.repeat(18)}</span><span class="pts">—</span></li>`;
-    }
-    const isNew = !seenRevealed.has(i);
-    seenRevealed.add(i);
-    const by = a.by ? `<span class="by">${esc(nameOf(a.by))}</span>` : '';
-    let cls = '';
-    let style = `--i:${i}`;
-    if (isNew && a.late) { cls = 'late flip-late'; style += `;animation-delay:${1100 + lateOrder++ * 260}ms`; }
-    else if (a.late) cls = 'late';
-    else if (isNew) cls = i === 0 ? 'flip top' : 'flip';
-    return `<li class="${cls}" style="${style}">
-      <span class="num">${a.n}</span><span class="txt">${esc(a.text)}${by}</span><span class="pts">${a.points}</span></li>`;
-  }).join('');
+    answersKey = ak;
+    const toOpen = [];      // [indeks, opóźnienie]
+    let lateOrder = 0;
+    $('g-answers').innerHTML = r.answers.map((a, i) => {
+      const front = `<div class="face front"><span class="num">${a.n}</span><span class="bar"></span><span></span></div>`;
+      if (!a.text) return tile(i, '', front, '');
+      const isNew = !seenRevealed.has(i);
+      seenRevealed.add(i);
+      const by = a.by ? `<span class="by">${esc(nameOf(a.by))}</span>` : '';
+      const back = `<div class="face back"><span class="num">${a.n}</span><span class="txt">${esc(a.text)}${by}</span><span class="pts">${a.points}</span></div>`;
+      const cls = [a.late ? 'late' : '', i === 0 && !a.late ? 'top' : '', isNew && !a.late ? 'just' : ''].join(' ');
+      if (isNew) { toOpen.push([i, a.late ? 1100 + lateOrder++ * 280 : 30]); return tile(i, cls, front, back); }
+      return tile(i, cls + ' open', front, back);
+    }).join('');
+    const tiles = $('g-answers').children;
+    toOpen.forEach(([i, delay]) => setTimeout(() => tiles[i]?.classList.add('open'), delay));
   }
 
   const strikes = ['control', 'steal', 'end'].includes(r.stage) ? r.strikes : 0;
@@ -415,6 +434,10 @@ function renderGame() {
   renderAction(r, isHost);
   renderScores(r);
   renderFeed(r);
+}
+
+function tile(i, cls, front, back) {
+  return `<li class="tile ${cls}" style="--i:${i}"><div class="tile-in">${front}${back}</div></li>`;
 }
 
 // tablica „rozkłada się” rząd po rzędzie na początku rundy
@@ -525,14 +548,15 @@ function renderScores(r) {
   list.querySelectorAll('li').forEach(li => { before[li.dataset.id] = li.getBoundingClientRect().top; });
 
   const sorted = [...S.players].sort((a, b) => b.score - a.score);
+  const leaderId = sorted[0]?.score > 0 && sorted[0].score > (sorted[1]?.score ?? -1) ? sorted[0].id : null;
   list.innerHTML = sorted.map(p => {
     const tags = [];
     if (p.id === r.controllerId && !['intro', 'buzz', 'faceoff'].includes(r.stage)) tags.push('<span class="tag gold">GRA</span>');
     if (p.id === pid) tags.push('<span class="tag">TY</span>');
     if (!p.connected) tags.push('<span class="tag">offline</span>');
     if (p.id === S.hostId) tags.push('<span class="tag gold">HOST</span>');
-    return `<li data-id="${esc(p.id)}" class="${p.id === r.turn ? 'turn' : ''} ${p.connected ? '' : 'off'}">
-      ${avatar(p.id)}<span class="grow">${esc(p.name)} ${tags.join(' ')}</span>
+    return `<li data-id="${esc(p.id)}" class="${p.id === r.turn ? 'turn' : ''} ${p.connected ? '' : 'off'} ${p.id === leaderId ? 'leader' : ''}">
+      ${avatar(p.id)}<span class="grow"><span class="nm">${esc(p.name)}</span>${tags.join('')}</span>
       ${hostTools(p)}<span class="score">${p.score}</span></li>`;
   }).join('');
   renderSpectators($('g-spectators'));
@@ -574,11 +598,20 @@ function renderOver() {
     fr.innerHTML = `Finał: <b>${esc(nameOf(S.final.finalistId))}</b> — ${S.final.total} pkt
       ${S.final.won ? '<span class="won">WYGRANA!</span>' : ''}`;
   } else fr.classList.add('hidden');
-  const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
   const sorted = [...S.players].sort((a, b) => b.score - a.score);
-  $('final').innerHTML = sorted.map((p, i) => `
-    <li style="animation-delay:${(sorted.length - 1 - i) * 350 + 200}ms">
-      <span class="medal">${medals[i]}</span>${avatar(p.id)}<span class="grow">${esc(p.name)}</span><b>${p.score} pkt</b></li>`).join('');
+  // podium: 2. – 1. – 3.; najpierw rośnie trzecie miejsce, na końcu zwycięzca
+  const order = [[1, 'p2', 600], [0, 'p1', 1300], [2, 'p3', 0]];
+  $('podium').innerHTML = order.filter(([i]) => sorted[i]).map(([i, cls, delay]) => {
+    const p = sorted[i];
+    return `<div class="step ${cls}">
+      <div class="who" style="animation-delay:${delay + 700}ms">${avatar(p.id)}<span class="name">${esc(p.name)}</span><span class="pts2">${p.score} pkt</span></div>
+      <div class="block" style="animation-delay:${delay}ms">${i + 1}</div></div>`;
+  }).join('');
+  const rest = sorted.slice(3);
+  $('final').innerHTML = rest.map((p, i) => `
+    <li style="animation-delay:${2200 + i * 150}ms">
+      <span class="medal">${i + 4}.</span>${avatar(p.id)}<span class="grow">${esc(p.name)}</span><b>${p.score} pkt</b></li>`).join('');
+  $('final').classList.toggle('hidden', !rest.length);
   $('over-actions').innerHTML = S.hostId === pid
     ? '<button class="btn primary wide" id="btn-again">Zagraj ponownie</button>'
     : '<p class="hint center">Host może rozpocząć nową grę.</p>';
@@ -593,6 +626,7 @@ function finalEvents(pf, f) {
   if (!f) return;
   if (!pf) {
     Sound.intro(); myFinal = [];
+    Music.duck(true); setTimeout(() => Music.duck(false), 3600);
     setTimeout(() => Voice.finalIntro(nameOf(f.finalistId), S.limits.finalTarget), 700);
     return;
   }
@@ -609,6 +643,7 @@ function finalEvents(pf, f) {
       if (f.won) {
         Sound.finale();
         FX.flash('WYGRANA!', 'gold');
+        party(5000);
         FX.confetti(260);
         setTimeout(() => FX.confetti(180), 900);
       } else {
@@ -638,26 +673,27 @@ function renderFinal() {
     const prevRevealed = Number($('f-rows').dataset.revealed || 0);
     $('f-rows').dataset.revealed = f.revealed;
     finalKey = rk;
+    const toOpen = [];
     $('f-rows').innerHTML = f.questions.map((q, i) => {
       const row = f.rows[i];
       const current = f.stage === 'answer' && i === f.answered;
-      if (row) {
-        const isNew = i >= prevRevealed;
-        const hint = row.index !== 0
-          ? `<span class="by">najlepsza: ${esc(row.best)} (${row.bestPoints})</span>` : '';
-        return `<li class="${row.points ? '' : 'zero'} ${isNew ? 'flip' : ''}">
-          <span class="num">${i + 1}</span>
-          <span class="txt"><span class="q">${esc(q)}</span>${esc(row.text || '— pas —')}${hint}</span>
-          <span class="pts">${row.points}</span></li>`;
-      }
-      const mine = me && myFinal[i] !== undefined
-        ? `<span class="mine">${esc(myFinal[i] || '— pas —')}</span>` : '';
-      const done = i < f.answered && !mine ? '<span class="dots">••••••</span>' : '';
-      return `<li class="${current ? 'current' : ''}">
-        <span class="num">${i + 1}</span>
-        <span class="txt"><span class="q">${esc(q)}</span>${mine}${done}</span>
-        <span class="pts">—</span></li>`;
+      const mine = me && myFinal[i] !== undefined ? `<span class="mine">${esc(myFinal[i] || '— pas —')}</span>` : '';
+      const done = i < f.answered && !mine ? '<span class="mine">• • •</span>' : '';
+      const front = `<div class="face front"><span class="num">${i + 1}</span>
+        <span class="txt"><span class="q">${esc(q)}</span>${mine}${done}</span><span class="pts">${i < f.answered ? '?' : ''}</span></div>`;
+      if (!row) return tile(i, current ? 'current' : '', front, '');
+      const hint = row.index !== 0 ? `<span class="by">najlepsza: ${esc(row.best)} (${row.bestPoints})</span>` : '';
+      const back = `<div class="face back"><span class="num">${i + 1}</span>
+        <span class="txt"><span class="q">${esc(q)}</span>${esc(row.text || '— pas —')}${hint}</span><span class="pts">${row.points}</span></div>`;
+      const cls = (row.points ? '' : 'zero') + (row.index === 0 ? ' top' : '');
+      if (i >= prevRevealed) { toOpen.push(i); return tile(i, cls + ' just', front, back); }
+      return tile(i, cls + ' open', front, back);
     }).join('');
+    const tiles = $('f-rows').children;
+    toOpen.forEach(i => setTimeout(() => tiles[i]?.classList.add('open'), 30));
+    const pct = Math.min(100, f.total / S.limits.finalTarget * 100);
+    $('f-progress').style.width = pct + '%';
+    $('f-progress').parentElement.classList.toggle('full', f.total >= S.limits.finalTarget);
   }
 
   // akcja
@@ -722,6 +758,8 @@ function renderFinal() {
     bar.style.backgroundPosition = (100 - pct) + '% 0';
     const sec = Math.ceil(left / 1000);
     bar.parentElement.classList.toggle('urgent', r.stage !== 'buzz' && sec <= 5);
+    bar.parentElement.querySelector('.secs').textContent = sec + 's';
+    bar.parentElement.classList.remove('idle');
     if (r.stage !== 'buzz' && sec <= 5 && sec > 0 && sec !== lastTickSecond) {
       lastTickSecond = sec;
       if (r.turn === pid) Sound.tick(sec <= 3);
@@ -729,6 +767,8 @@ function renderFinal() {
   } else {
     bar.style.width = '0%';
     bar.parentElement.classList.remove('urgent');
+    bar.parentElement.querySelector('.secs').textContent = '';
+    bar.parentElement.classList.add('idle');
     lastTickSecond = null;
   }
   requestAnimationFrame(tick);

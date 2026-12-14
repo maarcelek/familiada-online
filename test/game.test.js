@@ -172,3 +172,20 @@ test('widz dołącza w trakcie, wyrzucenie gracza, przekazanie hosta', async () 
   room.backToLobby('B');
   assert.ok(room.player('D'));                         // widz staje się graczem
 });
+
+test('krótsza tablica (4 odpowiedzi) działa do końca rundy', async () => {
+  const packs = [{ id: 'hp', name: 'HP', emoji: '', categories: [require('../data/packs.json').find(p => p.id === 'potter').categories[0]] }];
+  const room = new Room('HP', () => {}, { timing, packs });
+  room.addPlayer('A', 'Ania'); room.addPlayer('B', 'Bartek');
+  room.start('A');
+  ['A', 'B'].forEach(id => room.buzz(id));
+  room.answer('A', 'slytherin');
+  room.answer('B', 'gryfindor');            // literówka, ale nr 1 -> od razu kontrola
+  await wait(15);
+  assert.equal(room.round.controllerId, 'B');
+  room.answer('B', 'ravenclaw');
+  room.answer('B', 'hufflepuff');
+  assert.equal(room.round.stage, 'end');
+  assert.equal(room.player('B').score, 92);
+  room.destroy();
+});

@@ -7714,5 +7714,2555 @@
     ]
    }
   ]
+ },
+ {
+  "id": "marvel",
+  "name": "Marvel",
+  "emoji": "🦸",
+  "categories": [
+   {
+    "name": "Członek Avengers",
+    "answers": [
+     {
+      "text": "Iron Man",
+      "points": 25,
+      "aliases": [
+       "tony stark",
+       "stark"
+      ]
+     },
+     {
+      "text": "Kapitan Ameryka",
+      "points": 20,
+      "aliases": [
+       "steve rogers",
+       "kapitan"
+      ]
+     },
+     {
+      "text": "Thor",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Hulk",
+      "points": 14,
+      "aliases": [
+       "bruce banner",
+       "banner"
+      ]
+     },
+     {
+      "text": "Czarna Wdowa",
+      "points": 13,
+      "aliases": [
+       "natasha romanoff",
+       "natasha",
+       "black widow"
+      ]
+     },
+     {
+      "text": "Hawkeye",
+      "points": 8,
+      "aliases": [
+       "clint barton",
+       "sokole oko"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kamień Nieskończoności",
+    "answers": [
+     {
+      "text": "Kamień Czasu",
+      "points": 22,
+      "aliases": [
+       "czas",
+       "czasu"
+      ]
+     },
+     {
+      "text": "Kamień Mocy",
+      "points": 18,
+      "aliases": [
+       "moc",
+       "mocy"
+      ]
+     },
+     {
+      "text": "Kamień Duszy",
+      "points": 16,
+      "aliases": [
+       "dusza",
+       "duszy"
+      ]
+     },
+     {
+      "text": "Kamień Umysłu",
+      "points": 15,
+      "aliases": [
+       "umysl",
+       "umyslu"
+      ]
+     },
+     {
+      "text": "Kamień Przestrzeni",
+      "points": 14,
+      "aliases": [
+       "przestrzen",
+       "przestrzeni",
+       "tesserakt"
+      ]
+     },
+     {
+      "text": "Kamień Rzeczywistości",
+      "points": 12,
+      "aliases": [
+       "rzeczywistosc",
+       "rzeczywistosci",
+       "eter"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Złoczyńca z filmów Marvela",
+    "answers": [
+     {
+      "text": "Thanos",
+      "points": 45,
+      "aliases": []
+     },
+     {
+      "text": "Loki",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Ultron",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Hela",
+      "points": 7,
+      "aliases": []
+     },
+     {
+      "text": "Killmonger",
+      "points": 6,
+      "aliases": [
+       "erik killmonger"
+      ]
+     },
+     {
+      "text": "Red Skull",
+      "points": 5,
+      "aliases": [
+       "czerwona czaszka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Broń lub przedmiot bohatera Marvela",
+    "answers": [
+     {
+      "text": "Młot Thora",
+      "points": 30,
+      "aliases": [
+       "mjolnir",
+       "mlot"
+      ]
+     },
+     {
+      "text": "Tarcza Kapitana Ameryki",
+      "points": 25,
+      "aliases": [
+       "tarcza"
+      ]
+     },
+     {
+      "text": "Zbroja Iron Mana",
+      "points": 15,
+      "aliases": [
+       "zbroja"
+      ]
+     },
+     {
+      "text": "Rękawica Nieskończoności",
+      "points": 12,
+      "aliases": [
+       "rekawica"
+      ]
+     },
+     {
+      "text": "Łuk Hawkeye'a",
+      "points": 8,
+      "aliases": [
+       "luk"
+      ]
+     },
+     {
+      "text": "Stormbreaker",
+      "points": 5,
+      "aliases": [
+       "topor"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Miejsce w filmach Marvela",
+    "answers": [
+     {
+      "text": "Wakanda",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Asgard",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Nowy Jork",
+      "points": 18,
+      "aliases": [
+       "new york"
+      ]
+     },
+     {
+      "text": "Siedziba Avengers",
+      "points": 8,
+      "aliases": [
+       "baza avengers",
+       "wieza avengers",
+       "stark tower"
+      ]
+     },
+     {
+      "text": "Sakaar",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Kamar-Taj",
+      "points": 5,
+      "aliases": [
+       "kamar taj"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Supermoc, którą chcesz mieć",
+    "answers": [
+     {
+      "text": "Latanie",
+      "points": 30,
+      "aliases": [
+       "lot",
+       "latac"
+      ]
+     },
+     {
+      "text": "Super siła",
+      "points": 22,
+      "aliases": [
+       "sila",
+       "supersila"
+      ]
+     },
+     {
+      "text": "Niewidzialność",
+      "points": 14,
+      "aliases": [
+       "niewidzialnosc"
+      ]
+     },
+     {
+      "text": "Teleportacja",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Czytanie w myślach",
+      "points": 8,
+      "aliases": [
+       "telepatia"
+      ]
+     },
+     {
+      "text": "Cofanie czasu",
+      "points": 6,
+      "aliases": [
+       "czas",
+       "podroze w czasie"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Członek Strażników Galaktyki",
+    "answers": [
+     {
+      "text": "Star-Lord",
+      "points": 25,
+      "aliases": [
+       "peter quill",
+       "star lord",
+       "starlord"
+      ]
+     },
+     {
+      "text": "Groot",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Rocket",
+      "points": 18,
+      "aliases": [
+       "szop"
+      ]
+     },
+     {
+      "text": "Gamora",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Drax",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Mantis",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co ma Iron Man",
+    "answers": [
+     {
+      "text": "Zbroja",
+      "points": 35,
+      "aliases": []
+     },
+     {
+      "text": "Pieniądze",
+      "points": 20,
+      "aliases": [
+       "kasa",
+       "bogactwo"
+      ]
+     },
+     {
+      "text": "Reaktor łukowy",
+      "points": 15,
+      "aliases": [
+       "reaktor"
+      ]
+     },
+     {
+      "text": "JARVIS",
+      "points": 12,
+      "aliases": [
+       "jarvis",
+       "friday",
+       "sztuczna inteligencja"
+      ]
+     },
+     {
+      "text": "Ego",
+      "points": 8,
+      "aliases": [
+       "poczucie humoru"
+      ]
+     },
+     {
+      "text": "Pepper",
+      "points": 5,
+      "aliases": [
+       "pepper potts"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Postać z filmu Czarna Pantera",
+    "answers": [
+     {
+      "text": "T'Challa",
+      "points": 40,
+      "aliases": [
+       "czarna pantera",
+       "tchalla"
+      ]
+     },
+     {
+      "text": "Shuri",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Okoye",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Killmonger",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Nakia",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "M'Baku",
+      "points": 5,
+      "aliases": [
+       "mbaku"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co robi Hulk",
+    "answers": [
+     {
+      "text": "Niszczy",
+      "points": 35,
+      "aliases": [
+       "demoluje",
+       "rozwala"
+      ]
+     },
+     {
+      "text": "Ryczy",
+      "points": 20,
+      "aliases": [
+       "krzyczy"
+      ]
+     },
+     {
+      "text": "Złości się",
+      "points": 15,
+      "aliases": [
+       "wscieka sie",
+       "zlosc"
+      ]
+     },
+     {
+      "text": "Skacze",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Walczy",
+      "points": 10,
+      "aliases": [
+       "bije"
+      ]
+     },
+     {
+      "text": "Rośnie",
+      "points": 6,
+      "aliases": [
+       "zmienia sie",
+       "zielenieje"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Superbohater Marvela",
+    "answers": [
+     {
+      "text": "Spider-Man",
+      "points": 35,
+      "aliases": [
+       "spiderman",
+       "czlowiek pajak",
+       "pajak"
+      ]
+     },
+     {
+      "text": "Iron Man",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Kapitan Ameryka",
+      "points": 12,
+      "aliases": [
+       "kapitan"
+      ]
+     },
+     {
+      "text": "Thor",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Hulk",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Wolverine",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Postać z filmów o Spider-Manie",
+    "answers": [
+     {
+      "text": "Peter Parker",
+      "points": 30,
+      "aliases": [
+       "peter",
+       "parker"
+      ]
+     },
+     {
+      "text": "Ciocia May",
+      "points": 22,
+      "aliases": [
+       "may"
+      ]
+     },
+     {
+      "text": "MJ",
+      "points": 18,
+      "aliases": [
+       "mary jane",
+       "michelle"
+      ]
+     },
+     {
+      "text": "Ned",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Zielony Goblin",
+      "points": 8,
+      "aliases": [
+       "green goblin",
+       "goblin"
+      ]
+     },
+     {
+      "text": "Happy Hogan",
+      "points": 5,
+      "aliases": [
+       "happy"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Mieszkaniec Asgardu",
+    "answers": [
+     {
+      "text": "Thor",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Loki",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Odyn",
+      "points": 15,
+      "aliases": [
+       "odin"
+      ]
+     },
+     {
+      "text": "Hela",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Heimdall",
+      "points": 5,
+      "aliases": []
+     },
+     {
+      "text": "Walkiria",
+      "points": 4,
+      "aliases": [
+       "valkyrie"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Film z serii Avengers",
+    "answers": [
+     {
+      "text": "Koniec gry",
+      "points": 35,
+      "aliases": [
+       "endgame",
+       "avengers endgame"
+      ]
+     },
+     {
+      "text": "Wojna bez granic",
+      "points": 28,
+      "aliases": [
+       "infinity war"
+      ]
+     },
+     {
+      "text": "Avengers",
+      "points": 20,
+      "aliases": [
+       "avengers 2012"
+      ]
+     },
+     {
+      "text": "Czas Ultrona",
+      "points": 17,
+      "aliases": [
+       "age of ultron",
+       "ultron"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co robi Doktor Strange",
+    "answers": [
+     {
+      "text": "Czaruje",
+      "points": 35,
+      "aliases": [
+       "magia",
+       "rzuca zaklecia"
+      ]
+     },
+     {
+      "text": "Otwiera portale",
+      "points": 25,
+      "aliases": [
+       "portale"
+      ]
+     },
+     {
+      "text": "Manipuluje czasem",
+      "points": 15,
+      "aliases": [
+       "czas"
+      ]
+     },
+     {
+      "text": "Lewituje",
+      "points": 10,
+      "aliases": [
+       "lata",
+       "peleryna"
+      ]
+     },
+     {
+      "text": "Leczy",
+      "points": 8,
+      "aliases": [
+       "operuje"
+      ]
+     },
+     {
+      "text": "Ogląda przyszłość",
+      "points": 7,
+      "aliases": [
+       "przyszlosc"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wiedzmin",
+  "name": "Wiedźmin",
+  "emoji": "🐺",
+  "categories": [
+   {
+    "name": "Postać z Wiedźmina",
+    "answers": [
+     {
+      "text": "Geralt",
+      "points": 40,
+      "aliases": [
+       "geralt z rivii",
+       "bialy wilk"
+      ]
+     },
+     {
+      "text": "Yennefer",
+      "points": 20,
+      "aliases": [
+       "yen"
+      ]
+     },
+     {
+      "text": "Ciri",
+      "points": 15,
+      "aliases": [
+       "cirilla"
+      ]
+     },
+     {
+      "text": "Jaskier",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Triss",
+      "points": 8,
+      "aliases": [
+       "triss merigold"
+      ]
+     },
+     {
+      "text": "Vesemir",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co ma przy sobie wiedźmin",
+    "answers": [
+     {
+      "text": "Miecz",
+      "points": 40,
+      "aliases": [
+       "miecze",
+       "srebrny miecz",
+       "stalowy miecz"
+      ]
+     },
+     {
+      "text": "Eliksiry",
+      "points": 20,
+      "aliases": [
+       "mikstury"
+      ]
+     },
+     {
+      "text": "Medalion",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Koń",
+      "points": 12,
+      "aliases": [
+       "plotka"
+      ]
+     },
+     {
+      "text": "Bomby",
+      "points": 7,
+      "aliases": [
+       "petardy"
+      ]
+     },
+     {
+      "text": "Olej",
+      "points": 6,
+      "aliases": [
+       "oleje"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Potwór z Wiedźmina",
+    "answers": [
+     {
+      "text": "Strzyga",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Utopiec",
+      "points": 18,
+      "aliases": [
+       "utopce"
+      ]
+     },
+     {
+      "text": "Gryf",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Wilkołak",
+      "points": 13,
+      "aliases": []
+     },
+     {
+      "text": "Leszy",
+      "points": 12,
+      "aliases": [
+       "leshen"
+      ]
+     },
+     {
+      "text": "Ghul",
+      "points": 8,
+      "aliases": [
+       "ghule"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Znak wiedźmiński",
+    "answers": [
+     {
+      "text": "Igni",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Aard",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Quen",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Yrden",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Aksji",
+      "points": 10,
+      "aliases": [
+       "axii"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kraina lub miasto z Wiedźmina",
+    "answers": [
+     {
+      "text": "Novigrad",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Wyzima",
+      "points": 18,
+      "aliases": [
+       "vizima"
+      ]
+     },
+     {
+      "text": "Toussaint",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Skellige",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Oxenfurt",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Kaer Morhen",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Czarodziejka z Wiedźmina",
+    "answers": [
+     {
+      "text": "Yennefer",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Triss",
+      "points": 30,
+      "aliases": [
+       "triss merigold"
+      ]
+     },
+     {
+      "text": "Keira Metz",
+      "points": 10,
+      "aliases": [
+       "keira"
+      ]
+     },
+     {
+      "text": "Filippa Eilhart",
+      "points": 8,
+      "aliases": [
+       "filippa"
+      ]
+     },
+     {
+      "text": "Fringilla Vigo",
+      "points": 5,
+      "aliases": [
+       "fringilla"
+      ]
+     },
+     {
+      "text": "Margarita Laux-Antille",
+      "points": 4,
+      "aliases": [
+       "margarita"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co robi Jaskier",
+    "answers": [
+     {
+      "text": "Śpiewa",
+      "points": 40,
+      "aliases": [
+       "spiew",
+       "piosenki"
+      ]
+     },
+     {
+      "text": "Gra na lutni",
+      "points": 20,
+      "aliases": [
+       "lutnia",
+       "gra"
+      ]
+     },
+     {
+      "text": "Podrywa",
+      "points": 15,
+      "aliases": [
+       "flirtuje"
+      ]
+     },
+     {
+      "text": "Pije",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Pakuje się w kłopoty",
+      "points": 8,
+      "aliases": [
+       "klopoty"
+      ]
+     },
+     {
+      "text": "Pisze ballady",
+      "points": 5,
+      "aliases": [
+       "ballady",
+       "pisze"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Rozrywka w Wiedźminie 3",
+    "answers": [
+     {
+      "text": "Gwint",
+      "points": 70,
+      "aliases": []
+     },
+     {
+      "text": "Walki na pięści",
+      "points": 12,
+      "aliases": [
+       "piesci",
+       "boks"
+      ]
+     },
+     {
+      "text": "Wyścigi konne",
+      "points": 10,
+      "aliases": [
+       "wyscigi"
+      ]
+     },
+     {
+      "text": "Polowanie na potwory",
+      "points": 8,
+      "aliases": [
+       "zlecenia",
+       "polowanie"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Szkoła wiedźmińska",
+    "answers": [
+     {
+      "text": "Szkoła Wilka",
+      "points": 45,
+      "aliases": [
+       "wilk",
+       "wilka"
+      ]
+     },
+     {
+      "text": "Szkoła Kota",
+      "points": 20,
+      "aliases": [
+       "kot",
+       "kota"
+      ]
+     },
+     {
+      "text": "Szkoła Gryfa",
+      "points": 15,
+      "aliases": [
+       "gryf",
+       "gryfa"
+      ]
+     },
+     {
+      "text": "Szkoła Niedźwiedzia",
+      "points": 10,
+      "aliases": [
+       "niedzwiedz",
+       "niedzwiedzia"
+      ]
+     },
+     {
+      "text": "Szkoła Żmii",
+      "points": 5,
+      "aliases": [
+       "zmija",
+       "zmii"
+      ]
+     },
+     {
+      "text": "Szkoła Mantikory",
+      "points": 3,
+      "aliases": [
+       "mantikora",
+       "mantikory"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co wyróżnia Geralta",
+    "answers": [
+     {
+      "text": "Białe włosy",
+      "points": 40,
+      "aliases": [
+       "siwe wlosy",
+       "wlosy"
+      ]
+     },
+     {
+      "text": "Kocie oczy",
+      "points": 25,
+      "aliases": [
+       "oczy"
+      ]
+     },
+     {
+      "text": "Blizna",
+      "points": 12,
+      "aliases": [
+       "blizny"
+      ]
+     },
+     {
+      "text": "Dwa miecze",
+      "points": 10,
+      "aliases": [
+       "miecze"
+      ]
+     },
+     {
+      "text": "Medalion",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Mruczenie „hmm”",
+      "points": 5,
+      "aliases": [
+       "hmm",
+       "mruczy"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Rasa ze świata Wiedźmina",
+    "answers": [
+     {
+      "text": "Elfy",
+      "points": 25,
+      "aliases": [
+       "elf"
+      ]
+     },
+     {
+      "text": "Ludzie",
+      "points": 24,
+      "aliases": [
+       "czlowiek"
+      ]
+     },
+     {
+      "text": "Krasnoludy",
+      "points": 20,
+      "aliases": [
+       "krasnolud"
+      ]
+     },
+     {
+      "text": "Niziołki",
+      "points": 10,
+      "aliases": [
+       "niziolek"
+      ]
+     },
+     {
+      "text": "Gnomy",
+      "points": 10,
+      "aliases": [
+       "gnom"
+      ]
+     },
+     {
+      "text": "Driady",
+      "points": 5,
+      "aliases": [
+       "driada"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gra z serii Wiedźmin",
+    "answers": [
+     {
+      "text": "Wiedźmin 3: Dziki Gon",
+      "points": 60,
+      "aliases": [
+       "wiedzmin 3",
+       "dziki gon"
+      ]
+     },
+     {
+      "text": "Wiedźmin 2: Zabójcy Królów",
+      "points": 18,
+      "aliases": [
+       "wiedzmin 2",
+       "zabojcy krolow"
+      ]
+     },
+     {
+      "text": "Wiedźmin",
+      "points": 10,
+      "aliases": [
+       "wiedzmin 1"
+      ]
+     },
+     {
+      "text": "Krew i Wino",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Serca z Kamienia",
+      "points": 4,
+      "aliases": []
+     },
+     {
+      "text": "Wojna Krwi",
+      "points": 2,
+      "aliases": [
+       "thronebreaker"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Książka z sagi o Wiedźminie",
+    "answers": [
+     {
+      "text": "Ostatnie życzenie",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Miecz przeznaczenia",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Krew elfów",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Czas pogardy",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Chrzest ognia",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Pani Jeziora",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Towarzysz Geralta z wędrówki",
+    "answers": [
+     {
+      "text": "Jaskier",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Zoltan",
+      "points": 20,
+      "aliases": [
+       "zoltan chivay"
+      ]
+     },
+     {
+      "text": "Regis",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Milva",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Cahir",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Angoulême",
+      "points": 5,
+      "aliases": [
+       "angouleme"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kto stworzył Wiedźmina",
+    "answers": [
+     {
+      "text": "Andrzej Sapkowski",
+      "points": 60,
+      "aliases": [
+       "sapkowski"
+      ]
+     },
+     {
+      "text": "CD Projekt",
+      "points": 30,
+      "aliases": [
+       "cd projekt red",
+       "cdp"
+      ]
+     },
+     {
+      "text": "Netflix",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "seriale",
+  "name": "Seriale",
+  "emoji": "🍿",
+  "categories": [
+   {
+    "name": "Postać z serialu Przyjaciele",
+    "answers": [
+     {
+      "text": "Ross",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Rachel",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Joey",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Chandler",
+      "points": 16,
+      "aliases": []
+     },
+     {
+      "text": "Monica",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Phoebe",
+      "points": 10,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Kultowy polski serial",
+    "answers": [
+     {
+      "text": "Ranczo",
+      "points": 22,
+      "aliases": []
+     },
+     {
+      "text": "Świat według Kiepskich",
+      "points": 18,
+      "aliases": [
+       "kiepscy"
+      ]
+     },
+     {
+      "text": "M jak miłość",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Czterej pancerni i pies",
+      "points": 10,
+      "aliases": [
+       "czterej pancerni"
+      ]
+     },
+     {
+      "text": "Ojciec Mateusz",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Alternatywy 4",
+      "points": 8,
+      "aliases": [
+       "alternatywy"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Serial Netflixa",
+    "answers": [
+     {
+      "text": "Stranger Things",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Wiedźmin",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Squid Game",
+      "points": 15,
+      "aliases": [
+       "gra o przetrwanie"
+      ]
+     },
+     {
+      "text": "Dom z papieru",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Wednesday",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Bridgertonowie",
+      "points": 6,
+      "aliases": [
+       "bridgerton"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Postać z Gry o tron",
+    "answers": [
+     {
+      "text": "Jon Snow",
+      "points": 30,
+      "aliases": [
+       "jon"
+      ]
+     },
+     {
+      "text": "Daenerys",
+      "points": 25,
+      "aliases": [
+       "khaleesi",
+       "matka smokow"
+      ]
+     },
+     {
+      "text": "Tyrion",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Arya",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Cersei",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Ned Stark",
+      "points": 5,
+      "aliases": [
+       "ned"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Postać ze Świata według Kiepskich",
+    "answers": [
+     {
+      "text": "Ferdek",
+      "points": 40,
+      "aliases": [
+       "ferdynand"
+      ]
+     },
+     {
+      "text": "Halina",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Boczek",
+      "points": 15,
+      "aliases": [
+       "arnold boczek"
+      ]
+     },
+     {
+      "text": "Paździoch",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Mariolka",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Babka",
+      "points": 5,
+      "aliases": [
+       "babka kiepska"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Postać ze Stranger Things",
+    "answers": [
+     {
+      "text": "Jedenastka",
+      "points": 35,
+      "aliases": [
+       "eleven",
+       "el"
+      ]
+     },
+     {
+      "text": "Mike",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Dustin",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Steve",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Will",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Hopper",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Serial o lekarzach",
+    "answers": [
+     {
+      "text": "Chirurdzy",
+      "points": 30,
+      "aliases": [
+       "greys anatomy",
+       "grey"
+      ]
+     },
+     {
+      "text": "Dr House",
+      "points": 28,
+      "aliases": [
+       "house"
+      ]
+     },
+     {
+      "text": "Na dobre i na złe",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Lekarze",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Ostry dyżur",
+      "points": 8,
+      "aliases": [
+       "er"
+      ]
+     },
+     {
+      "text": "Hoży doktorzy",
+      "points": 6,
+      "aliases": [
+       "scrubs"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Polski serial kryminalny",
+    "answers": [
+     {
+      "text": "Ojciec Mateusz",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "07 zgłoś się",
+      "points": 18,
+      "aliases": [
+       "07"
+      ]
+     },
+     {
+      "text": "Kryminalni",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Pitbull",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Ślepnąc od świateł",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "W11",
+      "points": 8,
+      "aliases": [
+       "wydzial sledczy"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Postać z Breaking Bad",
+    "answers": [
+     {
+      "text": "Walter White",
+      "points": 40,
+      "aliases": [
+       "walter",
+       "heisenberg"
+      ]
+     },
+     {
+      "text": "Jesse",
+      "points": 30,
+      "aliases": [
+       "jesse pinkman"
+      ]
+     },
+     {
+      "text": "Saul",
+      "points": 12,
+      "aliases": [
+       "saul goodman"
+      ]
+     },
+     {
+      "text": "Hank",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Gus",
+      "points": 6,
+      "aliases": [
+       "gus fring"
+      ]
+     },
+     {
+      "text": "Skyler",
+      "points": 4,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Serial animowany",
+    "answers": [
+     {
+      "text": "Simpsonowie",
+      "points": 35,
+      "aliases": [
+       "simpsons"
+      ]
+     },
+     {
+      "text": "South Park",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Głowa rodziny",
+      "points": 15,
+      "aliases": [
+       "family guy"
+      ]
+     },
+     {
+      "text": "Scooby-Doo",
+      "points": 12,
+      "aliases": [
+       "scooby doo"
+      ]
+     },
+     {
+      "text": "Rick i Morty",
+      "points": 12,
+      "aliases": [
+       "rick and morty"
+      ]
+     },
+     {
+      "text": "SpongeBob",
+      "points": 10,
+      "aliases": [
+       "spongebob kanciastoporty"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Postać z Simpsonów",
+    "answers": [
+     {
+      "text": "Homer",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Bart",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Marge",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Lisa",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Maggie",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "Pan Burns",
+      "points": 5,
+      "aliases": [
+       "burns"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co robisz, oglądając serial",
+    "answers": [
+     {
+      "text": "Jem przekąski",
+      "points": 30,
+      "aliases": [
+       "chipsy",
+       "przekaski",
+       "jem"
+      ]
+     },
+     {
+      "text": "Leżę pod kocem",
+      "points": 20,
+      "aliases": [
+       "koc"
+      ]
+     },
+     {
+      "text": "Włączam kolejny odcinek",
+      "points": 18,
+      "aliases": [
+       "kolejny odcinek",
+       "binge"
+      ]
+     },
+     {
+      "text": "Zasypiam",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Przeglądam telefon",
+      "points": 10,
+      "aliases": [
+       "telefon"
+      ]
+     },
+     {
+      "text": "Piję herbatę",
+      "points": 6,
+      "aliases": [
+       "herbata"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Platforma z serialami",
+    "answers": [
+     {
+      "text": "Netflix",
+      "points": 50,
+      "aliases": []
+     },
+     {
+      "text": "HBO Max",
+      "points": 18,
+      "aliases": [
+       "hbo",
+       "max"
+      ]
+     },
+     {
+      "text": "Disney+",
+      "points": 12,
+      "aliases": [
+       "disney"
+      ]
+     },
+     {
+      "text": "Prime Video",
+      "points": 8,
+      "aliases": [
+       "amazon",
+       "amazon prime"
+      ]
+     },
+     {
+      "text": "Player",
+      "points": 6,
+      "aliases": []
+     },
+     {
+      "text": "SkyShowtime",
+      "points": 4,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Serial komediowy",
+    "answers": [
+     {
+      "text": "Przyjaciele",
+      "points": 30,
+      "aliases": [
+       "friends"
+      ]
+     },
+     {
+      "text": "Teoria wielkiego podrywu",
+      "points": 18,
+      "aliases": [
+       "big bang theory"
+      ]
+     },
+     {
+      "text": "The Office",
+      "points": 18,
+      "aliases": [
+       "biuro"
+      ]
+     },
+     {
+      "text": "Jak poznałem waszą matkę",
+      "points": 14,
+      "aliases": [
+       "himym"
+      ]
+     },
+     {
+      "text": "Świat według Kiepskich",
+      "points": 8,
+      "aliases": [
+       "kiepscy"
+      ]
+     },
+     {
+      "text": "Brooklyn 9-9",
+      "points": 6,
+      "aliases": [
+       "brooklyn"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ród z Gry o tron",
+    "answers": [
+     {
+      "text": "Starkowie",
+      "points": 35,
+      "aliases": [
+       "stark"
+      ]
+     },
+     {
+      "text": "Lannisterowie",
+      "points": 28,
+      "aliases": [
+       "lannister"
+      ]
+     },
+     {
+      "text": "Targaryenowie",
+      "points": 22,
+      "aliases": [
+       "targaryen"
+      ]
+     },
+     {
+      "text": "Baratheonowie",
+      "points": 8,
+      "aliases": [
+       "baratheon"
+      ]
+     },
+     {
+      "text": "Greyjoyowie",
+      "points": 4,
+      "aliases": [
+       "greyjoy"
+      ]
+     },
+     {
+      "text": "Tyrellowie",
+      "points": 3,
+      "aliases": [
+       "tyrell"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "potter",
+  "name": "Harry Potter",
+  "emoji": "⚡",
+  "categories": [
+   {
+    "name": "Dom w Hogwarcie",
+    "answers": [
+     {
+      "text": "Gryffindor",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Slytherin",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Ravenclaw",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Hufflepuff",
+      "points": 12,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Postać z Harry'ego Pottera",
+    "answers": [
+     {
+      "text": "Harry",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Hermiona",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Ron",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Dumbledore",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Snape",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Hagrid",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Zaklęcie",
+    "answers": [
+     {
+      "text": "Expelliarmus",
+      "points": 25,
+      "aliases": []
+     },
+     {
+      "text": "Wingardium Leviosa",
+      "points": 22,
+      "aliases": [
+       "wingardium"
+      ]
+     },
+     {
+      "text": "Avada Kedavra",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Expecto Patronum",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Lumos",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Alohomora",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Magiczny przedmiot",
+    "answers": [
+     {
+      "text": "Różdżka",
+      "points": 40,
+      "aliases": []
+     },
+     {
+      "text": "Miotła",
+      "points": 20,
+      "aliases": [
+       "nimbus",
+       "blyskawica"
+      ]
+     },
+     {
+      "text": "Peleryna-niewidka",
+      "points": 15,
+      "aliases": [
+       "peleryna niewidka",
+       "peleryna"
+      ]
+     },
+     {
+      "text": "Tiara Przydziału",
+      "points": 10,
+      "aliases": [
+       "tiara"
+      ]
+     },
+     {
+      "text": "Mapa Huncwotów",
+      "points": 8,
+      "aliases": [
+       "mapa"
+      ]
+     },
+     {
+      "text": "Zmieniacz czasu",
+      "points": 5,
+      "aliases": [
+       "zmieniacz"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zwierzę z Harry'ego Pottera",
+    "answers": [
+     {
+      "text": "Hedwiga",
+      "points": 30,
+      "aliases": [
+       "sowa"
+      ]
+     },
+     {
+      "text": "Parszywek",
+      "points": 15,
+      "aliases": [
+       "szczur"
+      ]
+     },
+     {
+      "text": "Hardodziob",
+      "points": 12,
+      "aliases": [
+       "hipogryf"
+      ]
+     },
+     {
+      "text": "Krzywołap",
+      "points": 12,
+      "aliases": [
+       "kot"
+      ]
+     },
+     {
+      "text": "Fawkes",
+      "points": 10,
+      "aliases": [
+       "feniks"
+      ]
+     },
+     {
+      "text": "Nagini",
+      "points": 8,
+      "aliases": [
+       "waz"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Przedmiot nauczany w Hogwarcie",
+    "answers": [
+     {
+      "text": "Eliksiry",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Obrona przed czarną magią",
+      "points": 25,
+      "aliases": [
+       "obrona"
+      ]
+     },
+     {
+      "text": "Transmutacja",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "Zielarstwo",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Wróżbiarstwo",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Opieka nad magicznymi stworzeniami",
+      "points": 6,
+      "aliases": [
+       "opieka"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Co kupisz na ulicy Pokątnej",
+    "answers": [
+     {
+      "text": "Różdżkę",
+      "points": 35,
+      "aliases": [
+       "rozdzka"
+      ]
+     },
+     {
+      "text": "Książki",
+      "points": 15,
+      "aliases": [
+       "podreczniki"
+      ]
+     },
+     {
+      "text": "Szaty",
+      "points": 12,
+      "aliases": [
+       "szata"
+      ]
+     },
+     {
+      "text": "Sowę",
+      "points": 12,
+      "aliases": [
+       "sowa",
+       "zwierze"
+      ]
+     },
+     {
+      "text": "Miotłę",
+      "points": 10,
+      "aliases": [
+       "miotla"
+      ]
+     },
+     {
+      "text": "Kociołek",
+      "points": 8,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Nauczyciel w Hogwarcie",
+    "answers": [
+     {
+      "text": "Dumbledore",
+      "points": 30,
+      "aliases": []
+     },
+     {
+      "text": "Snape",
+      "points": 28,
+      "aliases": []
+     },
+     {
+      "text": "McGonagall",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Hagrid",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Lupin",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Flitwick",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Horkruks",
+    "answers": [
+     {
+      "text": "Dziennik Toma Riddle'a",
+      "points": 22,
+      "aliases": [
+       "dziennik"
+      ]
+     },
+     {
+      "text": "Medalion",
+      "points": 18,
+      "aliases": [
+       "medalion slytherina"
+      ]
+     },
+     {
+      "text": "Pierścień",
+      "points": 16,
+      "aliases": []
+     },
+     {
+      "text": "Czara Helgi",
+      "points": 12,
+      "aliases": [
+       "czara",
+       "puchar"
+      ]
+     },
+     {
+      "text": "Diadem",
+      "points": 12,
+      "aliases": [
+       "diadem ravenclaw"
+      ]
+     },
+     {
+      "text": "Nagini",
+      "points": 10,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Co jest w quidditchu",
+    "answers": [
+     {
+      "text": "Znicz",
+      "points": 35,
+      "aliases": [
+       "zloty znicz"
+      ]
+     },
+     {
+      "text": "Kafel",
+      "points": 18,
+      "aliases": []
+     },
+     {
+      "text": "Tłuczek",
+      "points": 15,
+      "aliases": [
+       "tluczki"
+      ]
+     },
+     {
+      "text": "Miotła",
+      "points": 15,
+      "aliases": [
+       "miotly"
+      ]
+     },
+     {
+      "text": "Szukający",
+      "points": 10,
+      "aliases": []
+     },
+     {
+      "text": "Pałkarz",
+      "points": 5,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Członek rodziny Weasleyów",
+    "answers": [
+     {
+      "text": "Ron",
+      "points": 35,
+      "aliases": []
+     },
+     {
+      "text": "Ginny",
+      "points": 20,
+      "aliases": []
+     },
+     {
+      "text": "Fred",
+      "points": 15,
+      "aliases": []
+     },
+     {
+      "text": "George",
+      "points": 12,
+      "aliases": []
+     },
+     {
+      "text": "Molly",
+      "points": 10,
+      "aliases": [
+       "pani weasley"
+      ]
+     },
+     {
+      "text": "Artur",
+      "points": 5,
+      "aliases": [
+       "arthur"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Czarny charakter",
+    "answers": [
+     {
+      "text": "Voldemort",
+      "points": 45,
+      "aliases": [
+       "lord voldemort",
+       "tom riddle",
+       "sam wiesz kto"
+      ]
+     },
+     {
+      "text": "Bellatriks",
+      "points": 18,
+      "aliases": [
+       "bellatrix"
+      ]
+     },
+     {
+      "text": "Lucjusz Malfoy",
+      "points": 12,
+      "aliases": [
+       "lucjusz"
+      ]
+     },
+     {
+      "text": "Draco",
+      "points": 10,
+      "aliases": [
+       "malfoy"
+      ]
+     },
+     {
+      "text": "Umbridge",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Glizdogon",
+      "points": 5,
+      "aliases": [
+       "peter pettigrew"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Magiczne miejsce",
+    "answers": [
+     {
+      "text": "Hogwart",
+      "points": 40,
+      "aliases": [
+       "hogwarts"
+      ]
+     },
+     {
+      "text": "Ulica Pokątna",
+      "points": 18,
+      "aliases": [
+       "pokatna"
+      ]
+     },
+     {
+      "text": "Hogsmeade",
+      "points": 14,
+      "aliases": []
+     },
+     {
+      "text": "Ministerstwo Magii",
+      "points": 10,
+      "aliases": [
+       "ministerstwo"
+      ]
+     },
+     {
+      "text": "Azkaban",
+      "points": 8,
+      "aliases": []
+     },
+     {
+      "text": "Nora",
+      "points": 6,
+      "aliases": []
+     }
+    ]
+   },
+   {
+    "name": "Jak podróżują czarodzieje",
+    "answers": [
+     {
+      "text": "Na miotle",
+      "points": 35,
+      "aliases": [
+       "miotla"
+      ]
+     },
+     {
+      "text": "Ekspresem Hogwart",
+      "points": 20,
+      "aliases": [
+       "pociag",
+       "hogwart express"
+      ]
+     },
+     {
+      "text": "Świstoklikiem",
+      "points": 12,
+      "aliases": [
+       "swistoklik"
+      ]
+     },
+     {
+      "text": "Teleportacją",
+      "points": 12,
+      "aliases": [
+       "teleportacja"
+      ]
+     },
+     {
+      "text": "Proszkiem Fiuu",
+      "points": 10,
+      "aliases": [
+       "fiuu",
+       "kominek"
+      ]
+     },
+     {
+      "text": "Błędnym Rycerzem",
+      "points": 6,
+      "aliases": [
+       "bledny rycerz",
+       "autobus"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Insygnia Śmierci",
+    "answers": [
+     {
+      "text": "Czarna Różdżka",
+      "points": 40,
+      "aliases": [
+       "rozdzka",
+       "bzowa rozdzka"
+      ]
+     },
+     {
+      "text": "Kamień Wskrzeszenia",
+      "points": 30,
+      "aliases": [
+       "kamien"
+      ]
+     },
+     {
+      "text": "Peleryna-niewidka",
+      "points": 30,
+      "aliases": [
+       "peleryna niewidka",
+       "peleryna"
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]
