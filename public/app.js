@@ -115,6 +115,7 @@ socket.on('state', st => {
 // ---------- lobby ----------
 for (let i = 1; i <= 10; i++) $('set-rounds').add(new Option(i, i));
 for (let i = 1; i <= 8; i++) $('set-wheel-rounds').add(new Option(i, i));
+for (let i = 2; i <= 12; i++) $('set-aw-rounds').add(new Option(i, i));
 [10, 15, 20, 30, 45, 60].forEach(s => $('set-time').add(new Option(s + ' s', s)));
 [20, 25, 30, 40, 50, 60].forEach(s => $('set-final-time').add(new Option(s + ' s', s)));
 
@@ -127,12 +128,14 @@ function sendSettings(extra = {}) {
     finalSeconds: +$('set-final-time').value,
     wheelRounds: +$('set-wheel-rounds').value,
     wheelFinal: $('set-wheel-final').checked,
+    awRounds: +$('set-aw-rounds').value,
+    awFinal: $('set-aw-final').checked,
     mode: S?.settings.mode,
     packs: S?.settings.packs,
     ...extra,
   });
 }
-const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time', 'set-wheel-rounds', 'set-wheel-final'];
+const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time', 'set-wheel-rounds', 'set-wheel-final', 'set-aw-rounds', 'set-aw-final'];
 $('modes').addEventListener('click', e => {
   const b = e.target.closest('[data-mode]');
   if (!b || S?.hostId !== pid) return;
@@ -229,6 +232,7 @@ function events(prev, cur) {
   }
   if (cur.phase === 'final') return finalEvents(prev?.final, cur.final);
   if (cur.phase === 'wheel') return wheelEvents(prev?.phase === 'wheel' ? prev : null, cur);
+  if (cur.phase === 'awantura') return awEvents(prev?.phase === 'awantura' ? prev : null, cur);
   const r = cur.round;
   const pr = prev?.round;
   if (cur.phase !== 'playing' || !r) return;
@@ -309,15 +313,16 @@ function party(ms = 3200) {
 }
 
 // ---------- render ----------
-const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game' };
+const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game', awantura: 'game' };
 function render() {
-  Music.play(!S ? 'lobby' : S.phase === 'wheel' && S.wheel?.final ? 'final' : TRACK_FOR[S.phase]);
+  Music.play(!S ? 'lobby' : (S.phase === 'wheel' && S.wheel?.final) || (S.phase === 'awantura' && S.aw?.final) ? 'final' : TRACK_FOR[S.phase]);
   if (!S) return show('home');
   $('spectator-badge').classList.toggle('hidden', !(isSpectator() && S.phase !== 'lobby'));
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
   if (S.phase === 'final') return renderFinal();
   if (S.phase === 'wheel') return renderWheel();
+  if (S.phase === 'awantura') return renderAw();
   return renderOver();
 }
 
@@ -358,6 +363,9 @@ function renderLobby() {
   });
   $('familiada-settings').classList.toggle('hidden', mode !== 'familiada');
   $('wheel-settings').classList.toggle('hidden', mode !== 'wheel');
+  $('aw-settings').classList.toggle('hidden', mode !== 'awantura');
+  $('set-aw-rounds').value = S.settings.awRounds;
+  $('set-aw-final').checked = S.settings.awFinal;
   $('set-wheel-rounds').value = S.settings.wheelRounds;
   $('set-wheel-final').checked = S.settings.wheelFinal;
   $('mult-preview').innerHTML = S.multipliers.map((m, i) =>
@@ -614,7 +622,12 @@ function renderOver() {
   $('intro').classList.remove('show');
   const fr = $('final-result');
   const wf = S.wheel?.final;
-  if (wf && wf.stage === 'done') {
+  const af = S.aw?.final;
+  if (af && af.stage === 'done') {
+    fr.classList.remove('hidden');
+    fr.innerHTML = `Finał va banque: <b>${esc(nameOf(af.playerId))}</b> ${af.answer?.correct
+      ? `wygrywa <b>${af.stake.toLocaleString('pl-PL')} zł</b> <span class="won">BRAWO!</span>` : `traci ${af.stake.toLocaleString('pl-PL')} zł`}`;
+  } else if (wf && wf.stage === 'done') {
     fr.classList.remove('hidden');
     fr.innerHTML = `Finał: <b>${esc(nameOf(wf.finalistId))}</b> — ${wf.won ? `wygrywa <b>${wf.prize.toLocaleString('pl-PL')} zł</b> <span class="won">BRAWO!</span>` : 'nie odgadł hasła'}`;
   } else if (S.final && S.final.stage === 'done') {
@@ -809,7 +822,11 @@ function renderFinal() {
 (function tick() {
   let bar = $('g-timer');
   let r = S?.phase === 'playing' ? S.round : null;
-  if (S?.phase === 'wheel' && S.wheel) {
+  if (S?.phase === 'awantura' && S.aw) {
+    const c = S.aw.final || S.aw.round;
+    bar = $('a-timer');
+    r = c ? { deadline: c.deadline, stage: 'final', turn: c.winnerId || c.playerId, total: c.window || 1 } : null;
+  } else if (S?.phase === 'wheel' && S.wheel) {
     const c = S.wheel.final || S.wheel.round;
     bar = $('w-timer');
     r = c ? { deadline: c.deadline, stage: 'final', turn: c.turn || c.finalistId, total: c.window || 1 } : null;

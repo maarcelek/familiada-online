@@ -2,9 +2,10 @@
 
 Przeglądarkowy hub z grami wzorowanymi na teleturniejach, dla 2–5 graczy. W poczekalni host wybiera tryb:
 - 📺 **Familiada**: zgadywanie najpopularniejszych odpowiedzi z ankiety,
-- 🎡 **Koło Fortuny**: kręcenie kołem, odkrywanie liter i zgadywanie haseł.
+- 🎡 **Koło Fortuny**: kręcenie kołem, odkrywanie liter i zgadywanie haseł,
+- 💰 **Awantura o kasę**: licytacja o prawo do odpowiedzi na pytanie i zgarnianie puli.
 
-Opis zasad Familiady jest niżej, a Koła Fortuny w osobnej sekcji. Host tworzy pokój, znajomi dołączają kodem, linkiem albo kodem QR. Nic nie trzeba instalować, wystarczy przeglądarka.
+Zasady każdego trybu są opisane w osobnej sekcji niżej. Host tworzy pokój, znajomi dołączają kodem, linkiem albo kodem QR. Nic nie trzeba instalować, wystarczy przeglądarka.
 
 ## Uruchomienie
 
@@ -61,6 +62,19 @@ Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (80), 🎄 Św
 
 Na komputerze można grać z klawiatury: litery to litery, a spacja kręci kołem. Hasła są w `data/puzzles.json` (118 haseł; każde musi zmieścić się na tablicy 4×14, a test to sprawdza).
 
+## Awantura o kasę – zasady
+
+1. Każdy gracz zaczyna z **5000 zł**.
+2. Na początku rundy każdy, kto ma co najmniej 200 zł, wpłaca **200 zł wpisowego** do puli.
+3. Losujemy kategorię i zaczyna się **licytacja na żywo**: przebicia +100, +200, +500 i +1000 albo **VA BANQUE** (cała kasa). Wszystkie postawione pieniądze trafiają do puli.
+4. Po każdym przebiciu pozostali mają 6 sekund. Na ekranie pojawia się „po raz pierwszy… po raz drugi…”, a potem „SPRZEDANE!”. Jeśli nikt nie jest w stanie przebić, licytacja kończy się od razu.
+5. Zwycięzca licytacji dostaje pytanie i **30 sekund** na odpowiedź. Może **kupić podpowiedź**, czyli 4 warianty, za 25% puli (minimum 300 zł). Pieniądze za podpowiedź przepadają.
+6. **Dobra odpowiedź** daje całą pulę. **Zła odpowiedź** albo koniec czasu oznacza, że pula przechodzi do następnej rundy (kumulacja).
+7. Czasem zamiast pytania jest **CZARNA SKRZYNKA**. Kto ją wylicytuje, dostaje niespodziankę: pustą skrzynkę, 1000, 2500 albo 5000 zł albo całą pulę.
+8. **Finał va banque** (można wyłączyć): lider stawia dowolną część swoich pieniędzy na ostatnie pytanie. Dobra odpowiedź podwaja stawkę, zła oznacza, że ją traci.
+
+Odpowiedzi są sprawdzane ostrzej niż w Familiadzie: liczby muszą się zgadzać dokładnie, a „tenis stołowy” to nie „tenis”. Literówki, brak polskich znaków i samo nazwisko („Mickiewicz”) są zaliczane. Pytania są w `data/questions.json` (150 pytań w 10 kategoriach). Każde ma poprawną odpowiedź, aliasy i 3 błędne warianty do podpowiedzi.
+
 ## Gracze i host
 
 - Każdy wybiera w poczekalni **avatar emoji**. Dwie osoby nie mogą mieć tego samego.
@@ -82,11 +96,14 @@ Dźwięki są generowane w przeglądarce (Web Audio), więc nie ma plików mp3: 
 server.js              serwer HTTP + Socket.io, pokoje, kody, kod QR (/qr/KOD)
 game.js                pokój, poczekalnia i logika Familiady (klasa Room), niezależne od sieci
 wheel.js               logika Koła Fortuny (klasa WheelGame)
+awantura.js            logika Awantury o kasę (klasa AuctionGame)
+quizcheck.js           sprawdzanie odpowiedzi w quizach
+data/questions.json    pytania do Awantury o kasę
 data/puzzles.json      hasła do Koła Fortuny
 matcher.js             dopasowywanie odpowiedzi: wielkość liter, polskie znaki, literówki, aliasy
 data/packs.json        paczki kategorii (każda: id, nazwa, emoji, lista kategorii)
 public/fonts/          czcionki Rubik i VT323 (licencja SIL OFL), bez zależności od Google Fonts
-public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego), music.js (muzyka), wheel-ui.js (ekran Koła Fortuny)
+public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego), music.js (muzyka), wheel-ui.js (ekran Koła Fortuny), aw-ui.js (ekran Awantury)
 test/                  testy logiki obu trybów (npm test)
 ```
 

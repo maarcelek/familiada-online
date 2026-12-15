@@ -152,6 +152,22 @@ io.on('connection', socket => {
       default: return { error: 'Nieznana akcja.' };
     }
   }));
+  // Awantura o kasę
+  socket.on('awantura', withRoom((room, pid, p = {}) => {
+    const g = room.aw;
+    if (!g || room.phase !== 'awantura') return { error: 'Gra nie trwa.' };
+    switch (p.action) {
+      case 'bid': return g.bid(pid, p.value);
+      case 'vabanque': return g.vabanque(pid);
+      case 'hint': return g.buyHint(pid);
+      case 'answer': return g.answer(pid, p.value);
+      case 'next': return g.next(pid);
+      case 'stake': return g.setStake(pid, p.value);
+      case 'final-answer': return g.finalAnswer(pid, p.value);
+      case 'finish': return g.finish(pid);
+      default: return { error: 'Nieznana akcja.' };
+    }
+  }));
   socket.on('lobby', withRoom((room, pid) => room.backToLobby(pid)));
   socket.on('leave', withRoom((room, pid) => {
     socket.leave(room.code);

@@ -96,6 +96,16 @@ const Sound = (() => {
       tone(140, 0.24, 0.32, { type: 'square', vol: 0.25, filter: 800 });
       tone(70, 0, 0.56, { type: 'sawtooth', vol: 0.2, filter: 500 });
     },
+    // młotek licytatora
+    gavel() {
+      noise(0, 0.08, { vol: 0.5, filter: 700 }); tone(180, 0, 0.12, { type: 'sine', vol: 0.35, slideTo: 90 });
+      noise(0.16, 0.08, { vol: 0.6, filter: 650 }); tone(170, 0.16, 0.16, { type: 'sine', vol: 0.4, slideTo: 80 });
+    },
+    // brzęk monet
+    cash() {
+      [0, 0.06, 0.11, 0.18, 0.24, 0.33].forEach((t, i) => tone(2000 + (i % 3) * 420, t, 0.25, { type: 'sine', vol: 0.12 }));
+      tone(1318.5, 0.4, 0.7, { type: 'triangle', vol: 0.15 });
+    },
     // zgłoszenie
     buzz() { tone(740, 0, 0.12, { type: 'square', vol: 0.18, slideTo: 1100 }); },
     // tykanie zegara

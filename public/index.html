@@ -23,7 +23,7 @@
     <section id="screen-home" class="screen">
       <div class="marquee logo-wrap">
         <h1 class="logo">TELETURNIEJE</h1>
-        <div class="logo-sub">Familiada · Koło Fortuny</div>
+        <div class="logo-sub">Familiada · Koło Fortuny · Awantura o kasę</div>
       </div>
       <div class="card narrow home-card">
         <label class="field">Twoje imię
@@ -41,7 +41,7 @@
       </div>
       <ol class="how">
         <li><span>1</span>Utwórz pokój i wyślij znajomym link</li>
-        <li><span>2</span>Wybierzcie teleturniej: Familiada albo Koło Fortuny</li>
+        <li><span>2</span>Wybierzcie teleturniej: Familiadę, Koło Fortuny albo Awanturę o kasę</li>
         <li><span>3</span>Grajcie na swoich telefonach — najlepsi trafiają do finału</li>
       </ol>
       <p class="hint center">Od 2 do 5 graczy · każdy na swoim telefonie lub komputerze</p>
@@ -83,6 +83,18 @@
                 <span class="mode-icon"><i>🎡</i></span><b>Koło Fortuny</b>
                 <small>Kręćcie kołem, odkrywajcie litery i zgadujcie hasła</small>
               </button>
+              <button class="mode" data-mode="awantura">
+                <span class="mode-icon"><i>💰</i></span><b>Awantura o kasę</b>
+                <small>Licytujcie się o pytania i zgarniajcie pulę</small>
+              </button>
+            </div>
+            <div id="aw-settings" class="hidden">
+              <h3>Ustawienia</h3>
+              <label class="field row">Liczba rund
+                <select id="set-aw-rounds"></select>
+              </label>
+              <label class="switch"><input type="checkbox" id="set-aw-final"><span class="slider"></span> Finał va banque dla lidera</label>
+              <p class="hint">Każdy zaczyna z 5 000 zł. Wpisowe w rundzie: 200 zł.</p>
             </div>
             <div id="wheel-settings" class="hidden">
               <h3>Ustawienia</h3>
@@ -214,6 +226,35 @@
       </div>
     </section>
 
+    <!-- AWANTURA O KASĘ -->
+    <section id="screen-aw" class="screen hidden">
+      <header class="topbar">
+        <div class="pill" id="a-round"></div>
+        <div class="pill cat-pill" id="a-category"></div>
+        <div class="pill muted">Pokój <b id="a-code"></b></div>
+      </header>
+      <div class="game-grid">
+        <main>
+          <div class="board-frame marquee">
+            <div class="board aw-board">
+              <div class="aw-pot-label" id="a-pot-label">PULA</div>
+              <div class="aw-pot"><span id="a-pot">0</span> zł</div>
+              <div class="aw-count" id="a-count"></div>
+            </div>
+          </div>
+          <div id="a-stage" class="aw-stage"></div>
+          <div class="timer"><div id="a-timer"></div><span class="secs"></span></div>
+          <div id="a-action" class="action"></div>
+        </main>
+        <aside>
+          <div class="card scores-card">
+            <h3>Gracze <span class="count">stawka / konto</span></h3>
+            <ul id="a-scores" class="plist scores wscores aw-scores"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- KONIEC GRY -->
     <section id="screen-over" class="screen hidden">
       <h2 class="title">Koniec gry!</h2>
@@ -250,5 +291,6 @@
   <script src="voice.js"></script>
   <script src="app.js"></script>
   <script src="wheel-ui.js"></script>
+  <script src="aw-ui.js"></script>
 </body>
 </html>

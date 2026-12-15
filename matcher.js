@@ -187,4 +187,4 @@ function matchAnswer(text, answers) {
   return { index: first.i, score: 2 };
 }
 
-module.exports = { normalize, lev, stem, matchAnswer };
+module.exports = { normalize, lev, stem, matchAnswer, contentStems, stemsMatch, tolerance };
