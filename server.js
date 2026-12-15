@@ -40,8 +40,14 @@ function genCode() {
   return code;
 }
 
+// Każdy dostaje swój stan (w finale drugi finalista nie widzi odpowiedzi lidera)
 function broadcast(room) {
-  io.to(room.code).emit('state', room.publicState());
+  const ids = io.sockets.adapter.rooms.get(room.code);
+  if (!ids) return;
+  for (const id of ids) {
+    const s = io.sockets.sockets.get(id);
+    if (s) s.emit('state', room.publicState(s.data.pid));
+  }
 }
 
 function getRoom(code) {
@@ -128,6 +134,23 @@ io.on('connection', socket => {
     }
     room.sockets?.delete(target);
     return res;
+  }));
+  // Koło Fortuny: jedna wiadomość z nazwą akcji
+  socket.on('wheel', withRoom((room, pid, p = {}) => {
+    const w = room.wheel;
+    if (!w || room.phase !== 'wheel') return { error: 'Gra nie trwa.' };
+    switch (p.action) {
+      case 'spin': return w.spin(pid);
+      case 'letter': return w.letter(pid, p.value);
+      case 'vowel': return w.vowel(pid, p.value);
+      case 'solve-start': return w.startSolve(pid);
+      case 'solve': return w.solve(pid, p.value);
+      case 'next': return w.next(pid);
+      case 'final-pick': return w.finalPick(pid, p.value);
+      case 'final-solve': return w.finalSolve(pid, p.value);
+      case 'finish': return w.finish(pid);
+      default: return { error: 'Nieznana akcja.' };
+    }
   }));
   socket.on('lobby', withRoom((room, pid) => room.backToLobby(pid)));
   socket.on('leave', withRoom((room, pid) => {

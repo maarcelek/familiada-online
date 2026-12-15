@@ -114,6 +114,7 @@ socket.on('state', st => {
 
 // ---------- lobby ----------
 for (let i = 1; i <= 10; i++) $('set-rounds').add(new Option(i, i));
+for (let i = 1; i <= 8; i++) $('set-wheel-rounds').add(new Option(i, i));
 [10, 15, 20, 30, 45, 60].forEach(s => $('set-time').add(new Option(s + ' s', s)));
 [20, 25, 30, 40, 50, 60].forEach(s => $('set-final-time').add(new Option(s + ' s', s)));
 
@@ -124,11 +125,19 @@ function sendSettings(extra = {}) {
     stakes: $('set-stakes').value,
     final: $('set-final').checked,
     finalSeconds: +$('set-final-time').value,
+    wheelRounds: +$('set-wheel-rounds').value,
+    wheelFinal: $('set-wheel-final').checked,
+    mode: S?.settings.mode,
     packs: S?.settings.packs,
     ...extra,
   });
 }
-const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time'];
+const SETTING_IDS = ['set-rounds', 'set-time', 'set-stakes', 'set-final', 'set-final-time', 'set-wheel-rounds', 'set-wheel-final'];
+$('modes').addEventListener('click', e => {
+  const b = e.target.closest('[data-mode]');
+  if (!b || S?.hostId !== pid) return;
+  sendSettings({ mode: b.dataset.mode });
+});
 SETTING_IDS.forEach(id => $(id).addEventListener('change', () => sendSettings()));
 $('packs').addEventListener('click', e => {
   const btn = e.target.closest('[data-pack]');
@@ -219,6 +228,7 @@ function events(prev, cur) {
     return;
   }
   if (cur.phase === 'final') return finalEvents(prev?.final, cur.final);
+  if (cur.phase === 'wheel') return wheelEvents(prev?.phase === 'wheel' ? prev : null, cur);
   const r = cur.round;
   const pr = prev?.round;
   if (cur.phase !== 'playing' || !r) return;
@@ -299,14 +309,15 @@ function party(ms = 3200) {
 }
 
 // ---------- render ----------
-const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby' };
+const TRACK_FOR = { lobby: 'lobby', playing: 'game', final: 'final', gameover: 'lobby', wheel: 'game' };
 function render() {
-  Music.play(S ? TRACK_FOR[S.phase] : 'lobby');
+  Music.play(!S ? 'lobby' : S.phase === 'wheel' && S.wheel?.final ? 'final' : TRACK_FOR[S.phase]);
   if (!S) return show('home');
   $('spectator-badge').classList.toggle('hidden', !(isSpectator() && S.phase !== 'lobby'));
   if (S.phase === 'lobby') return renderLobby();
   if (S.phase === 'playing') return renderGame();
   if (S.phase === 'final') return renderFinal();
+  if (S.phase === 'wheel') return renderWheel();
   return renderOver();
 }
 
@@ -340,6 +351,15 @@ function renderLobby() {
   $('set-rounds').value = S.settings.rounds;
   $('set-time').value = S.settings.answerSeconds;
   $('set-stakes').value = S.settings.stakes;
+  const mode = S.settings.mode;
+  document.querySelectorAll('#modes .mode').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === mode);
+    b.disabled = !isHost;
+  });
+  $('familiada-settings').classList.toggle('hidden', mode !== 'familiada');
+  $('wheel-settings').classList.toggle('hidden', mode !== 'wheel');
+  $('set-wheel-rounds').value = S.settings.wheelRounds;
+  $('set-wheel-final').checked = S.settings.wheelFinal;
   $('mult-preview').innerHTML = S.multipliers.map((m, i) =>
     `<span class="${m > 1 ? 'hot' : ''}" title="Runda ${i + 1}">×${m}</span>`).join('');
   $('set-final').checked = S.settings.final;
@@ -436,8 +456,8 @@ function renderGame() {
   renderFeed(r);
 }
 
-function tile(i, cls, front, back) {
-  return `<li class="tile ${cls}" style="--i:${i}"><div class="tile-in">${front}${back}</div></li>`;
+function tile(i, cls, front, back, tag = 'li') {
+  return `<${tag} class="tile ${cls}" style="--i:${i}"><div class="tile-in">${front}${back}</div></${tag}>`;
 }
 
 // tablica „rozkłada się” rząd po rzędzie na początku rundy
@@ -593,9 +613,13 @@ function renderOver() {
   show('over');
   $('intro').classList.remove('show');
   const fr = $('final-result');
-  if (S.final && S.final.stage === 'done') {
+  const wf = S.wheel?.final;
+  if (wf && wf.stage === 'done') {
     fr.classList.remove('hidden');
-    fr.innerHTML = `Finał: <b>${esc(nameOf(S.final.finalistId))}</b> — ${S.final.total} pkt
+    fr.innerHTML = `Finał: <b>${esc(nameOf(wf.finalistId))}</b> — ${wf.won ? `wygrywa <b>${wf.prize.toLocaleString('pl-PL')} zł</b> <span class="won">BRAWO!</span>` : 'nie odgadł hasła'}`;
+  } else if (S.final && S.final.stage === 'done') {
+    fr.classList.remove('hidden');
+    fr.innerHTML = `Finał: <b>${esc(S.final.finalists.map(nameOf).join(' i '))}</b> — ${S.final.total} pkt
       ${S.final.won ? '<span class="won">WYGRANA!</span>' : ''}`;
   } else fr.classList.add('hidden');
   const sorted = [...S.players].sort((a, b) => b.score - a.score);
@@ -618,24 +642,40 @@ function renderOver() {
   $('btn-again')?.addEventListener('click', () => socket.emit('lobby'));
 }
 
-// ---------- FINAŁ ----------
+// ---------- FINAŁ (dwie osoby) ----------
 let myFinal = [];
 let finalKey = '';
+let finalSending = false;
 
 function finalEvents(pf, f) {
   if (!f) return;
+  const [n1, n2] = f.finalists.map(nameOf);
   if (!pf) {
-    Sound.intro(); myFinal = [];
+    Sound.intro(); myFinal = []; finalSending = false;
     Music.duck(true); setTimeout(() => Music.duck(false), 3600);
-    setTimeout(() => Voice.finalIntro(nameOf(f.finalistId), S.limits.finalTarget), 700);
+    setTimeout(() => Voice.finalIntro(f.finalists[1] ? `${n1} i ${n2}` : n1, S.limits.finalTarget), 700);
     return;
   }
-  if (f.stage === 'answer' && pf.stage === 'intro') { Sound.whoosh(); Voice.finalStart(); }
-  if (f.stage === 'reveal' && pf.stage === 'answer') Sound.drumroll();
+  if (f.stage === 'answer1' && pf.stage === 'intro') { Sound.whoosh(); Voice.finalStart(n1); }
+  if (f.stage === 'handover' && pf.stage !== 'handover') {
+    myFinal = f.finalists[1] === pid ? [] : myFinal;
+    Sound.whoosh();
+    FX.flash(`TERAZ: ${n2.toUpperCase()}`, 'blue');
+    Voice.finalHandover(n2);
+  }
+  if (f.stage === 'answer2' && pf.stage === 'handover') Voice.finalStart(n2);
+  if (f.dups > pf.dups) {
+    Sound.dup();
+    FX.flash('POWTÓRKA!', 'red');
+    bigX();
+    Voice.duplicate();
+  }
+  if (f.stage === 'reveal' && pf.stage !== 'reveal') Sound.drumroll();
   if (f.revealed > pf.revealed) {
     const row = f.rows[f.revealed - 1];
-    if (row.points > 0) Sound.hit(); else Sound.wrong();
-    Voice.finalReveal(row.text, row.points);
+    const pts = row.a.map(c => c?.points || 0);
+    if (pts[0] + pts[1] > 0) Sound.hit(); else Sound.wrong();
+    Voice.finalReveal2(row.a.map(c => c?.text || ''), pts, f.finalists[1] ? [n1, n2] : [n1]);
   }
   if (f.stage === 'done' && pf.stage !== 'done') {
     setTimeout(() => {
@@ -650,47 +690,56 @@ function finalEvents(pf, f) {
         Sound.whoosh();
         FX.flash(`ZABRAKŁO ${S.limits.finalTarget - f.total} PKT`, 'red');
       }
-    }, 700);
+    }, 1200);
   }
 }
 
 function renderFinal() {
   show('final');
   const f = S.final;
-  const me = f.finalistId === pid;
-  const finalist = nameOf(f.finalistId);
+  const [p1, p2] = f.finalists;
+  const myCol = f.finalists.indexOf(pid);        // 0, 1 albo -1 (widz)
+  const names = f.finalists.map(nameOf);
+  const both = names.length > 1 ? `${names[0]} i ${names[1]}` : names[0];
 
-  if (f.stage === 'intro') showIntro('final', 'FINAŁ', `Gra ${finalist}`, `CEL: ${S.limits.finalTarget} PKT`);
+  if (f.stage === 'intro') showIntro('final', 'FINAŁ', `Grają ${both}`, `CEL: ${S.limits.finalTarget} PKT`);
   else $('intro').classList.remove('show');
 
-  $('f-name').textContent = finalist;
+  $('f-name').textContent = both;
   $('f-target').textContent = S.limits.finalTarget;
   FX.count($('f-total'), f.total);
+  $('f-head').innerHTML = f.finalists.map((id, k) =>
+    `<div class="fh ${(['answer1', 'answer2'][k] === f.stage) ? 'active' : ''}">${avatar(id)}<span>${esc(nameOf(id))}</span>${id === pid ? '<span class="tag">TY</span>' : ''}</div>`).join('');
 
-  // tablica finału
-  const rk = [f.stage, f.answered, f.revealed, myFinal.length].join('|');
+  // tablica finału: pytanie + dwie kolumny (lider | drugi finalista)
+  const rk = [f.stage, f.answered.join(), f.revealed, myFinal.join('|'), f.dups].join('#');
   if (rk !== finalKey) {
     const prevRevealed = Number($('f-rows').dataset.revealed || 0);
     $('f-rows').dataset.revealed = f.revealed;
     finalKey = rk;
     const toOpen = [];
+    const activeCol = f.stage === 'answer1' ? 0 : f.stage === 'answer2' ? 1 : -1;
     $('f-rows').innerHTML = f.questions.map((q, i) => {
       const row = f.rows[i];
-      const current = f.stage === 'answer' && i === f.answered;
-      const mine = me && myFinal[i] !== undefined ? `<span class="mine">${esc(myFinal[i] || '— pas —')}</span>` : '';
-      const done = i < f.answered && !mine ? '<span class="mine">• • •</span>' : '';
-      const front = `<div class="face front"><span class="num">${i + 1}</span>
-        <span class="txt"><span class="q">${esc(q)}</span>${mine}${done}</span><span class="pts">${i < f.answered ? '?' : ''}</span></div>`;
-      if (!row) return tile(i, current ? 'current' : '', front, '');
-      const hint = row.index !== 0 ? `<span class="by">najlepsza: ${esc(row.best)} (${row.bestPoints})</span>` : '';
-      const back = `<div class="face back"><span class="num">${i + 1}</span>
-        <span class="txt"><span class="q">${esc(q)}</span>${esc(row.text || '— pas —')}${hint}</span><span class="pts">${row.points}</span></div>`;
-      const cls = (row.points ? '' : 'zero') + (row.index === 0 ? ' top' : '');
-      if (i >= prevRevealed) { toOpen.push(i); return tile(i, cls + ' just', front, back); }
-      return tile(i, cls + ' open', front, back);
+      const cells = f.finalists.map((id, k) => {
+        const c = row.a[k];
+        const current = activeCol === k && i === f.answered[k];
+        const mine = myCol === k && myFinal[i] !== undefined ? `<span class="mine">${esc(myFinal[i] || '— pas —')}</span>` : '';
+        const hidden = c?.answered && !mine ? '<span class="mine">• • •</span>' : '';
+        const front = `<div class="face front"><span class="txt">${mine || hidden}</span><span class="pts">${c ? '?' : ''}</span></div>`;
+        if (!c || c.answered) return tile(i, 'cell' + (current ? ' current' : ''), front, '', 'div');
+        const back = `<div class="face back"><span class="txt">${esc(c.text || '— pas —')}</span><span class="pts">${c.points}</span></div>`;
+        const cls = 'cell ' + (c.points ? '' : 'zero') + (c.index === 0 ? ' top' : '');
+        if (i >= prevRevealed) { toOpen.push([i, k]); return tile(i, cls + ' just', front, back, 'div'); }
+        return tile(i, cls + ' open', front, back, 'div');
+      }).join('');
+      const best = row.best && !row.a.some(c => c && c.index === 0)
+        ? `<span class="best">najlepsza: ${esc(row.best.text)} (${row.best.points})</span>` : '';
+      return `<li class="frow"><div class="fq"><span class="num">${i + 1}</span><span class="q">${esc(q)}</span>${best}</div>
+        <div class="fcells n${f.finalists.length}">${cells}</div></li>`;
     }).join('');
-    const tiles = $('f-rows').children;
-    toOpen.forEach(i => setTimeout(() => tiles[i]?.classList.add('open'), 30));
+    const rows = $('f-rows').children;
+    toOpen.forEach(([i, k], n) => setTimeout(() => rows[i]?.querySelectorAll('.tile')[k]?.classList.add('open'), 30 + k * 450));
     const pct = Math.min(100, f.total / S.limits.finalTarget * 100);
     $('f-progress').style.width = pct + '%';
     $('f-progress').parentElement.classList.toggle('full', f.total >= S.limits.finalTarget);
@@ -698,43 +747,58 @@ function renderFinal() {
 
   // akcja
   const box = $('f-action');
-  const ak = 'f|' + [f.stage, f.answered, S.hostId === pid].join('|');
+  const ak = 'f|' + [f.stage, f.answered.join(), f.dups, S.hostId === pid, finalSending].join('|');
   if (ak === actionKey) return;
   actionKey = ak;
   box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
 
   if (f.stage === 'intro') { box.innerHTML = ''; return; }
-  if (f.stage === 'answer') {
-    if (me) {
-      const i = f.answered;
+  if (f.stage === 'answer1' || f.stage === 'answer2') {
+    const k = f.stage === 'answer1' ? 0 : 1;
+    const who = f.finalists[k];
+    if (who === pid) {
+      const i = f.answered[k];
+      const warn = k === 1 ? '<div class="hint">Nie widzisz odpowiedzi lidera — ale nie możesz ich powtórzyć!</div>' : '';
       box.innerHTML = `
         <div class="your-turn">Pytanie ${i + 1}/${f.questions.length}: ${esc(f.questions[i])}</div>
         <form id="final-form" autocomplete="off" class="glow">
           <input id="final-answer" maxlength="40" placeholder="Szybko! Wpisz odpowiedź…">
           <button class="btn primary">Dalej</button>
           <button type="button" class="btn" id="btn-pass">Pas</button>
-        </form>`;
+        </form>${warn}`;
       const input = $('final-answer');
       input.focus();
       const send = text => {
-        if (myFinal.length > i) return;
-        myFinal.push(text);
-        Sound.buzz();
-        socket.emit('final-answer', { text }, res => res?.error && toast(res.error));
+        if (finalSending) return;
+        finalSending = true;
+        socket.emit('final-answer', { text }, res => {
+          finalSending = false;
+          if (res?.error === 'duplicate') { toast(res.message); actionKey = ''; render(); return; }
+          if (res?.error) { toast(res.error); return; }
+          myFinal[i] = text;
+          Sound.buzz();
+          actionKey = ''; render();
+        });
       };
       $('final-form').addEventListener('submit', e => { e.preventDefault(); send(input.value.trim()); });
       $('btn-pass').addEventListener('click', () => send(''));
     } else {
-      const dots = f.questions.map((_, i) => `<i class="${i < f.answered ? 'on' : ''}"></i>`).join('');
-      box.innerHTML = `<div class="waiting">${avatar(f.finalistId)} <b>${esc(finalist)}</b> odpowiada
-        <span class="dots-anim"><i>.</i><i>.</i><i>.</i></span></div><div class="progress-dots">${dots}</div>`;
+      const dots = f.questions.map((_, i) => `<i class="${i < f.answered[k] ? 'on' : ''}"></i>`).join('');
+      const note = k === 0 && f.finalists[1] === pid
+        ? '<div class="hint">Za chwilę Twoja kolej. Nie zobaczysz odpowiedzi lidera, ale nie możesz ich powtórzyć!</div>' : '';
+      box.innerHTML = `<div class="waiting">${avatar(who)} <b>${esc(nameOf(who))}</b> odpowiada
+        <span class="dots-anim"><i>.</i><i>.</i><i>.</i></span></div><div class="progress-dots">${dots}</div>${note}`;
     }
     return;
   }
-  if (f.stage === 'reveal') { box.innerHTML = '<div class="waiting">Sprawdzamy odpowiedzi w ankiecie…</div>'; return; }
+  if (f.stage === 'handover') {
+    box.innerHTML = `<div class="waiting">Teraz odpowiada <b>${esc(nameOf(p2))}</b>…</div>`;
+    return;
+  }
+  if (f.stage === 'reveal') { box.innerHTML = '<div class="waiting">Odsłaniamy odpowiedzi…</div>'; return; }
   box.innerHTML = `
-    <div class="summary">${esc(finalist)} zdobywa <b>${f.total} pkt</b> —
-      ${f.won ? '<span class="won">WYGRANA!</span>' : `zabrakło ${S.limits.finalTarget - f.total} pkt`}</div>
+    <div class="summary">${esc(both)} — razem <b>${f.total} pkt</b>
+      ${f.won ? '<span class="won">WYGRANA!</span>' : `· zabrakło ${S.limits.finalTarget - f.total} pkt`}</div>
     ${S.hostId === pid
       ? '<button class="btn primary" id="btn-final-end">Wyniki końcowe</button>'
       : '<div class="waiting">Czekamy na hosta…</div>'}`;
@@ -745,13 +809,18 @@ function renderFinal() {
 (function tick() {
   let bar = $('g-timer');
   let r = S?.phase === 'playing' ? S.round : null;
-  if (S?.phase === 'final' && S.final) {
+  if (S?.phase === 'wheel' && S.wheel) {
+    const c = S.wheel.final || S.wheel.round;
+    bar = $('w-timer');
+    r = c ? { deadline: c.deadline, stage: 'final', turn: c.turn || c.finalistId, total: c.window || 1 } : null;
+  } else if (S?.phase === 'final' && S.final) {
     bar = $('f-timer');
-    r = { deadline: S.final.deadline, stage: 'final', turn: S.final.finalistId };
+    const fk = S.final.stage === 'answer2' ? 1 : 0;
+    r = { deadline: S.final.deadline, stage: 'final', turn: S.final.finalists[fk], total: S.final.seconds[fk] * 1000 };
   }
   if (r && r.deadline) {
     const total = r.stage === 'buzz' ? S.limits.buzzMs
-      : r.stage === 'final' ? S.settings.finalSeconds * 1000 : S.settings.answerSeconds * 1000;
+      : r.stage === 'final' ? r.total : S.settings.answerSeconds * 1000;
     const left = Math.max(0, r.deadline - (Date.now() + clockOffset));
     const pct = Math.min(100, (left / total) * 100);
     bar.style.width = pct + '%';

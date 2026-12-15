@@ -84,8 +84,14 @@ const Voice = (() => {
       say(stolen ? `Przejęcie udane! ${points} punktów dla: ${name}!` : `${points} punktów dla: ${name}!`);
     },
     noHit(again) { say(again ? 'Nikt nie trafił. Jeszcze jedna próba!' : 'Nikt nie trafił. Losujemy inną kategorię.'); },
-    finalIntro(name, target) { say(`Wielki finał! Gra ${name}. Cel: ${target} punktów.`, { interrupt: true }); },
-    finalStart() { say('Czas start!', { interrupt: true }); },
+    finalIntro(names, target) { say(`Wielki finał! Grają: ${names}. Cel: ${target} punktów.`, { interrupt: true }); },
+    finalStart(name) { say(name ? `${name}, czas start!` : 'Czas start!', { interrupt: true }); },
+    finalHandover(name) { say(`Teraz ${name}. Pamiętaj, nie możesz powtórzyć odpowiedzi!`, { interrupt: true }); },
+    duplicate() { say('Powtórka! Podaj inną odpowiedź.', { interrupt: true }); },
+    finalReveal2(texts, pts, names) {
+      const part = (k) => pts[k] > 0 ? `${texts[k] || 'pas'}, ${pts[k]}.` : `${texts[k] || 'pas'}, zero.`;
+      say(names.length > 1 ? `${part(0)} ${part(1)}` : part(0), { interrupt: true });
+    },
     finalReveal(text, points) {
       say(points > 0 ? `${text || 'pas'}. ${points} punktów.` : `${text || 'Pas'}. Niestety, zero.`, { interrupt: true });
     },

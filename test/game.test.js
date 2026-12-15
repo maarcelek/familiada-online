@@ -119,24 +119,38 @@ test('czas minął = błąd', async () => {
   room.destroy();
 });
 
-test('finał: lider odpowiada na 5 pytań, punkty liczone po odsłonięciu', async () => {
+test('finał we dwoje: blokada powtórek, wspólne odsłanianie', async () => {
   const room = setup();
   room.settings.rounds = 1;
   await faceoff(room, ['B', 'C', 'A'], ['ser', 'nic', 'mleko']);
   ['masło', 'jajka', 'szynka', 'jogurt'].forEach(t => room.answer('A', t));   // A: 90 pkt
   room.next('A');
   assert.equal(room.phase, 'final');
-  assert.equal(room.final.finalistId, 'A');
-  await wait(15);                                   // intro (0 ms) -> answer
-  assert.equal(room.final.stage, 'answer');
-  assert.ok(room.finalAnswer('B', 'mleko').error);  // tylko finalista
+  const f = room.final;
+  assert.equal(f.finalists[0], 'A');
+  await wait(15);
+  assert.equal(f.stage, 'answer1');
+  assert.ok(room.finalAnswer('B', 'mleko').error);            // to nie jego kolej
   ['mleko', 'masło', '', 'xyz', 'jajka'].forEach(t => room.finalAnswer('A', t));
-  assert.equal(room.final.stage, 'reveal');
-  assert.equal(room.publicState().final.rows.length, 0);  // nic nie wycieka przed odsłonięciem
+  assert.equal(f.stage, 'handover');
+  await wait(900);
+  assert.equal(f.stage, 'answer2');
+  const second = f.finalists[1];
+  assert.equal(room.publicState().final.rows[0].a[0].text, undefined);   // nic nie wycieka
+  assert.equal(room.finalAnswer(second, 'mleka').error, 'duplicate');   // ta sama odpowiedź co lider
+  assert.equal(f.dups, 1);
+  assert.equal(f.answers[1].length, 0);                       // trzeba odpowiedzieć ponownie
+  room.finalAnswer(second, 'ser');                            // inna odpowiedź – OK
+  room.finalAnswer(second, 'jogurt');
+  room.finalAnswer(second, '');                               // pas nie jest powtórką
+  room.finalAnswer(second, 'xyz');                            // ten sam tekst co lider -> powtórka
+  assert.equal(f.dups, 2);
+  room.finalAnswer(second, 'zzz');
+  room.finalAnswer(second, 'szynka');
+  assert.equal(f.stage, 'reveal');
   await wait(80);
-  const f = room.publicState().final;
   assert.equal(f.stage, 'done');
-  assert.equal(f.total, 27 + 18 + 15);
+  assert.equal(f.total, (27 + 13) + (18 + 7) + 0 + 0 + (15 + 10));
   assert.equal(f.won, false);
   room.endFinal('A');
   assert.equal(room.phase, 'gameover');
@@ -188,4 +202,32 @@ test('krótsza tablica (4 odpowiedzi) działa do końca rundy', async () => {
   assert.equal(room.round.stage, 'end');
   assert.equal(room.player('B').score, 92);
   room.destroy();
+});
+
+test('dopasowanie podobnych odpowiedzi (rdzenie słów, wyliczanki, zaprzeczenia)', () => {
+  const all = require('../data/packs.json').flatMap(p => p.categories);
+  const cat = n => all.find(c => c.name === n).answers;
+  const hit = (c, input) => { const m = matchAnswer(input, cat(c)); return m.index < 0 ? null : cat(c)[m.index].text; };
+  const cases = [
+    ['Co się robi w parku', 'wychodzić z psem', 'Wyprowadzanie psa'],
+    ['Co się robi w parku', 'spacer z psem', 'Wyprowadzanie psa'],
+    ['Co się robi w parku', 'karmię kaczki', 'Karmienie kaczek'],
+    ['Co robisz rano po przebudzeniu', 'piję herbatę', null],
+    ['Co robisz rano po przebudzeniu', 'mycie zębów', 'Myję zęby'],
+    ['Co robisz rano po przebudzeniu', 'idę pod prysznic', 'Biorę prysznic'],
+    ['Co robisz rano po przebudzeniu', 'kawa i prysznic', null],
+    ['Co robisz w weekend', 'spotkania ze znajomymi', 'Spotykam się ze znajomymi'],
+    ['Co robi się na siłowni', 'podnoszenie ciężarów', 'Dźwiga ciężary'],
+    ['Co robisz, gdy pada deszcz', 'zostaję w domu', 'Siedzę w domu'],
+    ['Co można znaleźć w lodówce', 'mleko masło jajka ser', null],
+    ['Co można znaleźć w lodówce', 'żółty ser', 'Ser'],
+    ['Co można znaleźć w lodówce', 'mlelo', 'Mleko'],
+    ['Sport z rakietą', 'stołowy tenis', 'Tenis stołowy'],
+    ['Kamień Nieskończoności', 'kamień', null],
+    ['Szkoła wiedźmińska', 'wilk', 'Szkoła Wilka'],
+    ['Szkoła wiedźmińska', 'piłka', null],
+    ['Co robisz w niedzielę', 'nie śpię', null],
+    ['Coś okrągłego', 'słoń', null],
+  ];
+  for (const [c, input, exp] of cases) assert.equal(hit(c, input), exp, `${c}: "${input}"`);
 });

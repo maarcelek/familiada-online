@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test test/game.test.js"
+    "test": "node --test test/game.test.js test/wheel.test.js"
   },
   "license": "ISC",
   "dependencies": {

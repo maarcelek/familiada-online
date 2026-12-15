@@ -1,12 +1,14 @@
 'use strict';
-const { matchAnswer } = require('./matcher');
+const { matchAnswer, normalize } = require('./matcher');
+const { WheelGame } = require('./wheel');
 const PACKS = require('./data/packs.json');
 
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 5;
 const MAX_STRIKES = 3;
 const FINAL_QUESTIONS = 5;
-const FINAL_TARGET = 100;
+const FINAL_TARGET = 200;        // jak w TV: dwie osoby razem
+const FINAL_EXTRA_SECONDS = 5;   // drugi finalista ma trochę więcej czasu
 const MAX_SPECTATORS = 10;
 const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🐵', '🦉', '🐝',
   '🦖', '🐳', '🍕', '🌵', '🍩', '🎸', '👽', '🤖', '👑', '🔥', '⚡', '🍀'];   // w TV jest 200 na dwie osoby – u nas finał gra jedna osoba
@@ -37,13 +39,16 @@ class Room {
     this.onChange = onChange || (() => {});
     this.timing = { introMs: 3600, buzzMs: 6000, pauseMs: 2600, absentMs: 700, revealMs: 2400, ...(options.timing || {}) };
     this.packs = options.packs || PACKS;
+    this.wheelOptions = options.wheel || {};
     this.players = [];
     this.spectators = [];   // dołączyli w trakcie gry – oglądają, grają od następnej
     this.banned = new Set();
     this.hostId = null;
     this.settings = {
+      mode: 'familiada',                       // familiada | wheel
+      wheelRounds: 4, wheelFinal: true,
       rounds: 5, answerSeconds: 20, stakes: 'rising', // none | double | rising
-      packs: [this.packs[0].id], final: true, finalSeconds: 30,
+      packs: [this.packs[0].id], final: true, finalSeconds: 25,
     };
     this.final = null;
     this.phase = 'lobby'; // lobby | playing | gameover
@@ -152,11 +157,12 @@ class Room {
       if (r.turn === target) this.schedule(this.timing.absentMs, () => this.resolveTurn(target, null, 'absent'));
       if (r.stage === 'buzz') { r.buzzOrder = r.buzzOrder.filter(id => id !== target); this.checkAllBuzzed(); }
     }
-    if (this.phase === 'final' && this.final?.finalistId === target && this.final.stage === 'answer') this.finishFinalAnswers();
+    if (this.phase === 'final') this.finalPlayerGone(target);
+    if (this.phase === 'wheel') this.wheel?.playerGone(target);
     if (this.phase !== 'lobby' && this.players.length < MIN_PLAYERS) {
       // za mało graczy – wracamy do poczekalni
       this.clearTimer();
-      this.phase = 'lobby'; this.round = null; this.final = null; this.roundNo = 0;
+      this.phase = 'lobby'; this.round = null; this.final = null; this.wheel = null; this.roundNo = 0;
       this.players.forEach(p => { p.score = 0; });
     }
     this.changed();
@@ -185,9 +191,8 @@ class Room {
       if (r.turn === id && r.deadline) this.schedule(this.timing.absentMs, () => this.resolveTurn(id, null, 'absent'));
       if (r.stage === 'buzz') this.checkAllBuzzed();
     }
-    if (!connected && this.phase === 'final' && this.final?.stage === 'answer' && this.final.finalistId === id) {
-      this.finishFinalAnswers();
-    }
+    if (!connected && this.phase === 'final') this.finalPlayerGone(id);
+    if (!connected && this.phase === 'wheel') this.wheel?.playerGone(id);
     this.changed();
   }
 
@@ -200,6 +205,9 @@ class Room {
     this.settings.rounds = clamp(s.rounds, 1, 15, this.settings.rounds);
     this.settings.answerSeconds = clamp(s.answerSeconds, 5, 90, this.settings.answerSeconds);
     if (['none', 'double', 'rising'].includes(s.stakes)) this.settings.stakes = s.stakes;
+    if (['familiada', 'wheel'].includes(s.mode)) this.settings.mode = s.mode;
+    this.settings.wheelRounds = clamp(s.wheelRounds, 1, 8, this.settings.wheelRounds);
+    if (typeof s.wheelFinal === 'boolean') this.settings.wheelFinal = s.wheelFinal;
     if (typeof s.final === 'boolean') this.settings.final = s.final;
     this.settings.finalSeconds = clamp(s.finalSeconds, 10, 90, this.settings.finalSeconds);
     if (Array.isArray(s.packs)) {
@@ -218,6 +226,12 @@ class Room {
     this.players.forEach(p => { p.score = 0; });
     this.used.clear();
     this.final = null;
+    this.wheel = null;
+    if (this.settings.mode === 'wheel') {
+      this.phase = 'wheel';
+      this.wheel = new WheelGame(this, this.wheelOptions);
+      return {};
+    }
     this.phase = 'playing';
     this.roundNo = 1;
     this.startRound();
@@ -460,78 +474,108 @@ class Room {
     this.startRound();
   }
 
-  // ---------- FINAŁ ----------
-  // Lider gry odpowiada na 5 kategorii na czas; odpowiedzi odsłaniane są po kolei.
+  // ---------- FINAŁ (dwie osoby, jak w TV) ----------
+  // 1. Lider odpowiada na 5 pytań.
+  // 2. Drugi finalista odpowiada na te same pytania. Nie widzi odpowiedzi lidera,
+  //    ale nie może ich powtórzyć (powtórka = brzęczyk i trzeba odpowiedzieć jeszcze raz).
+  // 3. Odsłaniamy pytanie po pytaniu – odpowiedzi obu finalistów naraz.
+  //    Razem 200 pkt = wygrana.
   startFinal() {
     this.clearTimer();
-    const ranking = [...this.players].sort((a, b) => b.score - a.score);
-    const finalist = ranking.find(p => p.connected) || ranking[0];
+    const ranking = [...this.players].filter(p => p.connected).sort((a, b) => b.score - a.score);
+    const finalists = ranking.slice(0, 2).map(p => p.id);
     const questions = Array.from({ length: FINAL_QUESTIONS }, () => {
       const cat = this.pickCategory();
       return { category: cat.name, answers: [...cat.answers].sort((a, b) => b.points - a.points) };
     });
     this.phase = 'final';
     this.final = {
-      finalistId: finalist.id,
+      finalists,
       questions,
-      answers: [],          // { text, index, points }
-      stage: 'intro',       // intro | answer | reveal | done
+      answers: [[], []],     // [gracz][pytanie] = { text, index, points }
+      stage: 'intro',        // intro | answer1 | handover | answer2 | reveal | done
       deadline: null,
-      revealed: 0,
+      revealed: 0,           // ile pytań już odsłonięto (oba finalistów naraz)
       total: 0,
+      dups: 0,               // licznik powtórek (klient gra wtedy brzęczyk)
       won: false,
     };
-    this.schedule(this.timing.introMs, () => this.beginFinalAnswers());
+    this.schedule(this.timing.introMs, () => this.beginFinalAnswers(0));
     this.changed();
   }
 
-  beginFinalAnswers() {
+  beginFinalAnswers(k) {
     const f = this.final;
-    f.stage = 'answer';
-    const p = this.player(f.finalistId);
-    if (!p || !p.connected) return this.finishFinalAnswers();
-    const ms = this.settings.finalSeconds * 1000;
+    f.stage = k === 0 ? 'answer1' : 'answer2';
+    const p = this.player(f.finalists[k]);
+    if (!p || !p.connected) return this.finishFinalAnswers(k);
+    const ms = (this.settings.finalSeconds + (k === 1 ? FINAL_EXTRA_SECONDS : 0)) * 1000;
     f.deadline = Date.now() + ms;
-    this.schedule(ms + 400, () => this.finishFinalAnswers());
+    this.schedule(ms + 400, () => this.finishFinalAnswers(k));
     this.changed();
   }
 
   finalAnswer(id, text) {
     const f = this.final;
-    if (this.phase !== 'final' || !f || f.stage !== 'answer' || f.finalistId !== id) return { error: 'Teraz nie można odpowiadać.' };
-    const i = f.answers.length;
+    if (this.phase !== 'final' || !f) return { error: 'Teraz nie można odpowiadać.' };
+    const k = f.stage === 'answer1' ? 0 : f.stage === 'answer2' ? 1 : -1;
+    if (k < 0 || f.finalists[k] !== id) return { error: 'Teraz nie można odpowiadać.' };
+    const i = f.answers[k].length;
     if (i >= FINAL_QUESTIONS) return {};
     const t = String(text || '').trim().slice(0, 40);
     const q = f.questions[i];
     const m = t ? matchAnswer(t, q.answers) : { index: -1 };
-    f.answers.push({ text: t, index: m.index, points: m.index >= 0 ? q.answers[m.index].points : 0 });
-    if (f.answers.length >= FINAL_QUESTIONS) this.finishFinalAnswers();
+    if (k === 1 && t) {
+      const first = f.answers[0][i];
+      const sameAnswer = first && first.index >= 0 && m.index === first.index;
+      const sameText = first && first.text && normalize(first.text) === normalize(t);
+      if (sameAnswer || sameText) {
+        f.dups++;
+        this.changed();
+        return { error: 'duplicate', message: 'Ta odpowiedź już padła! Podaj inną.' };
+      }
+    }
+    f.answers[k].push({ text: t, index: m.index, points: m.index >= 0 ? q.answers[m.index].points : 0 });
+    if (f.answers[k].length >= FINAL_QUESTIONS) this.finishFinalAnswers(k);
     else this.changed();
     return {};
   }
 
-  finishFinalAnswers() {
+  finishFinalAnswers(k) {
     const f = this.final;
-    if (!f || f.stage !== 'answer' && f.stage !== 'intro') return;
+    const want = k === 0 ? ['intro', 'answer1'] : ['handover', 'answer2'];
+    if (!f || !want.includes(f.stage)) return;
     this.clearTimer();
-    while (f.answers.length < FINAL_QUESTIONS) f.answers.push({ text: '', index: -1, points: 0 });
-    f.stage = 'reveal';
+    while (f.answers[k].length < FINAL_QUESTIONS) f.answers[k].push({ text: '', index: -1, points: 0 });
     f.deadline = null;
-    f.revealed = 0;
+    if (k === 0 && f.finalists[1]) {
+      f.stage = 'handover';   // teraz drugi finalista
+      this.changed();
+      return this.schedule(this.timing.pauseMs + 800, () => this.beginFinalAnswers(1));
+    }
+    while (f.answers[1].length < FINAL_QUESTIONS) f.answers[1].push({ text: '', index: -1, points: 0 });
+    f.stage = 'reveal';
     this.changed();
     const step = () => {
-      f.total += f.answers[f.revealed].points;
+      const i = f.revealed;
+      f.total += f.answers[0][i].points + f.answers[1][i].points;
       f.revealed++;
-      if (f.revealed >= FINAL_QUESTIONS) {
-        f.stage = 'done';
-        f.won = f.total >= FINAL_TARGET;
+      if (f.revealed < FINAL_QUESTIONS) {
         this.changed();
-        return;
+        return this.schedule(this.timing.revealMs, step);
       }
+      f.stage = 'done';
+      f.won = f.total >= FINAL_TARGET;
       this.changed();
-      this.schedule(this.timing.revealMs, step);
     };
     this.schedule(this.timing.revealMs, step);
+  }
+
+  finalPlayerGone(id) {
+    const f = this.final;
+    if (!f) return;
+    if (f.stage === 'answer1' && f.finalists[0] === id) this.finishFinalAnswers(0);
+    if (f.stage === 'answer2' && f.finalists[1] === id) this.finishFinalAnswers(1);
   }
 
   endFinal(by) {
@@ -546,6 +590,7 @@ class Room {
     this.phase = 'lobby';
     this.round = null;
     this.final = null;
+    this.wheel = null;
     this.roundNo = 0;
     this.players = this.players.filter(p => p.connected);
     for (const sp of this.spectators.filter(x => x.connected)) {
@@ -558,28 +603,36 @@ class Room {
     this.changed();
   }
 
+  // Stan finału: odpowiedzi są tajne aż do odsłonięcia (finalista widzi swoje u siebie).
   finalState() {
     const f = this.final;
     if (!f) return null;
+    const cell = (k, i) => {
+      const a = f.answers[k][i];
+      if (!a) return null;
+      if (i >= f.revealed) return { answered: true };
+      return { text: a.text, points: a.points, index: a.index };
+    };
     return {
-      finalistId: f.finalistId,
+      finalists: f.finalists,
       stage: f.stage,
       deadline: f.deadline,
-      answered: f.answers.length,
+      answered: f.answers.map(a => a.length),
       revealed: f.revealed,
       total: f.total,
+      dups: f.dups,
       won: f.won,
+      seconds: [this.settings.finalSeconds, this.settings.finalSeconds + FINAL_EXTRA_SECONDS],
       questions: f.questions.map(q => q.category),
-      // odpowiedzi finalisty są tajne aż do odsłonięcia (finalista widzi swoje u siebie)
-      rows: f.answers.slice(0, f.revealed).map((a, i) => ({
-        text: a.text, points: a.points, index: a.index,
-        best: f.questions[i].answers[0].text, bestPoints: f.questions[i].answers[0].points,
+      rows: f.questions.map((q, i) => ({
+        a: [cell(0, i), cell(1, i)],
+        best: i < f.revealed ? { text: q.answers[0].text, points: q.answers[0].points } : null,
       })),
     };
   }
 
   // ---------- stan wysyłany do klientów (bez nieodkrytych odpowiedzi!) ----------
-  publicState() {
+  publicState(viewer) {
     const r = this.round;
     return {
       code: this.code,
@@ -590,7 +643,11 @@ class Room {
       packs: this.packs.map(p => ({ id: p.id, name: p.name, emoji: p.emoji, count: p.categories.length })),
       final: this.finalState(),
       limits: { finalTarget: FINAL_TARGET, finalQuestions: FINAL_QUESTIONS, revealMs: this.timing.revealMs, min: MIN_PLAYERS, max: MAX_PLAYERS, strikes: MAX_STRIKES, buzzMs: this.timing.buzzMs, introMs: this.timing.introMs },
-      players: this.players.map(({ id, name, score, connected, avatar }) => ({ id, name, score, connected, avatar })),
+      players: this.players.map(({ id, name, score, connected, avatar }) => ({
+        id, name, connected, avatar,
+        score: this.wheel ? (this.wheel.total[id] || 0) : score,
+      })),
+      wheel: this.wheel ? this.wheel.state() : null,
       spectators: this.spectators.map(({ id, name, connected }) => ({ id, name, connected })),
       avatars: AVATARS,
       multipliers: Array.from({ length: this.settings.rounds }, (_, i) => this.multiplierFor(i + 1)),

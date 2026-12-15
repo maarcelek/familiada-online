@@ -1,6 +1,10 @@
-# Familiada Online
+# Teleturnieje Online
 
-Przeglądarkowa gra w stylu Familiady dla 2–5 graczy. Host tworzy pokój, znajomi dołączają kodem, linkiem albo kodem QR. Nic nie trzeba instalować, wystarczy przeglądarka.
+Przeglądarkowy hub z grami wzorowanymi na teleturniejach, dla 2–5 graczy. W poczekalni host wybiera tryb:
+- 📺 **Familiada**: zgadywanie najpopularniejszych odpowiedzi z ankiety,
+- 🎡 **Koło Fortuny**: kręcenie kołem, odkrywanie liter i zgadywanie haseł.
+
+Opis zasad Familiady jest niżej, a Koła Fortuny w osobnej sekcji. Host tworzy pokój, znajomi dołączają kodem, linkiem albo kodem QR. Nic nie trzeba instalować, wystarczy przeglądarka.
 
 ## Uruchomienie
 
@@ -24,7 +28,7 @@ npm test           # testy logiki gry
 Każda zmiana wrzucona do repozytorium automatycznie aktualizuje grę.
 Darmowy serwer zasypia po 15 minutach bez ruchu. Pierwsze wejście potem trwa około minuty, a w trakcie gry serwer nie zasypia.
 
-## Zasady (tak jak są zaprogramowane)
+## Familiada – zasady
 
 1. **Losowanie kategorii.** Każda kategoria ma 6 odpowiedzi, posortowanych od najczęściej udzielanej. Im wyżej na tablicy, tym więcej punktów.
 2. **Zgłoszenie.** Przez 6 sekund gracze klikają „ZGŁASZAM SIĘ” (albo spację). Kolejność zgłoszeń ustala, kto odpowiada pierwszy. Kto się nie zgłosi, odpowiada na końcu.
@@ -34,11 +38,28 @@ Darmowy serwer zasypia po 15 minutach bez ruchu. Pierwsze wejście potem trwa ok
 6. **Nikt nie trafił w pojedynku?** Jest druga próba, a jeśli i ona nie wyjdzie, losowana jest nowa kategoria.
 7. Za błąd liczy się też: odpowiedź, której nie ma na tablicy, odpowiedź już odkryta oraz koniec czasu.
 8. **Mnożniki** (ustawienie w poczekalni): *rosnące*, czyli przedostatnia runda ×2 i ostatnia ×3 (domyślnie), *podwójna ostatnia runda* albo *bez mnożników*.
-9. **Finał** (można wyłączyć): lider gry dostaje 5 kategorii i np. 30 sekund na odpowiedzi do wszystkich. Można spasować. Potem odpowiedzi odsłaniają się po kolei. Jeśli suma dojdzie do **100 pkt**, finał jest wygrany. W TV cel to 200, ale tam grają dwie osoby. Wynik finału pokazuje się na ekranie końcowym i nie zmienia klasyfikacji.
+9. **Finał** (można wyłączyć) grają **dwie osoby z najlepszym wynikiem**, jak w TV:
+   - Najpierw lider odpowiada na 5 kategorii na czas (domyślnie 25 s). Może spasować.
+   - Potem drugi finalista odpowiada na te same pytania (ma 5 s więcej). **Nie widzi odpowiedzi lidera, ale nie może ich powtórzyć.** Powtórka daje brzęczyk i napis „POWTÓRKA!”, a odpowiedź trzeba podać jeszcze raz, przy czym czas leci dalej.
+   - Na koniec odpowiedzi obu finalistów odsłaniają się **naraz, pytanie po pytaniu**. Razem **200 pkt** to wygrana. Wynik finału widać na ekranie końcowym, ale nie zmienia klasyfikacji.
 
 ## Paczki kategorii
 
 Host wybiera w poczekalni jedną lub kilka paczek: 📺 Klasyczny (80), 🎄 Święta i zima, 🚗 PRL, 💍 Wesele, 🎮 Gry wideo, ⚽ Sport (po 20) oraz 🦸 Marvel, 🐺 Wiedźmin, 🍿 Seriale, ⚡ Harry Potter (po 15). Razem 240 kategorii. Niektóre kategorie z natury mają mniej niż 6 odpowiedzi (np. 4 domy Hogwartu) i wtedy tablica jest krótsza. Kategorie do rund i finału losowane są z wybranych paczek bez powtórzeń.
+
+## Koło Fortuny – zasady
+
+1. Na tablicy (4 rzędy po 14 pól) jest zakryte hasło, a nad nią kategoria (przysłowie, powiedzenie, miejsce, jedzenie, film…).
+2. Gracz w swojej turze może:
+   - **zakręcić kołem:** przy kwocie wybiera spółgłoskę, a każde jej wystąpienie dopisuje kwotę do konta rundy. Jeśli litery nie ma, tura przechodzi dalej.
+   - **kupić samogłoskę** za 200 zł z konta rundy. Jeśli jej nie ma, tura przechodzi dalej.
+   - **odgadnąć hasło:** dobrze, to zgarnia pieniądze z rundy (minimum 500 zł); źle, to tura przechodzi dalej. Polskie znaki i wielkość liter nie mają znaczenia przy odgadywaniu.
+3. **BANKRUT** zeruje konto rundy i oddaje turę, a **STOP** tylko oddaje turę.
+4. Polskie litery są osobnymi literami (Ą to nie A).
+5. Pieniądze z wygranych rund się sumują. Każdą rundę zaczyna kolejny gracz.
+6. **Finał** (można wyłączyć): lider dostaje hasło z odkrytymi literami R S T N E, wybiera 3 spółgłoski i 1 samogłoskę, a potem ma 15 sekund na odgadnięcie i może próbować wiele razy. Nagroda to 10 000 zł.
+
+Na komputerze można grać z klawiatury: litery to litery, a spacja kręci kołem. Hasła są w `data/puzzles.json` (118 haseł; każde musi zmieścić się na tablicy 4×14, a test to sprawdza).
 
 ## Gracze i host
 
@@ -59,12 +80,14 @@ Dźwięki są generowane w przeglądarce (Web Audio), więc nie ma plików mp3: 
 
 ```
 server.js              serwer HTTP + Socket.io, pokoje, kody, kod QR (/qr/KOD)
-game.js                cała logika rundy (klasa Room), niezależna od sieci
+game.js                pokój, poczekalnia i logika Familiady (klasa Room), niezależne od sieci
+wheel.js               logika Koła Fortuny (klasa WheelGame)
+data/puzzles.json      hasła do Koła Fortuny
 matcher.js             dopasowywanie odpowiedzi: wielkość liter, polskie znaki, literówki, aliasy
 data/packs.json        paczki kategorii (każda: id, nazwa, emoji, lista kategorii)
 public/fonts/          czcionki Rubik i VT323 (licencja SIL OFL), bez zależności od Google Fonts
-public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego), music.js (muzyka)
-test/                  testy logiki (node --test)
+public/                klient: index.html, style.css, app.js, sound.js (dźwięki), fx.js (efekty), voice.js (głos prowadzącego), music.js (muzyka), wheel-ui.js (ekran Koła Fortuny)
+test/                  testy logiki obu trybów (npm test)
 ```
 
 ## Dodawanie kategorii
@@ -78,7 +101,17 @@ Dopisz kategorię do wybranej paczki w `data/packs.json` (do tablicy `categories
 ]}
 ```
 
-`aliases` to inne formy tej samej odpowiedzi (odmiana, synonimy). Polskich znaków nie trzeba w nich powtarzać, bo „maslo” i „masło” są traktowane tak samo. Drobne literówki gra wyłapuje sama.
+`aliases` to inne nazwy tej samej odpowiedzi (synonimy, skróty). Polskich znaków nie trzeba w nich powtarzać, bo „maslo” i „masło” są traktowane tak samo.
+
+Gra sama radzi sobie z:
+- **literówkami:** „mlelo” = „Mleko” (pierwsza litera musi się zgadzać),
+- **odmianą i innymi formami słów:** „wychodzić z psem” = „Wyprowadzanie psa”, „podnoszenie ciężarów” = „Dźwiga ciężary”, „mycie zębów” = „Myję zęby”. Liczy się kluczowe słowo odpowiedzi, czyli zwykle ostatnie,
+- **dopiskami:** „żółty ser” = „Ser”.
+
+Nie zalicza natomiast:
+- **wyliczanek:** „mleko masło jajka”, „kawa i prysznic”,
+- **zaprzeczeń:** „nie śpię” to nie „Śpię”,
+- **innych rzeczy z tym samym czasownikiem:** „piję herbatę” to nie „Piję kawę”.
 
 > Punkty w startowych kategoriach są **szacunkowe**, a nie z prawdziwej ankiety. Po rozgrywkach możesz je poprawiać. Najprościej zbierać odpowiedzi graczy i co jakiś czas przeliczać ranking.
 
